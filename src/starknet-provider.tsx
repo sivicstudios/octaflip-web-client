@@ -37,7 +37,7 @@ const connector = new ControllerConnector({
   //     process.env.NEXT_PUBLIC_PROFILE_DEPLOYMENT_URL ??
   //     process.env.NEXT_PUBLIC_PROFILE_FRAME_URL,
   // slot: "profile-example",
-  slot: "octaflipdev2",
+  slot: "octaflipsepolia4",
   preset: "octaflip",
   propagateSessionErrors: true,
   // namespace: "dopewars",

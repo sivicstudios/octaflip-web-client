@@ -91,23 +91,24 @@ export interface GameEnded {
 	game_id: BigNumberish;
 	end_time: BigNumberish;
 	winner: string;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::GameEndedValue` struct
 export interface GameEndedValue {
-	end_time: BigNumberish;
-	winner: string;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::GameStarted` struct
 export interface GameStarted {
 	game_id: BigNumberish;
 	start_time: BigNumberish;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::GameStartedValue` struct
 export interface GameStartedValue {
-	start_time: BigNumberish;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::PlayerJoined` struct
@@ -115,11 +116,12 @@ export interface PlayerJoined {
 	game_id: BigNumberish;
 	player_id: BigNumberish;
 	player_address: string;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::PlayerJoinedValue` struct
 export interface PlayerJoinedValue {
-	player_address: string;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::TileClaim` struct
@@ -128,13 +130,12 @@ export interface TileClaim {
 	player: string;
 	x: BigNumberish;
 	y: BigNumberish;
+	timestamp: BigNumberish;
 }
 
 // Type definition for `octa_flip::systems::actions::actions::TileClaimValue` struct
 export interface TileClaimValue {
-	player: string;
-	x: BigNumberish;
-	y: BigNumberish;
+	timestamp: BigNumberish;
 }
 
 export interface SchemaType extends ISchemaType {
@@ -227,36 +228,37 @@ export const schema: SchemaType = {
 			game_id: 0,
 			end_time: 0,
 			winner: "",
+			timestamp: 0,
 		},
 		GameEndedValue: {
-			end_time: 0,
-			winner: "",
+			timestamp: 0,
 		},
 		GameStarted: {
 			game_id: 0,
 			start_time: 0,
+			timestamp: 0,
 		},
 		GameStartedValue: {
-			start_time: 0,
+			timestamp: 0,
 		},
 		PlayerJoined: {
 			game_id: 0,
 			player_id: 0,
 			player_address: "",
+			timestamp: 0,
 		},
 		PlayerJoinedValue: {
-			player_address: "",
+			timestamp: 0,
 		},
 		TileClaim: {
 			game_id: 0,
 			player: "",
 			x: 0,
 			y: 0,
+			timestamp: 0,
 		},
 		TileClaimValue: {
-			player: "",
-			x: 0,
-			y: 0,
+			timestamp: 0,
 		},
 	},
 };

@@ -82,6 +82,11 @@ const NewGame = () => {
       return;
     }
 
+    if (!gameId) {
+      toast.error("Invalid game Id");
+      return;
+    }
+
     try {
       setJoiningGame(true);
       const join = await client.actions.joinGame(account, gameId);
