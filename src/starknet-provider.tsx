@@ -88,8 +88,8 @@ export function StarknetProvider({ children }: { children: React.ReactNode }) {
     <StarknetConfig
       autoConnect
       chains={[mainnet, sepolia]}
-      provider={localProvider}
-      connectors={pa as unknown as Connector[]}
+      provider={provider}
+      connectors={[connector]}
       explorer={starkscan}
     >
       {children}

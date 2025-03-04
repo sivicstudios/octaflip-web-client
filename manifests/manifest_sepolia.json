@@ -2,7 +2,7 @@
   "world": {
     "class_hash": "0x7c9469d45a9cdbab775035afb48e1fa73fb35ab059fcb9dfb0a301aa973e783",
     "address": "0x3657c2945c07d6edb4eb04fa5473d8ac17156c0f78860c78e7f370babf027e2",
-    "seed": "octaflipsepolia1",
+    "seed": "octaflipsepolia2",
     "name": "Octa Flip",
     "entrypoints": [
       "uuid",
@@ -1312,8 +1312,8 @@
   },
   "contracts": [
     {
-      "address": "0x2702658a1a14a7630dfa96402a080ddd7764729fd225e07dc0075d25e83656c",
-      "class_hash": "0x4a59b91c3a8c4eedb7ddb30baf28f15f19a61b6abba3e9279cc202681adec6f",
+      "address": "0x3c8b3b0d57e52426a374207d0ce091002f9b358a21c0e0c32cbabc82d94a440",
+      "class_hash": "0x19ef625c814ca7665057f237927486972a0ff39dbabbd6d4906888f03309ebe",
       "abi": [
         {
           "type": "impl",
@@ -1595,8 +1595,8 @@
         }
       ],
       "init_calldata": [],
-      "tag": "octa_flip-actions",
-      "selector": "0x7ed3fa69c0c202f6b15776482927d3ea6990899ffec561d6f1cab40cd0b1ae7",
+      "tag": "octaflipsepolia2-actions",
+      "selector": "0x6e65bad5fd6281302d52042bb74fb38863d58115c668e356c0e0ffaca7839b1",
       "systems": [
         "create_game",
         "join_game",
@@ -1611,64 +1611,64 @@
     {
       "members": [],
       "class_hash": "0x24c6f4d7202b098a841b033f4a1fb4760adcc0d690e19d3411eafde49b974d8",
-      "tag": "octa_flip-Game",
-      "selector": "0x23892fb4f5e5c817c4b7eee1a1e631cfb70d60266e4446e982afa2c78ca91ad"
+      "tag": "octaflipsepolia2-Game",
+      "selector": "0x5b00bb9dd00c4b1f24bab1880c7761c7096fa885fb47b26f15f2af39a183da1"
     },
     {
       "members": [],
       "class_hash": "0x54ebd143c5bda4e7b4ebf11fb87cb898305a8300135dfabebdf5d9016c38071",
-      "tag": "octa_flip-GameCounter",
-      "selector": "0x203023acb77511e176c2e522c721e56c36ba4930f55dc4af0852a2014693324"
+      "tag": "octaflipsepolia2-GameCounter",
+      "selector": "0x61cc5bff5f5be65c56caf415c639c6ab6478acae3b9b58fed8daf38899611d8"
     },
     {
       "members": [],
       "class_hash": "0x3223e72d78010df65629ccc6d6c79146e2e1dc2c9912f429da4b3178991a531",
-      "tag": "octa_flip-PlayerAtPosition",
-      "selector": "0x3725b070ee58746ed644b73956d46d5a329179d026c69d53b8a9becf83321b9"
+      "tag": "octaflipsepolia2-PlayerAtPosition",
+      "selector": "0x5ffa994a96913a7ae0b487d841603191c70c8ecf781dd09e4e4dbfe6275cf0f"
     },
     {
       "members": [],
       "class_hash": "0x7672cd447fa83c32089eacc94b793146c55826504bb5cdc44087bbf8b64aa8",
-      "tag": "octa_flip-PlayerInGame",
-      "selector": "0x3368d9434d6716bf802ce4af9ab3f2dd2010cf1179fcc2b6eea30e842063b96"
+      "tag": "octaflipsepolia2-PlayerInGame",
+      "selector": "0xf57cdb2a8ebce4a79b73f51dd81001925f0ccea573afbc903ff9cc627670ff"
     },
     {
       "members": [],
       "class_hash": "0x766cfc770b3aaf1ea98ecfe9da3e399a6e0837c93265855a6e567fe633ea4b2",
-      "tag": "octa_flip-Tile",
-      "selector": "0x4240445a40f4bcd92c87e32bf29f431f2ce2c93163f0d461312bef7a73bd42a"
+      "tag": "octaflipsepolia2-Tile",
+      "selector": "0x16b4ff4426011472ef6083963a1214ddb5bd1d6a5b44e75dc4f372550ca6b62"
     }
   ],
   "events": [
     {
       "members": [],
       "class_hash": "0x507159cdd819c08286a59227091f000c816b21cf671f48262984431d16db65d",
-      "tag": "octa_flip-GameCreated",
-      "selector": "0x261344ba354d8143ed382477769c3e732f9fa0f92f786dd435338c58c8f901b"
+      "tag": "octaflipsepolia2-GameCreated",
+      "selector": "0x7ee55691baba3e45b30b7a5d9d33da5576257f7608142b8dc218e0b1ce5468d"
     },
     {
       "members": [],
-      "class_hash": "0xb4bdac8b75a103db0b3c66f8b4434e64b2211eaa9d006cbb29b6b021ab4fc",
-      "tag": "octa_flip-GameEnded",
-      "selector": "0x1e0e56909cbb93977738c998383c2cb09c89d2fbab6fea65269877b5e51cad4"
+      "class_hash": "0x6d8f546e296e253e4e4ebad91ec25234a3e514f12e0aeb85b8e142b438dd6ec",
+      "tag": "octaflipsepolia2-GameEnded",
+      "selector": "0x4b4c90b5c4a4cf6962b01ae4ea925fec3a0c636684aa59269f2548a0f9bb1ab"
     },
     {
       "members": [],
-      "class_hash": "0x1d5044746a77e0b5ea2b4dc3720d192c45ce874f862abbf912afa91dda25441",
-      "tag": "octa_flip-GameStarted",
-      "selector": "0x24e014d3f38f6a57005b967e747d892c9ad5941bfd9abe40c661b1f22a7e6be"
+      "class_hash": "0x6b20b97afc5af82e7771599a817b4064ee962c6ee8d812d091e83e9c189e958",
+      "tag": "octaflipsepolia2-GameStarted",
+      "selector": "0x3ed6d8fb4b5719df1891a830c9158537f4682688bc27b2b714ef19b02fc2ea1"
     },
     {
       "members": [],
-      "class_hash": "0x7fd511e87f68519499519377ad54401d063c0c765bf90afd7150903ed5eb4c5",
-      "tag": "octa_flip-PlayerJoined",
-      "selector": "0x666b015cf8dc8ec243e5563f4139da761304c64307c97797d0e3307c2b83924"
+      "class_hash": "0x68430d007324fb7d8a97425a2deb27d11c4947994bcfd97f0fe013b57343f1d",
+      "tag": "octaflipsepolia2-PlayerJoined",
+      "selector": "0x44e0c20477aa0bf7cf9f4f9a307e20e8f39f1f5eabcfe99e02f70a675f6ebcc"
     },
     {
       "members": [],
-      "class_hash": "0x73bdabaa6c447f594475f8c3e64a620cadfd5fe0f3a5263a78750fa8ca828f1",
-      "tag": "octa_flip-TileClaim",
-      "selector": "0x79dd84075220c07fa8b25fea8c2f760deee03640bc7724d4fcce6711c291b17"
+      "class_hash": "0xbf3377841c539b4274e2165f2aa9b0d1820c8485728647efdad2260fa3bcb1",
+      "tag": "octaflipsepolia2-TileClaim",
+      "selector": "0x13fcb3ecc7b859330dda690397ac394459444437c3f51cd2f5a1c347b89f1a1"
     }
   ],
   "external_contracts": []
