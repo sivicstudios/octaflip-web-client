@@ -81,15 +81,16 @@ export function StarknetProvider({ children }: { children: React.ReactNode }) {
     rpc: () => ({ nodeUrl: dojoConfig.rpcUrl as string }),
   });
 
-  const decideProvider =
-    CONFIG.ENV == ENV_OPTIONS.LOCAL ? localProvider : provider;
-
   return (
     <StarknetConfig
       autoConnect
       chains={[mainnet, sepolia]}
-      provider={provider}
-      connectors={[connector]}
+      provider={CONFIG.ENV == ENV_OPTIONS.LOCAL ? localProvider : provider}
+      connectors={
+        CONFIG.ENV == ENV_OPTIONS.LOCAL
+          ? (pa as unknown as Connector[])
+          : [connector]
+      }
       explorer={starkscan}
     >
       {children}

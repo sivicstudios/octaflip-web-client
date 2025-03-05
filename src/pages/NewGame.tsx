@@ -23,6 +23,7 @@ import CopyToClipboardButton from "../components/CopyToClipboardButton";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import useCopyToClipboard from "../hooks/useCopyToClipboard";
+import HoverText from "../components/HoverText";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -150,6 +151,11 @@ const NewGame = () => {
           <div
             className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
           >
+            {!account && (
+              <HoverText text={"Accout not connected"}>
+                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+              </HoverText>
+            )}
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
               <span
                 className={`text-md py-2 px-4 text-center font-black text-stone-600 `}
@@ -182,6 +188,7 @@ const NewGame = () => {
 
             <Button
               text="Play"
+              disabled={gameId.length == 0}
               onClick={async () => navigate(`/play/${gameId}`)}
             />
           </div>
