@@ -72,7 +72,7 @@ const JoinGame = () => {
             <input
               type="text"
               className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide"
-              placeholder="Enter Game Code"
+              placeholder="Game Code"
               onChange={(e) => setGameId(e.target.value)}
               value={gameId}
             />
