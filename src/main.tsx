@@ -20,6 +20,8 @@ import NewGame from "./pages/NewGame.tsx";
 import JoinGame from "./pages/JoinGame.tsx";
 import Board from "./components/Board";
 import apollo_client from "./apollo-client";
+import Game from "./pages/Game";
+import JoinWithCode from "./pages/JoinWithCode";
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -60,9 +62,11 @@ async function main() {
                 <Route path="/" element={<App />} />
                 <Route path="new" element={<NewGame />} />
                 <Route path="join" element={<JoinGame />} />
+                <Route path="join/:gameId" element={<JoinWithCode />} />
                 <Route path="play/:gameId" element={<Board />} />
+                <Route path="game/:gameId" element={<Game />} />
               </Routes>
-              <ToastContainer />
+              <ToastContainer className="font-black" />
             </BrowserRouter>
           </StarknetProvider>
         </DojoSdkProvider>

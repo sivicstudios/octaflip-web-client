@@ -29,6 +29,7 @@
     "immer": "^10.1.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "react-qr-code": "^2.0.15",
     "react-router": "^7.2.0",
     "react-toastify": "^11.0.3",
     "starknet": "^6.23.1",

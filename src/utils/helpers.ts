@@ -1,3 +1,4 @@
+import { toast } from "react-toastify";
 import { ONE_HOUR_IN_SECONDS } from "./constants";
 
 // Function to extract the error message from a JSONRPC error object
@@ -42,4 +43,13 @@ export function getEmittedEventKeys(data: any) {
 
 export function getModelFromModelMapping(modelMapping: any) {
   return modelMapping?.split("-")[1];
+}
+
+export async function copyToClipboard(text: string) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast.success("Copied!");
+  } catch (error) {
+    console.error("Failed to copy:", error);
+  }
 }

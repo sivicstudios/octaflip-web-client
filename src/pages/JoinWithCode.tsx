@@ -1,0 +1,94 @@
+import { useDojoSDK } from "@dojoengine/sdk/react";
+import { getEvents } from "@dojoengine/utils";
+import { useAccount } from "@starknet-react/core";
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router";
+import { toast } from "react-toastify";
+import Button from "../components/Button";
+import Header from "../components/Header";
+import { DELAY_MILLISECONDS } from "../utils/constants";
+import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
+
+const JoinWithCode = () => {
+  const { gameId } = useParams();
+
+  const [joiningGame, setJoiningGame] = useState(false);
+  const { client } = useDojoSDK();
+  const { account } = useAccount();
+
+  const navigate = useNavigate();
+
+  const joinGame = async () => {
+    if (!gameId) {
+      toast.error("Invalid game id");
+      delay(DELAY_MILLISECONDS);
+      navigate("/");
+      return;
+    }
+
+    if (!account) {
+      toast.error("Account not connected");
+      delay(DELAY_MILLISECONDS);
+      navigate("/");
+      return;
+    }
+
+    try {
+      const join = await client.actions.joinGame(account, gameId);
+
+      const transaction_hash = join.transaction_hash;
+      getEvents(
+        await account.waitForTransaction(transaction_hash, {
+          retryInterval: 100,
+        })
+      );
+
+      const tx = await account.getTransactionReceipt(transaction_hash);
+      if (!tx.isSuccess()) {
+        toast.error("Failed to join");
+        throw new Error("Failed to join game");
+      }
+
+      navigate(`/play/${gameId}`, { replace: false });
+    } catch (e: any) {
+      const errorMessage = extractErrorMessageFromJSONRPCError(
+        JSON.stringify(e)
+      );
+      toast.error(errorMessage);
+    } finally {
+      setJoiningGame(false);
+    }
+  };
+
+  // useEffect(() => {
+  //   return () => {};
+  // }, []);
+
+  return (
+    <>
+      <Header />
+      <div className="bg-stone-900 w-full min-h-screen h-full">
+        <div
+          className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
+        >
+          <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
+            <input
+              type="text"
+              className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
+              placeholder="Enter Game Code"
+              disabled
+              value={gameId}
+            />
+            <Button
+              text="JOIN"
+              disabled={joiningGame}
+              onClick={async () => await joinGame()}
+            />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default JoinWithCode;

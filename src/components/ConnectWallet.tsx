@@ -6,6 +6,7 @@ import {
 } from "@starknet-react/core";
 import { useCallback, useEffect, useState } from "react";
 import ControllerConnector from "@cartridge/connector/controller";
+import CtrlrImg from "./../assets/images/ctrlr.png";
 
 export function ConnectWallet() {
   const { connectAsync, connectors } = useConnect();
@@ -42,11 +43,11 @@ export function ConnectWallet() {
 
   if (undefined !== address) {
     return (
-      <div className="mt-10">
+      <div className="">
         <div style={{ display: "flex", gap: "1rem" }}>
           <button
             onClick={() => disconnect()}
-            className="text-white border cursor-pointer border-white p-3"
+            className="text-amber-400 border font-black cursor-pointer border-amber-400 p-3 rounded "
           >
             {username ? username : "Connected"}
           </button>
@@ -56,18 +57,25 @@ export function ConnectWallet() {
   }
 
   return (
-    <div className="mb-6">
-      <h2 className="text-white">Connect Wallet</h2>
-      <div style={{ display: "flex", gap: "1rem" }}>
+    <div className="flex flex-col items-center">
+      <h2 className="text-white font-black">Connect</h2>
+      <div className="flex">
         {connectors.map((connector) => (
           <button
             key={connector.id}
             onClick={() => connect(connector)}
             disabled={!connector.available()}
-            className="text-white border border-white p-3"
+            className="text-white border flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
-            Connect {connector.name}
-            {isWalletConnecting(connector.id) && "Connecting"}
+            <img
+              alt="connector-icon"
+              height={60}
+              width={60}
+              src={`${connector?.icon}`}
+            />
+            {isWalletConnecting(connector.id) && (
+              <div className="text-amber-400 font-black">Connecting...</div>
+            )}
           </button>
         ))}
       </div>

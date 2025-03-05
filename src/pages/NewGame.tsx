@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useQuery, useSubscription } from "@apollo/client";
 import { toast } from "react-toastify";
 import {
+  copyToClipboard,
   delay,
   extractErrorMessageFromJSONRPCError,
   getEmittedEventKeys,
@@ -17,6 +18,11 @@ import Header from "../components/Header";
 import { QUERY_PLAYERS_IN_GAME } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
+import Button from "../components/Button";
+import CopyToClipboardButton from "../components/CopyToClipboardButton";
+import QRCode from "react-qr-code";
+import { CONFIG } from "../config";
+import useCopyToClipboard from "../hooks/useCopyToClipboard";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -42,7 +48,11 @@ const NewGame = () => {
   // Create and join game
   const createNewGame = async () => {
     if (!account) {
-      toast.error("Account not connected");
+      toast.error(
+        "Account not connected. Please connect your account before creating game"
+      );
+      delay(DELAY_MILLISECONDS);
+      navigate("/");
       return;
     }
 
@@ -84,6 +94,8 @@ const NewGame = () => {
 
     if (!gameId) {
       toast.error("Invalid game Id");
+      delay(DELAY_MILLISECONDS);
+      navigate("/");
       return;
     }
 
@@ -129,7 +141,7 @@ const NewGame = () => {
   return (
     <>
       <Header />
-      <div className="bg-stone-900 w-full min-h-screen h-full">
+      <div className="bg-stone-900 w-full min-h-screen h-full font-black">
         {creatingNewGame ? (
           <div className="text-white text-2xl w-full h-screen flex justify-center items-center">
             Creating new game...
@@ -142,28 +154,36 @@ const NewGame = () => {
               <span
                 className={`text-md py-2 px-4 text-center font-black text-stone-600 `}
               >
-                Share game code..
+                Share...
               </span>
+              <QRCode
+                value={`${CONFIG.APP_URL}/#/join/${gameId}`}
+                className="cursor-pointer"
+                size={256}
+                onClick={async () => {
+                  const url = `${CONFIG.APP_URL}/#/join/${gameId}`;
+                  await copyToClipboard(url);
+                }}
+              />
               <input
                 type="text"
                 readOnly
-                className="outline-none w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide"
+                className="outline-none cursor-pointer w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
                 placeholder="1234"
                 value={gameId}
+                onClick={async () => await copyToClipboard(gameId)}
               />
               <span
                 className={`text-md py-2 px-4 text-center font-black text-stone-100 `}
               >
-                Waiting for opponent
+                Waiting for opponent...
               </span>
             </div>
-            <button
-              type="button"
+
+            <Button
+              text="Play"
               onClick={async () => navigate(`/play/${gameId}`)}
-              className={`text-md cursor-pointer py-2 px-4 sm:text-2xl sm:py-4 sm:px-8 text-center font-black text-stone-100 bg-stone-600 rounded-xl border-2 border-stone-600 shadow-inner`}
-            >
-              PLAY
-            </button>
+            />
           </div>
         )}
       </div>

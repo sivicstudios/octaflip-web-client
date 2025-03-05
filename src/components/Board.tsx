@@ -182,6 +182,10 @@ const Board = () => {
   useEffect(() => {
     if (gameId) {
       getGameStartTime(gameId);
+      queryGameData();
+      queryTilesOfGame();
+      queryFlippedTiles1();
+      queryFlippedTiles2();
     }
   }, [gameId, gameIsOngoing]);
 
@@ -236,7 +240,7 @@ const Board = () => {
             className={`w-full h-full bg-stone-200 grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8`}
           >
             {!gameIsOngoing && (
-              <div className="absolute inset-0 bg-stone-900/80 z-[9999]"></div>
+              <div className="absolute cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
             )}
             {xCoord.map((x) =>
               yCoord.map((y) => (
