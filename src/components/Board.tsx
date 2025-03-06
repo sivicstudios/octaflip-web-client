@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 import player_avatar from "./../assets/images/user.png";
 import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import Header from "./Header";
 import {
-  QUERY_FLIPPED_TILES_COUNT,
   QUERY_PLAYERS_IN_GAME,
-  QUERY_PLAYER_AT_POSITION,
-  QUERY_SINGLE_GAME,
-  QUERY_TILES_OF_GAME,
+  QUERY_PLAYER_IN_COMPETITIVE_GAME,
+  QUERY_SINGLE_COMPETITIVE_GAME,
+  QUERY_TILES_BY_COLOR,
+  QUERY_TILES_OF_COMPETITIVE_GAME,
+  QUERY_TILE_CLAIMER,
 } from "../utils/queries";
 import { useAccount } from "@starknet-react/core";
 import { toast } from "react-toastify";
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { getEvents } from "@dojoengine/utils";
+import { getEvents, hexToAscii } from "@dojoengine/utils";
 import {
   extractErrorMessageFromJSONRPCError,
   getEmittedEventKeys,
@@ -22,9 +23,10 @@ import {
 } from "../utils/helpers";
 import { CountdownTimer } from "./Countdown";
 import Tile from "./Tile";
-import { GAME_PLAY_DURATION_IN_SECONDS, GRID_SIZE } from "../utils/constants";
+import { GAME_STATUS, GRID_SIZE, HEX_GAME_HOUSE } from "../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
+import Button from "./Button";
 
 const Board = () => {
   const { gameId } = useParams();
@@ -32,76 +34,61 @@ const Board = () => {
   const { account } = useAccount();
   const { client } = useDojoSDK();
 
-  let playerGreenFlipCount = 0;
-  let playerYellowFlipCount = 0;
-
-  const [gameStartTime, setGameStartTime] = useState(null);
-
-  // Get game state
-  const [queryGameData, { data: gameData }] = useLazyQuery(QUERY_SINGLE_GAME, {
-    variables: { gameId },
-  });
-
-  // Get players in game
-  const [queryPlayersInGame, { data: playersInGameData }] = useLazyQuery(
-    QUERY_PLAYERS_IN_GAME,
+  const [queryGameData, { data: gameData }] = useLazyQuery(
+    QUERY_SINGLE_COMPETITIVE_GAME,
     {
       variables: { gameId },
     }
   );
 
   const [queryTilesOfGame, { data: tilesOfGameData }] = useLazyQuery(
-    QUERY_TILES_OF_GAME,
+    QUERY_TILES_OF_COMPETITIVE_GAME,
     {
       variables: { gameId },
-      // fetchPolicy: "network-only", // Used for first execution
-      // nextFetchPolicy: "cache-first",
     }
   );
+
+  const [queryGreenTilesCount, { data: greenTilesCountData }] = useLazyQuery(
+    QUERY_TILES_BY_COLOR,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.GREEN },
+    }
+  );
+
+  const [queryYellowTilesCount, { data: yellowTilesCountData }] = useLazyQuery(
+    QUERY_TILES_BY_COLOR,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.YELLOW },
+    }
+  );
+
+  const [queryPlayerInGame, { data: playerInGameData }] = useLazyQuery(
+    QUERY_PLAYER_IN_COMPETITIVE_GAME,
+    {
+      variables: { gameId, player_address: account?.address },
+    }
+  );
+
+  const [queryTileClaimer, { data: _ }] = useLazyQuery(QUERY_TILE_CLAIMER);
 
   const xCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
   const yCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
 
-  const game = gameData?.octaFlipGameModels?.edges[0]?.node;
-  const gameIsOngoing = game?.is_live;
-  const playersInGame = playersInGameData?.octaFlipPlayerInGameModels?.edges;
-  const playerGreen =
-    playersInGame?.length > 1 ? playersInGame[0].node.player_address : "0x0";
-  const playerYellow =
-    playersInGame?.length > 1 ? playersInGame[1].node.player_address : "0x0";
-  const waiting = playersInGame?.length < 2 ? true : false;
-  const tilesOfGame = tilesOfGameData?.octaFlipTileModels?.edges;
+  const game = gameData?.octaFlipCompetitiveGameModels?.edges[0]?.node;
+  const gameStatus = hexToAscii(game?.status ?? "0x");
+  const gameStartTime = parseInt(game?.starts_at ?? 0);
+  const gameDuration = parseInt(game?.duration ?? 0);
+  const gameIsOngoing = gameStatus == GAME_STATUS.ONGOING;
+  const playerInGame =
+    playerInGameData?.octaFlipPlayerInCompetitiveGameModels?.edges[0]?.node ??
+    null;
 
-  const [queryFlippedTiles1, { data: flippedTilesCount1 }] = useLazyQuery(
-    QUERY_FLIPPED_TILES_COUNT,
-    {
-      variables: { gameId, player_address: playerGreen },
-    }
-  );
+  const greenTilesCount =
+    greenTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+  const yellowTilesCount =
+    yellowTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
 
-  const [queryFlippedTiles2, { data: flippedTilesCount2 }] = useLazyQuery(
-    QUERY_FLIPPED_TILES_COUNT,
-    {
-      variables: { gameId, player_address: playerYellow },
-    }
-  );
-
-  playerGreenFlipCount = flippedTilesCount2?.octaFlipTileModels?.totalCount;
-  playerYellowFlipCount = flippedTilesCount1?.octaFlipTileModels?.totalCount;
-
-  async function getGameStartTime(gameId: string) {
-    try {
-      const time = await client.actions.startAndEndTime(gameId);
-      const gameStartTime = Number(parseInt(time["0"]));
-      setGameStartTime(gameStartTime);
-    } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
-    }
-  }
+  const tilesOfGame = tilesOfGameData?.octaFlipTileCompetitiveModels?.edges;
 
   async function startGame() {
     if (!account) {
@@ -115,7 +102,7 @@ const Board = () => {
     }
 
     try {
-      const { transaction_hash } = await client.actions.startGame(
+      const { transaction_hash } = await client.actions.startCompetitiveGame(
         account,
         gameId
       );
@@ -129,8 +116,8 @@ const Board = () => {
       const tx = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
-        throw new Error("Failed to join game");
+        toast.error("Failed to start game");
+        throw new Error("Failed to start game");
       }
     } catch (e: any) {
       const errorMessage = extractErrorMessageFromJSONRPCError(
@@ -153,7 +140,22 @@ const Board = () => {
     }
 
     try {
-      const claim = await client.actions.claimTile(account, gameId, x, y);
+      const tileClaimerData = await queryTileClaimer({
+        variables: { gameId, x: Number(x), y: Number(y) },
+      });
+      const tileClaimer =
+        tileClaimerData?.data?.octaFlipTileCompetitiveModels?.edges[0]?.node
+          ?.claimed;
+
+      // Don't send the transaction of player has already claimed tile
+      if (tileClaimer == account?.address) return;
+
+      const claim = await client.actions.claimTileCompetitive(
+        account,
+        gameId,
+        x,
+        y
+      );
 
       const transaction_hash = claim.transaction_hash;
       getEvents(
@@ -181,16 +183,15 @@ const Board = () => {
 
   useEffect(() => {
     if (gameId) {
-      getGameStartTime(gameId);
       queryGameData();
       queryTilesOfGame();
-      queryFlippedTiles1();
-      queryFlippedTiles2();
+      queryGreenTilesCount();
+      queryYellowTilesCount();
+      queryPlayerInGame();
     }
   }, [gameId, gameIsOngoing]);
 
   useEffect(() => {
-    queryPlayersInGame();
     if (
       eventEmitted == getModelFromModelMapping(ModelsMapping.GameStarted) &&
       emittedEventKeys[0] == gameId
@@ -203,12 +204,13 @@ const Board = () => {
       emittedEventKeys[0] == gameId
     ) {
       queryTilesOfGame();
-      queryFlippedTiles1();
-      queryFlippedTiles2();
+      queryYellowTilesCount();
+      queryGreenTilesCount();
     }
 
     if (
-      eventEmitted == getModelFromModelMapping(ModelsMapping.GameEnded) &&
+      eventEmitted ==
+        getModelFromModelMapping(ModelsMapping.CompetitiveGameEnded) &&
       emittedEventKeys[0] == gameId
     ) {
       queryGameData();
@@ -218,23 +220,34 @@ const Board = () => {
   return (
     <>
       <Header />
-      <div className="bg-stone-900 flex justify-center pt-[150px] w-full min-h-screen h-full">
+      <div className="bg-stone-900 flex justify-center pt-[50px] pb-[150px] w-full h-full">
         <div
-          className={`min-w-[300px] min-h-[300px] h-full w-full max-h-[640px] max-w-[640px] flex flex-col space-y-6 relative`}
+          className={`min-w-[300px] min-h-[300px] h-full w-full  max-w-[640px] flex flex-col space-y-6 relative`}
         >
           <div className="w-full mx-auto flex items-center justify-center">
-            <button
-              type="button"
-              onClick={async () => await startGame()}
-              disabled={waiting || gameIsOngoing}
-              className={`w-[200px] text-2xl p-4 text-center font-black text-stone-100 bg-stone-600 rounded-xl border-2 border-stone-600 shadow-inner`}
-            >
-              {waiting
-                ? "Waiting for opponent"
-                : gameIsOngoing
-                ? "Game is ongoing..."
-                : "Start"}
-            </button>
+            {gameStatus == GAME_STATUS.WAITING && (
+              <Button disabled={true} text="Waiting for game to start..." />
+            )}
+            {gameStatus == GAME_STATUS.ONGOING && (
+              <div className="font-black text-5xl">
+                <CountdownTimer
+                  startTime={gameStartTime}
+                  duration={gameDuration}
+                />
+              </div>
+            )}
+            {gameStatus == GAME_STATUS.ENDED && (
+              <div className="text-white text-3xl font-black">
+                Game has ended!
+              </div>
+            )}
+            {gameStatus != GAME_STATUS.WAITING &&
+              gameStatus != GAME_STATUS.ONGOING &&
+              gameStatus != GAME_STATUS.ENDED && (
+                <div className="text-white text-3xl font-black">
+                  Game does not exist!
+                </div>
+              )}
           </div>
           <div
             className={`w-full h-full bg-stone-200 grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8`}
@@ -250,17 +263,6 @@ const Board = () => {
                   y={y - 1}
                   claimTile={claimTile}
                   tilesOfGame={tilesOfGame ? tilesOfGame : null}
-                  playerAddress={account ? account.address : null}
-                  playerGreen={
-                    playersInGame
-                      ? playersInGame[1]?.node?.player_address
-                      : null
-                  }
-                  playerYellow={
-                    playersInGame
-                      ? playersInGame[0]?.node?.player_address
-                      : null
-                  }
                 />
               ))
             )}
@@ -272,43 +274,57 @@ const Board = () => {
               </div>
               <div className="w-full flex flex-col space-y-0">
                 <span className="text-sm uppercase font-semibold text-stone-200">
-                  You (Player 1)
+                  {playerInGame?.joined
+                    ? playerInGame?.color == HEX_GAME_HOUSE.GREEN
+                      ? "YOURS (YOU)"
+                      : "OPPONENT"
+                    : "GREEN HOUSE"}
                 </span>
                 <div className="w-full flex flex-row space-x-3 items-center justify-start">
                   <div className="w-auto flex flex-row space-x-1 items-center">
                     <span className="w-2 h-2 rounded bg-lime-300"></span>
                     <span className="text-xs font-bold text-lime-300">
-                      {playerGreenFlipCount}
+                      {greenTilesCount}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
-            <CountdownTimer
-              startTime={gameStartTime}
-              duration={GAME_PLAY_DURATION_IN_SECONDS}
-              playersInGame={playersInGame?.length}
-            />
 
+            {game?.pilot &&
+              game?.pilot == account?.address &&
+              gameStatus == GAME_STATUS.WAITING && (
+                <Button text="START" onClick={async () => await startGame()} />
+              )}
             <div className="flex flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
               <div className="w-12 h-12 rounded-full bg-amber-300 border-2 border-amber-600 flex-none">
                 <img src={player_avatar} className="w-full h-full" />
               </div>
               <div className="w-full flex flex-col space-y-0">
                 <span className="text-sm uppercase font-semibold text-stone-200">
-                  Player 2
+                  {playerInGame?.joined
+                    ? playerInGame?.color == HEX_GAME_HOUSE.YELLOW
+                      ? "YOURS (YOU)"
+                      : "OPPONENT"
+                    : "YELLOW HOUSE"}
                 </span>
                 <div className="w-full flex flex-row space-x-3 items-center justify-start">
                   <div className="w-auto flex flex-row space-x-1 items-center">
                     <span className="w-2 h-2 rounded bg-amber-300"></span>
                     <span className="text-xs font-bold text-amber-300">
-                      {playerYellowFlipCount}
+                      {yellowTilesCount}
                     </span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          <a
+            href={`/#/game/${gameId}`}
+            className="w-full text-center text-white underline cursor-pointer mt-5"
+          >
+            View game dashboard
+          </a>
         </div>
       </div>
     </>

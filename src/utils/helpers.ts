@@ -9,13 +9,13 @@ export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
 
     // Access the execution error message
     const executionError = errorObj?.baseError?.data?.execution_error;
-    if (!executionError) return "Unknown error";
+    if (!executionError) return null;
 
     // Extract the message inside single quotes using regex
     const match = executionError.match(/'(.*?)'/);
-    return match ? match[1] : "Unknown error";
+    return match ? match[1] : null;
   } catch (e) {
-    return "An error occured while parsing JSON-RPC error response";
+    return null;
   }
 };
 

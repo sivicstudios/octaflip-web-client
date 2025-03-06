@@ -1,3 +1,4 @@
+import { useLazyQuery } from "@apollo/client";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
@@ -8,6 +9,7 @@ import Button from "../components/Button";
 import Header from "../components/Header";
 import { DELAY_MILLISECONDS } from "../utils/constants";
 import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
+import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
 
 const JoinWithCode = () => {
   const { gameId } = useParams();
@@ -17,6 +19,13 @@ const JoinWithCode = () => {
   const { account } = useAccount();
 
   const navigate = useNavigate();
+
+  const [queryPlayerHasJoined, { data }] = useLazyQuery(
+    QUERY_PLAYER_HAS_JOINED,
+    {
+      variables: { gameId, player_address: account?.address },
+    }
+  );
 
   const joinGame = async () => {
     if (!gameId) {
@@ -28,13 +37,27 @@ const JoinWithCode = () => {
 
     if (!account) {
       toast.error("Account not connected");
-      delay(DELAY_MILLISECONDS);
-      navigate("/");
+      // delay(DELAY_MILLISECONDS);
+      // navigate("/");
       return;
     }
 
     try {
-      const join = await client.actions.joinGame(account, gameId);
+      setJoiningGame(true);
+
+      // First check if player has already joined game
+      const playerHasJoinedQuery = await queryPlayerHasJoined();
+      const joined =
+        playerHasJoinedQuery?.data?.octaFlipPlayerInCompetitiveGameModels
+          ?.edges[0]?.node?.joined;
+
+      // Redirect player to game page if they have already joined
+      if (joined) {
+        // setHasJoined(true);
+        navigate(`/play/${gameId}`, { replace: false });
+        return;
+      }
+      const join = await client.actions.joinCompetitiveGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
       getEvents(

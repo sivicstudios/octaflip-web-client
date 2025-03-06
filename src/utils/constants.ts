@@ -11,6 +11,22 @@ export enum TILE_COLOR {
   NONE = "none",
 }
 
+export enum GAME_HOUSE {
+  GREEN = "GREEN",
+  YELLOW = "YELLOW",
+}
+
+export enum HEX_GAME_HOUSE {
+  GREEN = "0x475245454e",
+  YELLOW = "0x59454c4c4f57",
+}
+
+export enum GAME_STATUS {
+  WAITING = "WAITING",
+  ONGOING = "ONGOING",
+  ENDED = "ENDED",
+}
+
 export const RELEASE_TORII_URL =
   "https://api.cartridge.gg/x/octaflipdev1/torii";
 export const RELEASE_RPC_URL = "https://api.cartridge.gg/x/octaflipdev1/katana";
@@ -20,7 +36,8 @@ export const DELAY_MILLISECONDS = 3500; // 3.5 seconds
 export const QUERY_LIMIT = 1000000;
 
 export const ONE_HOUR_IN_SECONDS = 3600;
+export const FIVE_MINUTES_IN_SECONDS = 300;
 
-export const GAME_PLAY_DURATION_IN_SECONDS = 180; // 3 minutes
+export const GAME_PLAY_DURATION_IN_SECONDS = 300; // 10 minutes
 
 export const GRID_SIZE = 8;

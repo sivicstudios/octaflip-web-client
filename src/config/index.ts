@@ -96,6 +96,41 @@ const POLICIES: SessionPolicies = {
           entrypoint: "game_winner",
           description: "Decide game winner",
         },
+        {
+          name: "create_competitive_game",
+          entrypoint: "create_competitive_game",
+          description: "Create competitive game",
+        },
+        {
+          name: "join_competitive_game",
+          entrypoint: "join_competitive_game",
+          description: "Join competitive game",
+        },
+        {
+          name: "start_competitive_game",
+          entrypoint: "start_competitive_game",
+          description: "Start competitive game",
+        },
+        {
+          name: "claim_tile_competitive",
+          entrypoint: "claim_tile_competitive",
+          description: "Claim tile in competitive game",
+        },
+        {
+          name: "competitive_game_winner",
+          entrypoint: "competitive_game_winner",
+          description: "Get competitive game winner",
+        },
+        {
+          name: "players_tiles_flipped",
+          entrypoint: "players_tiles_flipped",
+          description: "Get number of tiles flipped by player",
+        },
+        {
+          name: "start_and_end_time",
+          entrypoint: "start_and_end_time",
+          description: "Get start and end time",
+        },
       ],
     },
   },

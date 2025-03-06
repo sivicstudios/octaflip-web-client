@@ -13,16 +13,20 @@ import {
   getModelFromModelMapping,
 } from "../utils/helpers";
 import { useNavigate } from "react-router";
-import { DELAY_MILLISECONDS } from "../utils/constants";
+import {
+  DELAY_MILLISECONDS,
+  FIVE_MINUTES_IN_SECONDS,
+  GAME_PLAY_DURATION_IN_SECONDS,
+  GRID_SIZE,
+} from "../utils/constants";
 import Header from "../components/Header";
 import { QUERY_PLAYERS_IN_GAME } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "../components/Button";
-import CopyToClipboardButton from "../components/CopyToClipboardButton";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
-import useCopyToClipboard from "../hooks/useCopyToClipboard";
+import HoverText from "../components/HoverText";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -59,7 +63,11 @@ const NewGame = () => {
     try {
       setCreatingNewGame(true);
 
-      const { transaction_hash } = await client.actions.createGame(account);
+      const { transaction_hash } = await client.actions.createCompetitiveGame(
+        account,
+        GRID_SIZE,
+        GAME_PLAY_DURATION_IN_SECONDS
+      );
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -101,9 +109,14 @@ const NewGame = () => {
 
     try {
       setJoiningGame(true);
-      const join = await client.actions.joinGame(account, gameId);
+      const join = await client.actions.joinCompetitiveGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
+
+      if (!transaction_hash) {
+        toast.error("Failed to join");
+        navigate("/join");
+      }
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -150,6 +163,11 @@ const NewGame = () => {
           <div
             className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
           >
+            {!account && (
+              <HoverText text={"Accout not connected"}>
+                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+              </HoverText>
+            )}
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
               <span
                 className={`text-md py-2 px-4 text-center font-black text-stone-600 `}
@@ -182,6 +200,7 @@ const NewGame = () => {
 
             <Button
               text="Play"
+              disabled={gameId.length == 0}
               onClick={async () => navigate(`/play/${gameId}`)}
             />
           </div>
