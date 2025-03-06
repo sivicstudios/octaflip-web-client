@@ -13,16 +13,18 @@ import {
   getModelFromModelMapping,
 } from "../utils/helpers";
 import { useNavigate } from "react-router";
-import { DELAY_MILLISECONDS } from "../utils/constants";
+import {
+  DELAY_MILLISECONDS,
+  FIVE_MINUTES_IN_SECONDS,
+  GRID_SIZE,
+} from "../utils/constants";
 import Header from "../components/Header";
 import { QUERY_PLAYERS_IN_GAME } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "../components/Button";
-import CopyToClipboardButton from "../components/CopyToClipboardButton";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
-import useCopyToClipboard from "../hooks/useCopyToClipboard";
 import HoverText from "../components/HoverText";
 
 const NewGame = () => {
@@ -60,7 +62,11 @@ const NewGame = () => {
     try {
       setCreatingNewGame(true);
 
-      const { transaction_hash } = await client.actions.createGame(account);
+      const { transaction_hash } = await client.actions.createCompetitiveGame(
+        account,
+        GRID_SIZE,
+        FIVE_MINUTES_IN_SECONDS
+      );
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -102,9 +108,14 @@ const NewGame = () => {
 
     try {
       setJoiningGame(true);
-      const join = await client.actions.joinGame(account, gameId);
+      const join = await client.actions.joinCompetitiveGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
+
+      if (!transaction_hash) {
+        toast.error("Failed to join");
+        navigate("/join");
+      }
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,

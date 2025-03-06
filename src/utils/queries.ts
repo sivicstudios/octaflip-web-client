@@ -83,3 +83,17 @@ export const QUERY_FLIPPED_TILES_COUNT = gql`
     }
   }
 `;
+
+export const QUERY_PLAYER_HAS_JOINED = gql`
+  query playerHasJoined($gameId: u64, $player_address: felt252) {
+    octaFlipPlayerInCompetitiveGameModels(
+      where: { game_id: $gameId, player_address: $player_address }
+    ) {
+      edges {
+        node {
+          joined
+        }
+      }
+    }
+  }
+`;

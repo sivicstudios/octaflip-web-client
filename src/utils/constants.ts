@@ -20,6 +20,7 @@ export const DELAY_MILLISECONDS = 3500; // 3.5 seconds
 export const QUERY_LIMIT = 1000000;
 
 export const ONE_HOUR_IN_SECONDS = 3600;
+export const FIVE_MINUTES_IN_SECONDS = 300;
 
 export const GAME_PLAY_DURATION_IN_SECONDS = 180; // 3 minutes
 
