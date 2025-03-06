@@ -15,7 +15,7 @@ export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
     const match = executionError.match(/'(.*?)'/);
     return match ? match[1] : null;
   } catch (e) {
-    return "An error occured while parsing JSON-RPC error response";
+    return null;
   }
 };
 

@@ -27,7 +27,6 @@ import { GAME_STATUS, GRID_SIZE, HEX_GAME_HOUSE } from "../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "./Button";
-import { addAddressPadding } from "starknet";
 
 const Board = () => {
   const { gameId } = useParams();
