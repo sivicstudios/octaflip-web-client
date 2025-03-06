@@ -1,7 +1,290 @@
-import React from "react";
+import { useLazyQuery, useSubscription } from "@apollo/client";
+import { getEvents, hexToAscii, shortenHex } from "@dojoengine/utils";
+import { useDojoSDK } from "@dojoengine/sdk/react";
+import { useAccount } from "@starknet-react/core";
+import React, { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import { toast } from "react-toastify";
+import Button from "../components/Button";
+import { CountdownTimer } from "../components/Countdown";
+import Header from "../components/Header";
+import Tooltip from "../components/Tooltip";
+import { ModelsMapping } from "../dojo/typescript/models.gen";
+import {
+  GAME_HOUSE,
+  GAME_STATUS,
+  HEX_GAME_HOUSE,
+  TILE_COLOR,
+} from "../utils/constants";
+import {
+  extractErrorMessageFromJSONRPCError,
+  getEmittedEventKeys,
+  getEmittedEventModel,
+  getModelFromModelMapping,
+} from "../utils/helpers";
+import {
+  QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME,
+  QUERY_SINGLE_COMPETITIVE_GAME,
+  QUERY_TILES_BY_COLOR,
+} from "../utils/queries";
+import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
+import { shortString } from "starknet";
 
 const Game = () => {
-  return <div>Game</div>;
+  const { gameId } = useParams();
+
+  const { account } = useAccount();
+  const { client } = useDojoSDK();
+
+  const [gameWinner, setGameWinner] = useState(null);
+
+  // Get game state
+  const [queryGameData, { data: gameData }] = useLazyQuery(
+    QUERY_SINGLE_COMPETITIVE_GAME,
+    {
+      variables: { gameId },
+    }
+  );
+
+  const [queryPlayersInGreenHouse, { data: playersInGreenHouseData }] =
+    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME, {
+      variables: { gameId, color: HEX_GAME_HOUSE.GREEN },
+    });
+
+  const [queryPlayersInYellowHouse, { data: playersInYellowHouseData }] =
+    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME, {
+      variables: { gameId, color: HEX_GAME_HOUSE.YELLOW },
+    });
+
+  const [queryGreenTilesCount, { data: greenTilesCountData }] = useLazyQuery(
+    QUERY_TILES_BY_COLOR,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.GREEN },
+    }
+  );
+
+  const [queryYellowTilesCount, { data: yellowTilesCountData }] = useLazyQuery(
+    QUERY_TILES_BY_COLOR,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.YELLOW },
+    }
+  );
+
+  const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
+  const eventEmitted = getEmittedEventModel(data);
+  const emittedEventKeys = getEmittedEventKeys(data);
+
+  const game = gameData?.octaFlipCompetitiveGameModels?.edges[0]?.node;
+  const gameStatus = hexToAscii(game?.status ?? "0x");
+  const gameStartTime = parseInt(game?.starts_at ?? 0);
+  const gameDuration = parseInt(game?.duration ?? 0);
+
+  const greenTilesCount =
+    greenTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+  const yellowTilesCount =
+    yellowTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+
+  const playersInGreenHouse =
+    playersInGreenHouseData?.octaFlipPlayerInCompetitiveGameModels?.edges ?? [];
+  const playersInYellowHouse =
+    playersInYellowHouseData?.octaFlipPlayerInCompetitiveGameModels?.edges ??
+    [];
+
+  const greenWon = gameWinner == GAME_HOUSE.GREEN;
+  const yellowWon = gameWinner == GAME_HOUSE.YELLOW;
+
+  async function startGame() {
+    if (!account) {
+      toast.error("Account not connected");
+      return;
+    }
+
+    if (!gameId) {
+      toast.error("Invalid or empty game Id");
+      return;
+    }
+
+    try {
+      const { transaction_hash } = await client.actions.startCompetitiveGame(
+        account,
+        gameId
+      );
+
+      getEvents(
+        await account.waitForTransaction(transaction_hash, {
+          retryInterval: 100,
+        })
+      );
+
+      const tx = await account.getTransactionReceipt(transaction_hash);
+
+      if (!tx.isSuccess()) {
+        toast.error("Failed to start game");
+        throw new Error("Failed to start game");
+      }
+    } catch (e: any) {
+      const errorMessage = extractErrorMessageFromJSONRPCError(
+        JSON.stringify(e)
+      );
+      toast.error(errorMessage);
+      console.error(e);
+    }
+  }
+
+  async function getGameWinner() {
+    if (!gameId) {
+      toast.error("Invalid or empty game Id");
+      return;
+    }
+
+    try {
+      const winner = await client.actions.competitiveGameWinner(gameId);
+      setGameWinner(shortString.decodeShortString(winner));
+    } catch (e: any) {
+      const errorMessage = extractErrorMessageFromJSONRPCError(
+        JSON.stringify(e)
+      );
+      toast.error(errorMessage);
+      console.error(e);
+    }
+  }
+
+  useEffect(() => {
+    if (gameId) {
+      getGameWinner();
+      queryGameData();
+      queryGreenTilesCount();
+      queryYellowTilesCount();
+      queryPlayersInGreenHouse();
+      queryPlayersInYellowHouse();
+    }
+  }, [gameId]);
+
+  useEffect(() => {
+    if (
+      eventEmitted ==
+        getModelFromModelMapping(ModelsMapping.CompetitivePlayerJoined) &&
+      emittedEventKeys[0] == gameId
+    ) {
+      queryPlayersInGreenHouse();
+      queryPlayersInYellowHouse();
+    }
+
+    if (
+      eventEmitted == getModelFromModelMapping(ModelsMapping.GameStarted) &&
+      emittedEventKeys[0] == gameId
+    ) {
+      queryGameData();
+    }
+
+    if (
+      eventEmitted == getModelFromModelMapping(ModelsMapping.TileClaim) &&
+      emittedEventKeys[0] == gameId
+    ) {
+      // console.log("Tile Claimed");
+      queryYellowTilesCount();
+      queryGreenTilesCount();
+    }
+
+    if (
+      eventEmitted ==
+        getModelFromModelMapping(ModelsMapping.CompetitiveGameEnded) &&
+      emittedEventKeys[0] == gameId
+    ) {
+      getGameWinner();
+      queryGameData();
+    }
+  }, [eventEmitted, emittedEventKeys]);
+
+  return (
+    <div className="w-full min-h-screen bg-stone-900">
+      <Header />
+      <div className="font-black text-4xl text-white w-full text-center mt-5">
+        {gameStatus == GAME_STATUS.WAITING && (
+          <div>Waiting for players to join...</div>
+        )}
+        {gameStatus == GAME_STATUS.ONGOING && (
+          <div className="text-7xl">
+            <CountdownTimer duration={gameDuration} startTime={gameStartTime} />
+          </div>
+        )}
+        {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>}
+      </div>
+      <div className="h-full w-full px-10 mt-10 text-white">
+        <div className="flex w-full gap-10 items-center">
+          <div className="rounded bg-lime-950 w-[50%] p-3 relative">
+            {gameStatus == GAME_STATUS.ONGOING && (
+              <div className="absolute text-lime-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[200px] flex justify-center items-end">
+                {greenTilesCount ?? 0}
+              </div>
+            )}
+            {gameStatus == GAME_STATUS.ENDED && greenWon && (
+              <div className="absolute text-lime-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[150px] flex justify-center items-end">
+                {"WINNER"}
+              </div>
+            )}
+
+            {playersInGreenHouse.length > 0 ? (
+              <div className="flex gap-6 items-center flex-row-reverse">
+                {playersInGreenHouse.map((player) => (
+                  <div className="flex flex-col justify-center items-center">
+                    <Tooltip text={player?.node?.player_address}>
+                      <div className="relative inline-flex items-center justify-center w-40 h-40 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+                        <img src="https://i.seadn.io/s/raw/files/f3564ef33373939b024fb791f21ec37b.png?auto=format&dpr=1&w=750" />
+                      </div>
+                    </Tooltip>
+                    <p className="font-black">
+                      {shortenHex(player?.node?.player_address, 4)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div>No players have joined</div>
+            )}
+          </div>
+          <div className="font-black text-white text-5xl">VS</div>
+          <div className="rounded bg-yellow-800 w-[50%] p-3 relative">
+            {gameStatus == GAME_STATUS.ONGOING && (
+              <div className="absolute text-amber-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[200px] flex justify-center items-end">
+                {yellowTilesCount ?? 0}
+              </div>
+            )}
+            {gameStatus == GAME_STATUS.ENDED && yellowWon && (
+              <div className="absolute text-amber-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[150px] flex justify-center items-end">
+                {"WINNER"}
+              </div>
+            )}
+            {playersInYellowHouse.length > 0 ? (
+              <div className="flex gap-6 items-center">
+                {playersInYellowHouse.map((player) => (
+                  <div className="flex flex-col justify-center items-center">
+                    <Tooltip text={player?.node?.player_address}>
+                      <div className="relative inline-flex items-center justify-center w-40 h-40 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
+                        <img src="https://i.seadn.io/s/raw/files/f3564ef33373939b024fb791f21ec37b.png?auto=format&dpr=1&w=750" />
+                      </div>
+                    </Tooltip>
+                    <p className="font-black">
+                      {shortenHex(player?.node?.player_address, 4)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div>No players have joined</div>
+            )}
+          </div>
+        </div>
+        {game?.pilot &&
+          game?.pilot == account?.address &&
+          gameStatus == GAME_STATUS.WAITING && (
+            <div className="flex w-full items-center justify-center mt-15">
+              <Button text="START" onClick={async () => await startGame()} />
+            </div>
+          )}
+      </div>
+    </div>
+  );
 };
 
 export default Game;

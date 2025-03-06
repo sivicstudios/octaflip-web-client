@@ -1,23 +1,17 @@
 import { useEffect } from "react";
-import { TILE_COLOR } from "../utils/constants";
+import { HEX_GAME_HOUSE, TILE_COLOR } from "../utils/constants";
 
 const Tile = ({
   key,
   x,
   y,
   tilesOfGame,
-  playerGreen,
-  playerYellow,
-  playerAddress,
   claimTile,
 }: {
   key: number;
   x: number;
   y: number;
   tilesOfGame: Array<any>;
-  playerGreen: string;
-  playerYellow: any;
-  playerAddress: string;
   claimTile: (x: string, y: string) => Promise<void>;
 }) => {
   const getTileColor = (): string => {
@@ -26,12 +20,12 @@ const Tile = ({
     tilesOfGame?.map((tile) => {
       const xTile = tile?.node?.x;
       const yTile = tile?.node?.y;
-      const claimer = tile?.node?.claimed;
+      const color = tile?.node?.color;
 
       if (xTile == x && yTile == y) {
-        if (claimer == playerGreen) {
+        if (color == HEX_GAME_HOUSE.GREEN) {
           tileColor = TILE_COLOR.GREEN;
-        } else if (claimer == playerYellow) {
+        } else if (color == HEX_GAME_HOUSE.YELLOW) {
           tileColor = TILE_COLOR.YELLOW;
         } else {
           tileColor = TILE_COLOR.NONE;

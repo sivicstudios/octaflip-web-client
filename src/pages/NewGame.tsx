@@ -16,6 +16,7 @@ import { useNavigate } from "react-router";
 import {
   DELAY_MILLISECONDS,
   FIVE_MINUTES_IN_SECONDS,
+  GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
 } from "../utils/constants";
 import Header from "../components/Header";
@@ -65,7 +66,7 @@ const NewGame = () => {
       const { transaction_hash } = await client.actions.createCompetitiveGame(
         account,
         GRID_SIZE,
-        FIVE_MINUTES_IN_SECONDS
+        GAME_PLAY_DURATION_IN_SECONDS
       );
       getEvents(
         await account.waitForTransaction(transaction_hash, {

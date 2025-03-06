@@ -1312,8 +1312,8 @@
   },
   "contracts": [
     {
-      "address": "0x20b2480b81a3b9a264a28ff08eabcc0374dab2a9c1d22aa4bdb9e3053d1e486",
-      "class_hash": "0x4b8b22f3a630346acf8a22937994394ff6c42ce6ff0aa70bcf5065b8f9f3cd8",
+      "address": "0x7f4208d7a91c09a20b4809467929f1d3b1d7ab822164f99c43f7dd9c7de9771",
+      "class_hash": "0x7da2ed5349c85385836b4b980352613d2ad88acf575ed2a17d75dbdb10cce7a",
       "abi": [
         {
           "type": "impl",
