@@ -6,6 +6,7 @@ const ENV: ENV_OPTIONS = import.meta.env.VITE_ENVIRONMENT;
 
 // Local host
 const LOCAL_URL = import.meta.env.VITE_LOCAL_URL;
+const SEPOLIA_URL = import.meta.env.VITE_SEPOLIA_URL;
 // Live deployment site
 const LIVE_URL = import.meta.env.VITE_LIVE_URL;
 
@@ -65,7 +66,12 @@ const OCTAFLIP_POLICIES_ADDRESS =
     ? OCTAFLIP_SEPOLIA_POLICIES_ADDRESS
     : null;
 
-const APP_URL = ENV == ENV_OPTIONS.LOCAL ? LOCAL_URL : LIVE_URL;
+const APP_URL =
+  ENV == ENV_OPTIONS.MAINNET
+    ? LIVE_URL
+    : ENV == ENV_OPTIONS.SEPOLIA
+    ? SEPOLIA_URL
+    : LOCAL_URL;
 
 const POLICIES: SessionPolicies = {
   contracts: {
