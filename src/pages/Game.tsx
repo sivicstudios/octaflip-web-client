@@ -10,12 +10,7 @@ import { CountdownTimer } from "../components/Countdown";
 import Header from "../components/Header";
 import Tooltip from "../components/Tooltip";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
-import {
-  GAME_HOUSE,
-  GAME_STATUS,
-  HEX_GAME_HOUSE,
-  TILE_COLOR,
-} from "../utils/constants";
+import { GAME_STATUS, HEX_GAME_HOUSE } from "../utils/constants";
 import {
   extractErrorMessageFromJSONRPCError,
   getEmittedEventKeys,
@@ -26,9 +21,9 @@ import {
   QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME,
   QUERY_SINGLE_COMPETITIVE_GAME,
   QUERY_TILES_BY_COLOR,
+  QUERY_TILES_OF_COMPETITIVE_GAME,
 } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
-import { shortString } from "starknet";
 
 const Game = () => {
   const { gameId } = useParams();
@@ -36,7 +31,8 @@ const Game = () => {
   const { account } = useAccount();
   const { client } = useDojoSDK();
 
-  const [gameWinner, setGameWinner] = useState(null);
+  const [greenWon, setGreenWon] = useState(false);
+  const [yellowWon, setYellowWon] = useState(false);
 
   // Get game state
   const [queryGameData, { data: gameData }] = useLazyQuery(
@@ -70,6 +66,11 @@ const Game = () => {
     }
   );
 
+  const [queryTilesOfCompetitiveGame, { data: tilesOfCompetitiveGameData }] =
+    useLazyQuery(QUERY_TILES_OF_COMPETITIVE_GAME, {
+      variables: { gameId },
+    });
+
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
   const eventEmitted = getEmittedEventModel(data);
   const emittedEventKeys = getEmittedEventKeys(data);
@@ -89,9 +90,6 @@ const Game = () => {
   const playersInYellowHouse =
     playersInYellowHouseData?.octaFlipPlayerInCompetitiveGameModels?.edges ??
     [];
-
-  const greenWon = gameWinner == GAME_HOUSE.GREEN;
-  const yellowWon = gameWinner == GAME_HOUSE.YELLOW;
 
   async function startGame() {
     if (!account) {
@@ -132,21 +130,27 @@ const Game = () => {
   }
 
   async function getGameWinner() {
-    if (!gameId) {
-      toast.error("Invalid or empty game Id");
-      return;
-    }
+    const tilesData = await queryTilesOfCompetitiveGame();
+    const tiles = tilesData?.data?.octaFlipTileCompetitiveModels?.edges ?? [];
 
-    try {
-      const winner = await client.actions.competitiveGameWinner(gameId);
-      setGameWinner(shortString.decodeShortString(winner));
-    } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
-    }
+    let yellowClaimed = 0;
+    let greenClaimed = 0;
+
+    Promise.all([
+      tiles.map((tileData) => {
+        const tileColor = tileData?.node?.color;
+        if (tileColor == HEX_GAME_HOUSE.YELLOW) {
+          yellowClaimed++;
+        }
+
+        if (tileColor == HEX_GAME_HOUSE.GREEN) {
+          greenClaimed++;
+        }
+
+        setGreenWon(greenClaimed > yellowClaimed);
+        setYellowWon(yellowClaimed > greenClaimed);
+      }),
+    ]);
   }
 
   useEffect(() => {

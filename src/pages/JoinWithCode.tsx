@@ -103,7 +103,7 @@ const JoinWithCode = () => {
               value={gameId}
             />
             <Button
-              text="JOIN"
+              text={joiningGame ? "JOINING..." : "JOIN"}
               disabled={joiningGame}
               onClick={async () => await joinGame()}
             />
