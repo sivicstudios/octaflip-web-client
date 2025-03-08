@@ -38,6 +38,6 @@ export const QUERY_LIMIT = 1000000;
 export const ONE_HOUR_IN_SECONDS = 3600;
 export const FIVE_MINUTES_IN_SECONDS = 300;
 
-export const GAME_PLAY_DURATION_IN_SECONDS = 300; // 10 minutes
+export const GAME_PLAY_DURATION_IN_SECONDS = 600; // 10 minutes
 
 export const GRID_SIZE = 8;
