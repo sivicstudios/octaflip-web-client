@@ -28,8 +28,6 @@ const Header = () => {
             <span className="text-stone-400">FLIP</span>
           </h2>
           <div className="flex gap-20">
-            {/* <NavButton text="New" onClick={() => navigate("/new")} />
-            <NavButton text="Join" onClick={() => navigate("/join")} /> */}
             <NavButton text="Home" onClick={() => navigate("/")} />
           </div>
 

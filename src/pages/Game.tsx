@@ -24,6 +24,8 @@ import {
   QUERY_TILES_OF_COMPETITIVE_GAME,
 } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
+import JazzIcon, { jsNumberForAddress } from "react-jazzicon";
+import UsernameOrAddress from "../components/UsernameOrAddress";
 
 const Game = () => {
   const { gameId } = useParams();
@@ -33,6 +35,9 @@ const Game = () => {
 
   const [greenWon, setGreenWon] = useState(false);
   const [yellowWon, setYellowWon] = useState(false);
+  const [isTie, setIsTie] = useState(false);
+  const [yellowCount, setYellowCount] = useState(0);
+  const [greenCount, setGreenCount] = useState(0);
 
   // Get game state
   const [queryGameData, { data: gameData }] = useLazyQuery(
@@ -147,8 +152,12 @@ const Game = () => {
           greenClaimed++;
         }
 
+        setGreenCount(greenClaimed);
+        setYellowCount(yellowClaimed);
+
         setGreenWon(greenClaimed > yellowClaimed);
         setYellowWon(yellowClaimed > greenClaimed);
+        setIsTie(greenClaimed == yellowClaimed);
       }),
     ]);
   }
@@ -185,7 +194,6 @@ const Game = () => {
       eventEmitted == getModelFromModelMapping(ModelsMapping.TileClaim) &&
       emittedEventKeys[0] == gameId
     ) {
-      // console.log("Tile Claimed");
       queryYellowTilesCount();
       queryGreenTilesCount();
     }
@@ -203,6 +211,7 @@ const Game = () => {
   return (
     <div className="w-full min-h-screen bg-stone-900">
       <Header />
+
       <div className="font-black text-4xl text-white w-full text-center mt-5">
         {gameStatus == GAME_STATUS.WAITING && (
           <div>Waiting for players to join...</div>
@@ -214,31 +223,34 @@ const Game = () => {
         )}
         {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>}
       </div>
+
       <div className="h-full w-full px-10 mt-10 text-white">
-        <div className="flex w-full gap-10 items-center">
+        <div className="flex w-full gap-10 items-start">
           <div className="rounded bg-lime-950 w-[50%] p-3 relative">
             {gameStatus == GAME_STATUS.ONGOING && (
               <div className="absolute text-lime-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[200px] flex justify-center items-end">
                 {greenTilesCount ?? 0}
               </div>
             )}
-            {gameStatus == GAME_STATUS.ENDED && greenWon && (
-              <div className="absolute text-lime-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[150px] flex justify-center items-end">
-                {"WINNER"}
-              </div>
-            )}
 
             {playersInGreenHouse.length > 0 ? (
-              <div className="flex gap-6 items-center flex-row-reverse">
+              <div className="flex gap-6 items-center flex-row-reverse justify-center flex-wrap">
                 {playersInGreenHouse.map((player) => (
                   <div className="flex flex-col justify-center items-center">
                     <Tooltip text={player?.node?.player_address}>
                       <div className="relative inline-flex items-center justify-center w-40 h-40 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-                        <img src="https://i.seadn.io/s/raw/files/f3564ef33373939b024fb791f21ec37b.png?auto=format&dpr=1&w=750" />
+                        <JazzIcon
+                          diameter={160}
+                          seed={jsNumberForAddress(
+                            player?.node?.player_address ?? 0
+                          )}
+                        />
                       </div>
                     </Tooltip>
                     <p className="font-black">
-                      {shortenHex(player?.node?.player_address, 4)}
+                      <UsernameOrAddress
+                        address={player?.node?.player_address ?? null}
+                      />
                     </p>
                   </div>
                 ))}
@@ -247,29 +259,34 @@ const Game = () => {
               <div>No players have joined</div>
             )}
           </div>
-          <div className="font-black text-white text-5xl">VS</div>
+
+          <div className="font-black text-white text-5xl mt-20">VS</div>
+
           <div className="rounded bg-yellow-800 w-[50%] p-3 relative">
             {gameStatus == GAME_STATUS.ONGOING && (
               <div className="absolute text-amber-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[200px] flex justify-center items-end">
                 {yellowTilesCount ?? 0}
               </div>
             )}
-            {gameStatus == GAME_STATUS.ENDED && yellowWon && (
-              <div className="absolute text-amber-500 cursor-not-allowed inset-0 bg-stone-900/80 z-[9999] font-black text-[150px] flex justify-center items-end">
-                {"WINNER"}
-              </div>
-            )}
+
             {playersInYellowHouse.length > 0 ? (
-              <div className="flex gap-6 items-center">
+              <div className="flex gap-6 items-center flex-row flex-wrap justify-center">
                 {playersInYellowHouse.map((player) => (
                   <div className="flex flex-col justify-center items-center">
                     <Tooltip text={player?.node?.player_address}>
                       <div className="relative inline-flex items-center justify-center w-40 h-40 overflow-hidden bg-gray-100 rounded-full dark:bg-gray-600">
-                        <img src="https://i.seadn.io/s/raw/files/f3564ef33373939b024fb791f21ec37b.png?auto=format&dpr=1&w=750" />
+                        <JazzIcon
+                          diameter={160}
+                          seed={jsNumberForAddress(
+                            player?.node?.player_address ?? "0x"
+                          )}
+                        />
                       </div>
                     </Tooltip>
                     <p className="font-black">
-                      {shortenHex(player?.node?.player_address, 4)}
+                      <UsernameOrAddress
+                        address={player?.node?.player_address ?? null}
+                      />
                     </p>
                   </div>
                 ))}
@@ -287,6 +304,48 @@ const Game = () => {
             </div>
           )}
       </div>
+
+      {/* Game Stats */}
+      {gameStatus == GAME_STATUS.ENDED && (
+        <div className="w-full text-center text-white pt-[100px] font-black">
+          <p className="text-5xl underline">GAME STATS</p>
+          <div className="flex justify-between px-[150px] pt-10">
+            <div className="w-[350px]">
+              <p className="text-2xl">Total number of players</p>
+              <p className="text-6xl text-lime-500">
+                {playersInGreenHouse?.length ?? 0}
+              </p>
+            </div>
+            <div className="w-[350px]">
+              <p className="text-2xl">Total number of players</p>
+              <p className="text-6xl text-amber-500">
+                {playersInYellowHouse?.length ?? 0}
+              </p>
+            </div>
+          </div>
+          <div className="flex justify-between px-[150px] pt-10">
+            <div className="w-[350px]">
+              <p className="text-2xl">Total score</p>
+              <p className="text-6xl text-lime-500">{greenTilesCount}</p>
+            </div>
+            <div className="w-[350px]">
+              <p className="text-2xl">Total score</p>
+              <p className="text-6xl text-amber-500">{yellowTilesCount}</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {gameStatus == GAME_STATUS.ENDED && (
+        <div className="w-full text-center text-white pt-[100px] font-black pb-20">
+          <p className="text-7xl underline mb-10">WINNER</p>
+          {yellowWon && (
+            <div className="text-amber-500 text-5xl">TEAM YELLOW</div>
+          )}
+          {greenWon && <div className="text-lime-500 text-5xl">TEAM GREEN</div>}
+          {isTie && <div className="text-5xl">TIE</div>}
+        </div>
+      )}
     </div>
   );
 };
