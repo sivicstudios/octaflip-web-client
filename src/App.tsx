@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import { useNavigate } from "react-router";
 import Button from "./components/Button";
+import Footer from "./components/Footer";
 const App = () => {
   let navigate = useNavigate();
 
@@ -18,6 +19,7 @@ const App = () => {
             </div>
           </div>
         </div>
+        <Footer />
       </div>
     </>
   );

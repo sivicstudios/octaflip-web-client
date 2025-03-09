@@ -1,8 +1,8 @@
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { getEvents } from "@dojoengine/utils";
+import { getEvents, hexToAscii } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
-import { useQuery, useSubscription } from "@apollo/client";
+import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
 import { toast } from "react-toastify";
 import {
   copyToClipboard,
@@ -20,13 +20,17 @@ import {
   GRID_SIZE,
 } from "../utils/constants";
 import Header from "../components/Header";
-import { QUERY_PLAYERS_IN_GAME } from "../utils/queries";
+import {
+  QUERY_PLAYERS_IN_GAME,
+  QUERY_SINGLE_COMPETITIVE_GAME,
+} from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "../components/Button";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
+import Footer from "../components/Footer";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -38,6 +42,14 @@ const NewGame = () => {
   const navigate = useNavigate();
 
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
+
+  // Get game state
+  const [queryGameData, { data: gameData }] = useLazyQuery(
+    QUERY_SINGLE_COMPETITIVE_GAME,
+    {
+      variables: { gameId },
+    }
+  );
 
   if (
     getEmittedEventModel(data) ==
@@ -75,6 +87,12 @@ const NewGame = () => {
       );
 
       const tx: any = await account.getTransactionReceipt(transaction_hash);
+
+      if (!tx.isSuccess()) {
+        toast.error("Failed to create new game");
+        throw new Error("Failed to create new game");
+      }
+
       const gameId = tx.events[0].data[3];
 
       if (!gameId) {
@@ -109,6 +127,14 @@ const NewGame = () => {
 
     try {
       setJoiningGame(true);
+      const game = await queryGameData({ variables: { gameId } });
+      const gameCount =
+        game.data?.octaFlipCompetitiveGameModels?.edges?.length ?? 0;
+
+      if (gameCount < 1) {
+        navigate("/");
+      }
+
       const join = await client.actions.joinCompetitiveGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
@@ -206,6 +232,7 @@ const NewGame = () => {
           </div>
         )}
       </div>
+      <Footer />
     </>
   );
 };

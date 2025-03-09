@@ -31,6 +31,8 @@ import Button from "./Button";
 const Board = () => {
   const { gameId } = useParams();
 
+  const [starting, setStarting] = useState(false);
+
   const { account } = useAccount();
   const { client } = useDojoSDK();
 
@@ -101,7 +103,13 @@ const Board = () => {
       return;
     }
 
+    if (game?.number_of_players < 2) {
+      toast.error("Need atleast two players to start");
+      return;
+    }
+
     try {
+      setStarting(true);
       const { transaction_hash } = await client.actions.startCompetitiveGame(
         account,
         gameId
@@ -125,6 +133,8 @@ const Board = () => {
       );
       toast.error(errorMessage);
       console.error(e);
+    } finally {
+      setStarting(false);
     }
   }
 
@@ -294,7 +304,11 @@ const Board = () => {
             {game?.pilot &&
               game?.pilot == account?.address &&
               gameStatus == GAME_STATUS.WAITING && (
-                <Button text="START" onClick={async () => await startGame()} />
+                <Button
+                  disabled={starting}
+                  text={starting ? "STARTING..." : "START"}
+                  onClick={async () => await startGame()}
+                />
               )}
             <div className="flex flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
               <div className="w-12 h-12 rounded-full bg-amber-300 border-2 border-amber-600 flex-none">

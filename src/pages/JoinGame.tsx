@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 import Button from "../components/Button";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
@@ -113,6 +114,7 @@ const JoinGame = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 };
