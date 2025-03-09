@@ -244,7 +244,6 @@ const Game = () => {
         <MobileResponsiveWarning />
       ) : (
         <>
-          {" "}
           <div className="font-black text-4xl text-white w-full text-center mt-5">
             {gameStatus == GAME_STATUS.WAITING && (
               <div>Waiting for players to join...</div>
@@ -388,6 +387,7 @@ const Game = () => {
         </>
       )}
 
+      <div className="h-[50px] bg-stone-900"></div>
       <Footer />
     </div>
   );

@@ -1,6 +1,6 @@
 const Footer = () => {
   return (
-    <footer className="bg-stone-900 w-full text-white underline flex flex-col gap-2 justify-center items-center pb-5">
+    <footer className="bg-stone-900 w-full text-white underline flex flex-col gap-2 justify-center items-center pb-5 pt-5">
       <a href="https://x.com/octaflip" className="hover:underline">
         Follow us on X
       </a>
