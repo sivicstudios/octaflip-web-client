@@ -27,6 +27,7 @@ import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import JazzIcon, { jsNumberForAddress } from "react-jazzicon";
 import UsernameOrAddress from "../components/UsernameOrAddress";
 import MobileResponsiveWarning from "../components/MobileResponsiveWarning";
+import Footer from "../components/Footer";
 
 const Game = () => {
   const { gameId } = useParams();
@@ -191,6 +192,7 @@ const Game = () => {
         getModelFromModelMapping(ModelsMapping.CompetitivePlayerJoined) &&
       emittedEventKeys[0] == gameId
     ) {
+      queryGameData();
       queryPlayersInGreenHouse();
       queryPlayersInYellowHouse();
     }
@@ -280,11 +282,11 @@ const Game = () => {
                             />
                           </div>
                         </Tooltip>
-                        <p className="font-black">
+                        <div className="font-black">
                           <UsernameOrAddress
                             address={player?.node?.player_address ?? null}
                           />
-                        </p>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -385,6 +387,8 @@ const Game = () => {
           )}
         </>
       )}
+
+      <Footer />
     </div>
   );
 };

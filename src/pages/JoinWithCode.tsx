@@ -6,6 +6,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "react-toastify";
 import Button from "../components/Button";
+import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { DELAY_MILLISECONDS } from "../utils/constants";
 import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
@@ -110,6 +111,7 @@ const JoinWithCode = () => {
           </div>
         </div>
       </div>
+      <Footer />
     </>
   );
 };
