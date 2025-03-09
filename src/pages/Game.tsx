@@ -348,13 +348,13 @@ const Game = () => {
               <p className="text-5xl underline">GAME STATS</p>
               <div className="flex justify-between px-[150px] pt-10">
                 <div className="w-[350px]">
-                  <p className="text-2xl">Total number of players</p>
+                  <p className="text-2xl">Number of players in this team</p>
                   <p className="text-6xl text-lime-500">
                     {playersInGreenHouse?.length ?? 0}
                   </p>
                 </div>
                 <div className="w-[350px]">
-                  <p className="text-2xl">Total number of players</p>
+                  <p className="text-2xl">Number of players in this team</p>
                   <p className="text-6xl text-amber-500">
                     {playersInYellowHouse?.length ?? 0}
                   </p>
