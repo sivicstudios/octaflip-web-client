@@ -36,6 +36,7 @@ const Game = () => {
   const [greenWon, setGreenWon] = useState(false);
   const [yellowWon, setYellowWon] = useState(false);
   const [isTie, setIsTie] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [yellowCount, setYellowCount] = useState(0);
   const [greenCount, setGreenCount] = useState(0);
 
@@ -107,7 +108,13 @@ const Game = () => {
       return;
     }
 
+    if (game?.number_of_players < 2) {
+      toast.error("Need atleast two players to start");
+      return;
+    }
+
     try {
+      setStarting(true);
       const { transaction_hash } = await client.actions.startCompetitiveGame(
         account,
         gameId
@@ -131,6 +138,8 @@ const Game = () => {
       );
       toast.error(errorMessage);
       console.error(e);
+    } finally {
+      setStarting(false);
     }
   }
 
@@ -300,7 +309,11 @@ const Game = () => {
           game?.pilot == account?.address &&
           gameStatus == GAME_STATUS.WAITING && (
             <div className="flex w-full items-center justify-center mt-15">
-              <Button text="START" onClick={async () => await startGame()} />
+              <Button
+                disabled={starting}
+                text={starting ? "STARTING..." : "START"}
+                onClick={async () => await startGame()}
+              />
             </div>
           )}
       </div>
