@@ -22,6 +22,7 @@ import Board from "./components/Board";
 import apollo_client from "./apollo-client";
 import Game from "./pages/Game";
 import JoinWithCode from "./pages/JoinWithCode";
+import Claim from "./pages/Claim";
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -65,6 +66,7 @@ async function main() {
                 <Route path="join/:gameId" element={<JoinWithCode />} />
                 <Route path="play/:gameId" element={<Board />} />
                 <Route path="game/:gameId" element={<Game />} />
+                <Route path="claim" element={<Claim />} />
               </Routes>
               <ToastContainer className="font-black" />
             </BrowserRouter>
