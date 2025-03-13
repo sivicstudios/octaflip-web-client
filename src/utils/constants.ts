@@ -41,3 +41,6 @@ export const FIVE_MINUTES_IN_SECONDS = 300;
 export const GAME_PLAY_DURATION_IN_SECONDS = 300; // 5 minutes
 
 export const GRID_SIZE = 8;
+
+export const USDT_TOKEN_ADDRESS =
+  "0x068f5c6a61780768455de69077e07e89787839bf8166decfbf92b645209c0fb8";
