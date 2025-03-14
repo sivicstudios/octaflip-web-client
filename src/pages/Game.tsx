@@ -1,7 +1,7 @@
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { getEvents, hexToAscii, shortenHex } from "@dojoengine/utils";
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { useAccount } from "@starknet-react/core";
+import { useAccount, useExplorer } from "@starknet-react/core";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { toast } from "react-toastify";
@@ -34,6 +34,7 @@ const Game = () => {
 
   const { account } = useAccount();
   const { client } = useDojoSDK();
+  const explorer = useExplorer();
 
   const [greenWon, setGreenWon] = useState(false);
   const [yellowWon, setYellowWon] = useState(false);
@@ -281,11 +282,17 @@ const Game = () => {
                             />
                           </div>
                         </Tooltip>
-                        <div className="font-black">
-                          <UsernameOrAddress
-                            address={player?.node?.player_address ?? null}
-                          />
-                        </div>
+                        <a
+                          href={explorer.contract(player?.node?.player_address)}
+                          target="blank"
+                          rel="noreferrer"
+                        >
+                          <div className="font-black">
+                            <UsernameOrAddress
+                              address={player?.node?.player_address ?? null}
+                            />
+                          </div>
+                        </a>
                       </div>
                     ))}
                   </div>
@@ -317,11 +324,17 @@ const Game = () => {
                             />
                           </div>
                         </Tooltip>
-                        <div className="font-black">
-                          <UsernameOrAddress
-                            address={player?.node?.player_address ?? null}
-                          />
-                        </div>
+                        <a
+                          href={explorer.contract(player?.node?.player_address)}
+                          target="blank"
+                          rel="noreferrer"
+                        >
+                          <div className="font-black">
+                            <UsernameOrAddress
+                              address={player?.node?.player_address ?? null}
+                            />
+                          </div>
+                        </a>
                       </div>
                     ))}
                   </div>
