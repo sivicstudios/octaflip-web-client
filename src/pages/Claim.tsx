@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
-import { USDT_TOKEN_ADDRESS } from "../utils/constants";
+import { USDC_TOKEN_ADDRESS } from "../utils/constants";
 import { getERC20Contract } from "../utils/erc20";
 
 const Claim = () => {
@@ -18,7 +18,7 @@ const Claim = () => {
   const { account } = useAccount();
 
   async function fetchBalance() {
-    getERC20Contract(USDT_TOKEN_ADDRESS).then(async (contract) => {
+    getERC20Contract(USDC_TOKEN_ADDRESS).then(async (contract) => {
       const bal = await contract.functions.balance_of(account?.address);
       setBal(bal);
     });
@@ -44,7 +44,7 @@ const Claim = () => {
     setTxnHash(undefined);
     try {
       const res = await (
-        await getERC20Contract(USDT_TOKEN_ADDRESS, account)
+        await getERC20Contract(USDC_TOKEN_ADDRESS, account)
       ).functions.transfer(recipient, bal);
 
       if (res.code == "SUCCESS") {
@@ -91,7 +91,7 @@ const Claim = () => {
 
           <p className="text-green-500">
             {account?.address
-              ? `Bal: ${BigNumber(bal).shiftedBy(-6).toString()} USDT`
+              ? `Bal: ${BigNumber(bal).shiftedBy(-6).toString()} USDC`
               : "Account not connected"}
           </p>
           <Button
