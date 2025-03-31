@@ -7,6 +7,7 @@ import {
 import { useCallback, useEffect, useState } from "react";
 import ControllerConnector from "@cartridge/connector/controller";
 import CtrlrImg from "./../assets/images/ctrlr.png";
+import UsernameCard from "./UsernameCard";
 
 export function ConnectWallet() {
   const { connectAsync, connectors } = useConnect();
@@ -45,11 +46,8 @@ export function ConnectWallet() {
     return (
       <div className="">
         <div style={{ display: "flex", gap: "1rem" }}>
-          <button
-            onClick={() => disconnect()}
-            className="text-amber-400 border font-black cursor-pointer border-amber-400 p-3 rounded "
-          >
-            {username ? username : "Connected"}
+          <button onClick={() => disconnect()}>
+            <UsernameCard text={username ? username : "Connected"} />
           </button>
         </div>
       </div>
@@ -58,23 +56,25 @@ export function ConnectWallet() {
 
   return (
     <div className="flex flex-col items-center">
-      <h2 className="text-white font-black">Connect</h2>
       <div className="flex">
         {connectors.map((connector) => (
           <button
             key={connector.id}
             onClick={() => connect(connector)}
             disabled={!connector.available()}
-            className="text-white border flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
+            className="flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
-            <img
-              alt="connector-icon"
-              height={60}
-              width={60}
-              src={`${connector?.icon}`}
-            />
+            {!isWalletConnecting(connector.id) && (
+              <img
+                alt="connector-icon"
+                height={45}
+                width={45}
+                src={`${connector?.icon}`}
+              />
+            )}
+
             {isWalletConnecting(connector.id) && (
-              <div className="text-amber-400 font-black">Connecting...</div>
+              <div className="text-amber-400 text-[12px]">Connecting...</div>
             )}
           </button>
         ))}

@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ToastContainer } from "react-toastify";
+import "./index.css";
 
 import App from "./App.tsx";
 
@@ -24,6 +25,8 @@ import Game from "./pages/Game";
 import JoinWithCode from "./pages/JoinWithCode";
 import Claim from "./pages/Claim";
 import IntroAnimation from "./pages/Intro.tsx";
+import { SoundProvider } from "./context/sound-context.tsx";
+import Account from "./pages/Account.tsx";
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -59,19 +62,22 @@ async function main() {
           clientFn={setupWorld}
         >
           <StarknetProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="" element={<IntroAnimation />} />
-                <Route path="home" element={<App />} />
-                <Route path="new" element={<NewGame />} />
-                <Route path="join" element={<JoinGame />} />
-                <Route path="join/:gameId" element={<JoinWithCode />} />
-                <Route path="play/:gameId" element={<Board />} />
-                <Route path="game/:gameId" element={<Game />} />
-                <Route path="claim" element={<Claim />} />
-              </Routes>
-              <ToastContainer className="font-black" />
-            </BrowserRouter>
+            <SoundProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="" element={<IntroAnimation />} />
+                  <Route path="home" element={<App />} />
+                  <Route path="new" element={<NewGame />} />
+                  <Route path="join" element={<JoinGame />} />
+                  <Route path="join/:gameId" element={<JoinWithCode />} />
+                  <Route path="play/:gameId" element={<Board />} />
+                  <Route path="game/:gameId" element={<Game />} />
+                  <Route path="claim" element={<Claim />} />
+                  <Route path="account" element={<Account />} />
+                </Routes>
+                <ToastContainer className="font-black" />
+              </BrowserRouter>
+            </SoundProvider>
           </StarknetProvider>
         </DojoSdkProvider>
       </ApolloProvider>

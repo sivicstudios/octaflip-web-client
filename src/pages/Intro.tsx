@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Gamepad2, Zap, ArrowRight, Power } from "lucide-react";
 import { useNavigate } from "react-router";
+import { useSound } from "../context/sound-context";
 
 const generateInitialTiles = () =>
   Array.from({ length: 64 }).map(() => Math.random() < 0.5);
@@ -11,6 +12,7 @@ const IntroAnimation = () => {
   const [showButton, setShowButton] = useState(false);
   const [pixelPosition, setPixelPosition] = useState({ x: 0, y: 0 });
 
+  const { playBackgroundMusic } = useSound();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,7 +27,7 @@ const IntroAnimation = () => {
 
     const timer = setTimeout(() => {
       setShowButton(true);
-    }, 3000);
+    }, 1000);
 
     // Background animation interval
     const bgInterval = setInterval(() => {
@@ -238,7 +240,7 @@ const IntroAnimation = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              className="mt-8 text-4xl text-amber-500 -tracking-widest"
+              className="mt-8 text-3xl text-amber-500 -tracking-widest"
               style={{
                 fontFamily: "'Stalinist One', sans-serif",
                 textShadow: "3px 3px 0px rgba(0,0,0,0.3)",
@@ -260,7 +262,10 @@ const IntroAnimation = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 1 }}
-              onClick={() => navigate("home")}
+              onClick={() => {
+                playBackgroundMusic();
+                navigate("home");
+              }}
               className="cursor-pointer mt-15 w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-zinc-900 font-bold py-3 rounded-none transition-all duration-200 shadow-[0_0_10px_rgba(249,115,22,0.3)] hover:shadow-[0_0_15px_rgba(249,115,22,0.5)] border-2 border-amber-500 uppercase tracking-widest"
               style={{ fontFamily: "'Press Start 2P', cursive" }}
             >
