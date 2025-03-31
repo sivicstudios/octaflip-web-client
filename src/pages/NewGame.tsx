@@ -195,6 +195,8 @@ const NewGame = () => {
                 <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
               </HoverText>
             )}
+
+            <div className="text-3xl text-amber-400 w-full text-center">"Invite your squad. Crush the board together."</div>
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
               <span className="text-md px-4 text-center font-black text-amber-400">
                 Share...
