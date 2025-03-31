@@ -44,7 +44,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={25} height={25} src={noSoundPNG} />
+                <img width={20} height={20} src={noSoundPNG} />
               </button>
             )}
             {playingBackgroundMusic && (
@@ -55,7 +55,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={25} height={25} src={soundPNG} />
+                <img width={20} height={20} src={soundPNG} />
               </button>
             )}
 

@@ -4,7 +4,7 @@ import { useDojoSDK } from "@dojoengine/sdk/react";
 import { useAccount, useExplorer } from "@starknet-react/core";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import Button from "../components/Button";
 import { CountdownTimer } from "../components/Countdown";
 import Header from "../components/Header";

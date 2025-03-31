@@ -12,7 +12,6 @@ import {
   QUERY_TILE_CLAIMER,
 } from "../utils/queries";
 import { useAccount } from "@starknet-react/core";
-import { toast } from "react-toastify";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { getEvents, hexToAscii } from "@dojoengine/utils";
 import {
@@ -28,6 +27,7 @@ import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "./Button";
 import Footer from "./Footer";
+import { toast } from "sonner";
 
 const Board = () => {
   const { gameId } = useParams();

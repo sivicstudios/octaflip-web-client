@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ToastContainer } from "react-toastify";
+import { Toaster } from 'sonner';
 import "./index.css";
 
 import App from "./App.tsx";
@@ -75,7 +75,7 @@ async function main() {
                   <Route path="claim" element={<Claim />} />
                   <Route path="account" element={<Account />} />
                 </Routes>
-                <ToastContainer className="font-black" />
+                <Toaster />
               </BrowserRouter>
             </SoundProvider>
           </StarknetProvider>

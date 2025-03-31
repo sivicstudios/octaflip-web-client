@@ -4,7 +4,7 @@ import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import Header from "../components/Header";

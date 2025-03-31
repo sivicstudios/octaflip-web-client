@@ -1,7 +1,7 @@
 import { useAccount, useBalance, useExplorer } from "@starknet-react/core";
 import BigNumber from "bignumber.js";
 import React, { useEffect, useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import Button from "../components/Button";
 import Footer from "../components/Footer";
 import Header from "../components/Header";

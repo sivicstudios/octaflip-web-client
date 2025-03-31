@@ -3,7 +3,7 @@ import { getEvents, hexToAscii } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
 import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import {
   copyToClipboard,
   delay,

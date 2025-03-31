@@ -1,4 +1,4 @@
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { ONE_HOUR_IN_SECONDS } from "./constants";
 
 // Function to extract the error message from a JSONRPC error object
