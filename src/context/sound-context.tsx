@@ -22,7 +22,7 @@ export const useSound = () => {
 };
 
 export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [musicVolume, setMusicVolume] = useState(0.2); // Default music volume 50%
+    const [musicVolume, setMusicVolume] = useState(0.1); // Default music volume 50%
     const [sfxVolume, setSfxVolume] = useState(1.0); // Default sound effect volume 100%
     const backgroundAudioRef = useRef<HTMLAudioElement | null>(null);
 

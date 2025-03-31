@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-
 import { ArrowRight } from "lucide-react";
 
 const MainButton = (props) => {
@@ -10,6 +9,7 @@ const MainButton = (props) => {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1 }}
         onClick={props.onClick}
+        disabled={props.disabled}
         className="cursor-pointer mt-5 w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-zinc-900 font-bold py-3 rounded-none transition-all duration-200 shadow-[0_0_10px_rgba(249,115,22,0.3)] hover:shadow-[0_0_15px_rgba(249,115,22,0.5)] border-2 border-amber-500 uppercase tracking-widest"
         style={{ fontFamily: "'Press Start 2P', cursive" }}
       >

@@ -31,6 +31,9 @@ import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
 import Footer from "../components/Footer";
+import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import Loading from "../components/Loading";
+import MainButton from "../components/MainButton";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -178,26 +181,22 @@ const NewGame = () => {
   }, [account]);
 
   return (
-    <>
-      <Header />
-      <div className="bg-stone-900 w-full min-h-screen h-full font-black">
+    <AnimatingBackgroundLayout>
+      <div
+        className="w-full"
+        style={{ fontFamily: "'Stalinist One', monospace" }}
+      >
         {creatingNewGame ? (
-          <div className="text-white text-2xl w-full h-screen flex justify-center items-center">
-            Creating new game...
-          </div>
+          <Loading />
         ) : (
-          <div
-            className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
-          >
+          <div className="w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
               <HoverText text={"Accout not connected"}>
                 <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
               </HoverText>
             )}
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
-              <span
-                className={`text-md py-2 px-4 text-center font-black text-stone-600 `}
-              >
+              <span className="text-md px-4 text-center font-black text-amber-400">
                 Share...
               </span>
               <QRCode
@@ -218,13 +217,13 @@ const NewGame = () => {
                 onClick={async () => await copyToClipboard(gameId)}
               />
               <span
-                className={`text-md py-2 px-4 text-center font-black text-stone-100 `}
+                className={`text-md py-2 px-4 text-center font-black text-amber-400 `}
               >
                 Waiting for opponent...
               </span>
             </div>
 
-            <Button
+            <MainButton
               text="Play"
               disabled={gameId.length == 0}
               onClick={async () => navigate(`/play/${gameId}`)}
@@ -232,8 +231,7 @@ const NewGame = () => {
           </div>
         )}
       </div>
-      <Footer />
-    </>
+    </AnimatingBackgroundLayout>
   );
 };
 

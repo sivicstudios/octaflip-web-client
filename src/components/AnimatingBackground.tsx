@@ -42,7 +42,7 @@ const AnimatingBackgroundLayout = ({ children }) => {
   }, []);
 
   return (
-    <div className="flex font-black items-center justify-center h-screen w-full bg-black overflow-hidden relative">
+    <div className="flex flex-col font-black items-center justify-start min-h-screen w-full bg-black overflow-hidden relative">
       {/* Background Animation Elements - Start */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* CRT Scanlines Effect */}

@@ -8,10 +8,8 @@ import soundPNG from "../assets/images/sound.png";
 import noSoundPNG from "../assets/images/no-sound.png";
 import logoutPNG from "../assets/images/logout.png";
 
-// import component 👇
 import Drawer from "react-modern-drawer";
 
-//import styles 👇
 import "react-modern-drawer/dist/index.css";
 import { useState } from "react";
 import { useSound } from "../context/sound-context";
