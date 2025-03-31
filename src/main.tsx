@@ -23,6 +23,7 @@ import apollo_client from "./apollo-client";
 import Game from "./pages/Game";
 import JoinWithCode from "./pages/JoinWithCode";
 import Claim from "./pages/Claim";
+import IntroAnimation from "./pages/Intro.tsx";
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -60,7 +61,8 @@ async function main() {
           <StarknetProvider>
             <BrowserRouter>
               <Routes>
-                <Route path="/" element={<App />} />
+                <Route path="" element={<IntroAnimation />} />
+                <Route path="home" element={<App />} />
                 <Route path="new" element={<NewGame />} />
                 <Route path="join" element={<JoinGame />} />
                 <Route path="join/:gameId" element={<JoinWithCode />} />
