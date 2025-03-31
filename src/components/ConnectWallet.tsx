@@ -2,17 +2,14 @@ import {
   Connector,
   useAccount,
   useConnect,
-  useDisconnect,
 } from "@starknet-react/core";
 import { useCallback, useEffect, useState } from "react";
 import ControllerConnector from "@cartridge/connector/controller";
-import CtrlrImg from "./../assets/images/ctrlr.png";
 import UsernameCard from "./UsernameCard";
 
 export function ConnectWallet() {
   const { connectAsync, connectors } = useConnect();
   const { address } = useAccount();
-  const { disconnect } = useDisconnect();
   const [pendingConnectorId, setPendingConnectorId] = useState<
     string | undefined
   >(undefined);
@@ -46,9 +43,7 @@ export function ConnectWallet() {
     return (
       <div className="">
         <div style={{ display: "flex", gap: "1rem" }}>
-          <button onClick={() => disconnect()}>
             <UsernameCard text={username ? username : "Connected"} />
-          </button>
         </div>
       </div>
     );

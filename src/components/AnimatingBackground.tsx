@@ -12,8 +12,6 @@ const AnimatingBackgroundLayout = ({ children }) => {
   const [showButton, setShowButton] = useState(false);
   const [pixelPosition, setPixelPosition] = useState({ x: 0, y: 0 });
 
-  const navigate = useNavigate();
-
   useEffect(() => {
     const interval = setInterval(() => {
       setTiles((prevTiles) => {

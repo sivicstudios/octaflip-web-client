@@ -1,4 +1,3 @@
-import React from "react";
 import { motion } from "framer-motion";
 
 import { ArrowRight } from "lucide-react";
@@ -32,21 +31,23 @@ const MainButton = (props) => {
           >
             {props?.text}
           </motion.span>
-          <motion.div
-            animate={{
-              x: [0, 5, 0],
-              opacity: [1, 0.8, 1],
-            }}
-            transition={{
-              duration: 1,
-              repeat: Infinity,
-              repeatType: "loop",
-              ease: "easeInOut",
-            }}
-            className="ml-2"
-          >
-            <ArrowRight className="h-4 w-4" />
-          </motion.div>
+          {!props.noArrow && (
+            <motion.div
+              animate={{
+                x: [0, 5, 0],
+                opacity: [1, 0.8, 1],
+              }}
+              transition={{
+                duration: 1,
+                repeat: Infinity,
+                repeatType: "loop",
+                ease: "easeInOut",
+              }}
+              className="ml-2"
+            >
+              <ArrowRight className="h-4 w-4" />
+            </motion.div>
+          )}
         </div>
       </motion.button>
     </div>
