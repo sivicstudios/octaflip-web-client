@@ -1,8 +1,8 @@
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { getEvents, hexToAscii } from "@dojoengine/utils";
+import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
-import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
+import { useLazyQuery, useSubscription } from "@apollo/client";
 import { toast } from "sonner";
 import {
   copyToClipboard,
@@ -15,29 +15,24 @@ import {
 import { useNavigate } from "react-router";
 import {
   DELAY_MILLISECONDS,
-  FIVE_MINUTES_IN_SECONDS,
   GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
 } from "../utils/constants";
-import Header from "../components/Header";
 import {
-  QUERY_PLAYERS_IN_GAME,
   QUERY_SINGLE_COMPETITIVE_GAME,
 } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
-import Button from "../components/Button";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
-import Footer from "../components/Footer";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import Loading from "../components/Loading";
 import MainButton from "../components/MainButton";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
-  const [creatingNewGame, setCreatingNewGame] = useState(false);
+  const [creatingNewGame, setCreatingNewGame] = useState<boolean>(false);
   const [joiningGame, setJoiningGame] = useState(false);
   const { client } = useDojoSDK();
   const { account } = useAccount();
@@ -176,8 +171,6 @@ const NewGame = () => {
     if (account) {
       createAndJoinGame();
     }
-
-    return () => {};
   }, [account]);
 
   return (
@@ -196,9 +189,9 @@ const NewGame = () => {
               </HoverText>
             )}
 
-            <div className="text-3xl text-amber-400 w-full text-center">"Invite your squad. Crush the board together."</div>
+            <div className="text-amber-400 w-full text-center">"Invite your squad. Crush the board together."</div>
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
-              <span className="text-md px-4 text-center font-black text-amber-400">
+              <span className="text-md px-4 text-center font-black text-white">
                 Share...
               </span>
               <QRCode

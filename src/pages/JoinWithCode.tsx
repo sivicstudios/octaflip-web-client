@@ -5,12 +5,12 @@ import { useAccount } from "@starknet-react/core";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
-import Button from "../components/Button";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
 import { DELAY_MILLISECONDS } from "../utils/constants";
 import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
+import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import MainButton from "../components/MainButton";
+import SlidingTextBanner from "../components/SlidingTextBanner";
 
 const JoinWithCode = () => {
   const { gameId } = useParams();
@@ -84,17 +84,16 @@ const JoinWithCode = () => {
     }
   };
 
-  // useEffect(() => {
-  //   return () => {};
-  // }, []);
-
   return (
-    <>
-      <Header />
-      <div className="bg-stone-900 w-full min-h-screen h-full">
-        <div
-          className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
-        >
+    <AnimatingBackgroundLayout>
+      <div
+        className="w-full"
+        style={{ fontFamily: "'Stalinist One', monospace" }}
+      >
+        <div className="text-amber-400 w-full text-center mb-35">
+          "Invite your squad. Crush the board together."
+        </div>
+        <div className="w-full h-full justify-center items-start mx-auto flex flex-col space-y-6 relative">
           <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
             <input
               type="text"
@@ -103,7 +102,7 @@ const JoinWithCode = () => {
               disabled
               value={gameId}
             />
-            <Button
+            <MainButton
               text={joiningGame ? "JOINING..." : "JOIN"}
               disabled={joiningGame}
               onClick={async () => await joinGame()}
@@ -111,8 +110,7 @@ const JoinWithCode = () => {
           </div>
         </div>
       </div>
-      <Footer />
-    </>
+    </AnimatingBackgroundLayout>
   );
 };
 
