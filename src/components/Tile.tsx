@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import { HEX_GAME_HOUSE, TILE_COLOR } from "../utils/constants";
 
 const Tile = ({
@@ -14,10 +15,12 @@ const Tile = ({
   tilesOfGame: Array<any>;
   claimTile: (x: string, y: string) => Promise<void>;
 }) => {
+  const [rotate, setRotate] = useState(false);
+
   const getTileColor = (): string => {
     let tileColor: TILE_COLOR = TILE_COLOR.NONE;
 
-    tilesOfGame?.map((tile) => {
+    tilesOfGame.map((tile) => {
       const xTile = tile?.node?.x;
       const yTile = tile?.node?.y;
       const color = tile?.node?.color;
@@ -38,17 +41,22 @@ const Tile = ({
 
   return (
     <div>
-      <button
-        onClick={async () => await claimTile(x.toString(), y.toString())}
+      <motion.button
+        onClick={async () => {
+          await claimTile(x.toString(), y.toString());
+          setRotate(!rotate);
+        }}
         key={key}
-        className={`w-full py-6 sm:py-8 ${
+        animate={{ rotateX: rotate ? 0 : 180 }}
+        transition={{ duration: 0.6 }}
+        className={`w-full py-6 sm:py-8 h-10 rounded shadow-lg transform perspective-1000 ${
           getTileColor() == TILE_COLOR.GREEN
-            ? "bg-lime-500"
+            ? "bg-gradient-to-br from-green-400 to-green-600"
             : getTileColor() == TILE_COLOR.YELLOW
-            ? "bg-amber-500"
+            ? "bg-gradient-to-br from-yellow-500 to-orange-500"
             : "bg-stone-600"
-        } cursor-pointer items-center flex justify-center mx-auto text-lg md:text-xl font-black text-stone-100  transition duration-350 ease-in-out transform hover:scale-100 rounded-md`}
-      ></button>
+        }`}
+      ></motion.button>
     </div>
   );
 };

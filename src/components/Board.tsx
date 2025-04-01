@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import player_avatar from "./../assets/images/user.png";
-import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
-import { useNavigate, useParams } from "react-router";
+import { useLazyQuery, useSubscription } from "@apollo/client";
+import { useParams } from "react-router";
 import Header from "./Header";
 import {
-  QUERY_PLAYERS_IN_GAME,
   QUERY_PLAYER_IN_COMPETITIVE_GAME,
   QUERY_SINGLE_COMPETITIVE_GAME,
   QUERY_TILES_BY_COLOR,
@@ -28,6 +27,8 @@ import { ModelsMapping } from "../dojo/typescript/models.gen";
 import Button from "./Button";
 import Footer from "./Footer";
 import { toast } from "sonner";
+import AnimatingBackgroundLayout from "./AnimatingBackground";
+import MainButton from "./MainButton";
 
 const Board = () => {
   const { gameId } = useParams();
@@ -229,122 +230,119 @@ const Board = () => {
   }, [eventEmitted, emittedEventKeys]);
 
   return (
-    <>
-      <Header />
-      <div className="bg-stone-900 flex justify-center pt-[50px] pb-[150px] w-full h-full">
-        <div
-          className={`min-w-[300px] min-h-[300px] h-full w-full  max-w-[640px] flex flex-col space-y-6 relative`}
-        >
-          <div className="w-full mx-auto flex items-center justify-center">
-            {gameStatus == GAME_STATUS.WAITING && (
-              <Button disabled={true} text="Waiting for game to start..." />
-            )}
-            {gameStatus == GAME_STATUS.ONGOING && (
-              <div className="font-black text-5xl">
-                <CountdownTimer
-                  startTime={gameStartTime}
-                  duration={gameDuration}
-                />
-              </div>
-            )}
-            {gameStatus == GAME_STATUS.ENDED && (
+    <AnimatingBackgroundLayout>
+      <div
+        className="min-w-[300px] min-h-[300px] h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
+        style={{ fontFamily: "'Stalinist One', monospace" }}
+      >
+        <div className="w-full mx-auto flex items-center justify-center">
+          {gameStatus == GAME_STATUS.WAITING && (
+            <div className="text-center text-amber-400 text-3xl font-black">
+              Waiting for game to start...
+            </div>
+          )}
+          {gameStatus == GAME_STATUS.ONGOING && (
+            <div className="font-black text-5xl">
+              <CountdownTimer
+                startTime={gameStartTime}
+                duration={gameDuration}
+              />
+            </div>
+          )}
+          {gameStatus == GAME_STATUS.ENDED && (
+            <div className="text-white text-3xl font-black">
+              Game has ended!
+            </div>
+          )}
+          {gameStatus != GAME_STATUS.WAITING &&
+            gameStatus != GAME_STATUS.ONGOING &&
+            gameStatus != GAME_STATUS.ENDED && (
               <div className="text-white text-3xl font-black">
-                Game has ended!
+                Game does not exist!
               </div>
             )}
-            {gameStatus != GAME_STATUS.WAITING &&
-              gameStatus != GAME_STATUS.ONGOING &&
-              gameStatus != GAME_STATUS.ENDED && (
-                <div className="text-white text-3xl font-black">
-                  Game does not exist!
-                </div>
-              )}
-          </div>
-          <div
-            className={`w-full h-full bg-stone-200 grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8`}
-          >
-            {!gameIsOngoing && (
-              <div className="absolute cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
-            )}
-            {xCoord.map((x) =>
+        </div>
+        <div className="w-full h-full grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8">
+          {!gameIsOngoing && (
+            <div className="absolute cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+          )}
+
+          {tilesOfGame &&
+            xCoord.map((x) =>
               yCoord.map((y) => (
                 <Tile
                   key={x + y}
                   x={x - 1}
                   y={y - 1}
                   claimTile={claimTile}
-                  tilesOfGame={tilesOfGame ? tilesOfGame : null}
+                  tilesOfGame={tilesOfGame}
                 />
               ))
             )}
-          </div>
-          <div className="w-full flex flex-row space-x-2 items-center justify-between">
-            <div className="flex flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
-              <div className="w-12 h-12 rounded-full bg-lime-300 border-2 border-lime-600 flex-none">
-                <img src={player_avatar} className="w-full h-full" />
-              </div>
-              <div className="w-full flex flex-col space-y-0">
-                <span className="text-sm uppercase font-semibold text-stone-200">
-                  {playerInGame?.joined
-                    ? playerInGame?.color == HEX_GAME_HOUSE.GREEN
-                      ? "YOURS (YOU)"
-                      : "OPPONENT"
-                    : "GREEN HOUSE"}
-                </span>
-                <div className="w-full flex flex-row space-x-3 items-center justify-start">
-                  <div className="w-auto flex flex-row space-x-1 items-center">
-                    <span className="w-2 h-2 rounded bg-lime-300"></span>
-                    <span className="text-xs font-bold text-lime-300">
-                      {greenTilesCount}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {game?.pilot &&
-              game?.pilot == account?.address &&
-              gameStatus == GAME_STATUS.WAITING && (
-                <Button
-                  disabled={starting}
-                  text={starting ? "STARTING..." : "START"}
-                  onClick={async () => await startGame()}
-                />
-              )}
-            <div className="flex flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
-              <div className="w-12 h-12 rounded-full bg-amber-300 border-2 border-amber-600 flex-none">
-                <img src={player_avatar} className="w-full h-full" />
-              </div>
-              <div className="w-full flex flex-col space-y-0">
-                <span className="text-sm uppercase font-semibold text-stone-200">
-                  {playerInGame?.joined
-                    ? playerInGame?.color == HEX_GAME_HOUSE.YELLOW
-                      ? "YOURS (YOU)"
-                      : "OPPONENT"
-                    : "YELLOW HOUSE"}
-                </span>
-                <div className="w-full flex flex-row space-x-3 items-center justify-start">
-                  <div className="w-auto flex flex-row space-x-1 items-center">
-                    <span className="w-2 h-2 rounded bg-amber-300"></span>
-                    <span className="text-xs font-bold text-amber-300">
-                      {yellowTilesCount}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <a
-            href={`/#/game/${gameId}`}
-            className="w-full text-center text-white underline cursor-pointer mt-5"
-          >
-            View game dashboard
-          </a>
         </div>
-      </div>
 
-      <Footer />
-    </>
+        <div className="w-full gap-2 flex flex-row space-x-2 items-between justify-center">
+          <div className="flex w-[50%] flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
+            <div className="w-full flex flex-col space-y-0">
+              <span className="text-sm text-right uppercase font-semibold text-stone-200">
+                {playerInGame?.joined
+                  ? playerInGame?.color == HEX_GAME_HOUSE.GREEN
+                    ? "YOUR EMPIRE"
+                    : "OPPOSING EMPIRE"
+                  : "GREEN HOUSE"}
+              </span>
+              <div className="w-full flex flex-row space-x-3 items-center justify-end">
+                <div className="w-auto flex flex-row space-x-1 items-center">
+                  <span className="w-2 h-2 rounded bg-lime-300"></span>
+                  <span className="text-xl font-bold text-lime-300">
+                    {greenTilesCount}
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div className="w-10 h-10 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-green-400 to-green-600"></div>
+          </div>
+
+          <div className="flex w-[50%] flex-col sm:flex-row justify-center items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
+            <div className="w-10 h-10 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-yellow-500 to-orange-500"></div>
+            <div className="w-full flex flex-col space-y-0">
+              <span className="text-sm uppercase font-semibold text-stone-200">
+                {playerInGame?.joined
+                  ? playerInGame?.color == HEX_GAME_HOUSE.YELLOW
+                    ? "YOUR EMPIRE"
+                    : "OPPOSING EMPIRE"
+                  : "YELLOW HOUSE"}
+              </span>
+              <div className="w-full flex flex-row space-x-3 items-center justify-start">
+                <div className="w-auto flex flex-row space-x-1 items-center">
+                  <span className="w-2 h-2 rounded bg-amber-300"></span>
+                  <span className="text-xl font-bold text-amber-300">
+                    {yellowTilesCount}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {game?.pilot &&
+          game?.pilot == account?.address &&
+          gameStatus == GAME_STATUS.WAITING && (
+            <MainButton
+              disabled={starting}
+              text={starting ? "STARTING..." : "START"}
+              onClick={async () => await startGame()}
+            />
+          )}
+
+        <a
+          href={`/#/game/${gameId}`}
+          className="w-full text-center text-white underline cursor-pointer mt-5"
+        >
+          View game dashboard
+        </a>
+      </div>
+    </AnimatingBackgroundLayout>
   );
 };
 export default Board;
