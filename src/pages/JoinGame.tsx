@@ -88,11 +88,15 @@ const JoinGame = () => {
         className="w-full mt-[10%]"
         style={{ fontFamily: "'Stalinist One', monospace" }}
       >
+        <div className="text-amber-400 w-full text-center mb-15">
+          "Ready to dominate? Your tiles await!"
+        </div>
+
         <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
           <input
             type="text"
             disabled={hasJoined}
-            className="outline-none cursor-auto w-full max-w-[500px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide"
+            className="outline-none cursor-auto w-full max-w-[500px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center lg:text-6xl text-4xl text-stone-300 font-bold tracking-wide"
             placeholder="Game ID"
             onChange={(e) => setGameId(e.target.value)}
             value={gameId}
@@ -102,7 +106,6 @@ const JoinGame = () => {
               text="Play"
               onClick={async () => navigate(`/play/${gameId}`)}
             />
-
           ) : (
             <MainButton
               text={joiningGame ? "JOINING..." : "JOIN"}

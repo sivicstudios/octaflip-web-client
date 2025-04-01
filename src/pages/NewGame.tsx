@@ -18,9 +18,7 @@ import {
   GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
 } from "../utils/constants";
-import {
-  QUERY_SINGLE_COMPETITIVE_GAME,
-} from "../utils/queries";
+import { QUERY_SINGLE_COMPETITIVE_GAME } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import QRCode from "react-qr-code";
@@ -126,6 +124,10 @@ const NewGame = () => {
     try {
       setJoiningGame(true);
       const game = await queryGameData({ variables: { gameId } });
+
+      /// TODO: Call the "get_game_data()" function from the contract and check 
+      // if game has been created instead of checking with Torii. 
+      // Sometimes torii delays before indexing game data
       const gameCount =
         game.data?.octaFlipCompetitiveGameModels?.edges?.length ?? 0;
 
@@ -185,13 +187,23 @@ const NewGame = () => {
           <div className="w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
               <HoverText text={"Accout not connected"}>
-                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]"></div>
               </HoverText>
             )}
 
-            <div className="text-amber-400 w-full text-center">"Invite your squad. Crush the board together."</div>
+            {!gameId && (
+              <HoverText text={"Game has not been created!"}>
+                <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
+                  <MainButton text="Create game now" onClick={() => navigate(0)} className="text-white"/>
+                </div>
+              </HoverText>
+            )}
+
+            <div className="text-amber-400 w-full text-center">
+              "Invite your squad. Crush the board together."
+            </div>
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
-              <span className="text-md px-4 text-center font-black text-white">
+              <span className="text-md px-4 animate-bounce text-center font-black text-white">
                 Share...
               </span>
               <QRCode
@@ -206,13 +218,13 @@ const NewGame = () => {
               <input
                 type="text"
                 readOnly
-                className="outline-none cursor-pointer w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
+                className="outline-none cursor-pointer w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-4xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
                 placeholder="1234"
                 value={gameId}
                 onClick={async () => await copyToClipboard(gameId)}
               />
               <span
-                className={`text-md py-2 px-4 text-center font-black text-amber-400 `}
+                className={`text-md py-2 px-4 text-center animate-pulse font-black text-amber-400 `}
               >
                 Waiting for opponent...
               </span>

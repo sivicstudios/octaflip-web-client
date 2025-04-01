@@ -26,7 +26,7 @@ const SlidingTextBanner = () => {
   };
 
   return (
-    <div className="overflow-hidden text-white" style={{ fontFamily: "'Stalinist One', monospace", height: '40px' }}>
+    <div className="overflow-hidden text-amber-400" style={{ fontFamily: "'Stalinist One', monospace", height: '40px' }}>
       <AnimatePresence mode="wait">
         <motion.p
           key={currentTextIndex}

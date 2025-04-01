@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
-import player_avatar from "./../assets/images/user.png";
 import { useLazyQuery, useSubscription } from "@apollo/client";
-import { useParams } from "react-router";
-import Header from "./Header";
+import { useNavigate, useParams } from "react-router";
 import {
   QUERY_PLAYER_IN_COMPETITIVE_GAME,
   QUERY_SINGLE_COMPETITIVE_GAME,
@@ -24,16 +22,18 @@ import Tile from "./Tile";
 import { GAME_STATUS, GRID_SIZE, HEX_GAME_HOUSE } from "../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
-import Button from "./Button";
-import Footer from "./Footer";
 import { toast } from "sonner";
 import AnimatingBackgroundLayout from "./AnimatingBackground";
 import MainButton from "./MainButton";
+import crownPNG from "../assets/images/crown.png";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 
 const Board = () => {
   const { gameId } = useParams();
 
   const [starting, setStarting] = useState(false);
+
+  const navigate = useNavigate();
 
   const { account } = useAccount();
   const { client } = useDojoSDK();
@@ -232,12 +232,20 @@ const Board = () => {
   return (
     <AnimatingBackgroundLayout>
       <div
-        className="min-w-[300px] min-h-[300px] h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
+        className="min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
         style={{ fontFamily: "'Stalinist One', monospace" }}
       >
+        <div className="flex justify-center items-end">
+          <img src={crownPNG} />
+          <p className="text-white text-center">
+            <span className="text-amber-500 underline">Game ID:</span>{" "}
+            {gameId ?? "0x"}
+          </p>
+          <img src={crownPNG} />
+        </div>
         <div className="w-full mx-auto flex items-center justify-center">
           {gameStatus == GAME_STATUS.WAITING && (
-            <div className="text-center text-amber-400 text-3xl font-black">
+            <div className="text-center animate-pulse text-amber-400 text-3xl font-black">
               Waiting for game to start...
             </div>
           )}
@@ -250,10 +258,24 @@ const Board = () => {
             </div>
           )}
           {gameStatus == GAME_STATUS.ENDED && (
-            <div className="text-white text-3xl font-black">
-              Game has ended!
+            <div className="flex flex-col justify-center items-center">
+              {" "}
+              <div className="text-white animate-pulse text-center text-3xl font-black">
+                Game has ended!
+              </div>
+              <div className="flex justify-center items-center mt-5 gap-2 animate-bounce">
+                <ChevronsRight color="white" />
+                <a
+                  href={`/#/game/${gameId}`}
+                  className={`text-center text-white underline cursor-pointer`}
+                >
+                  View game dashboard
+                </a>
+                <ChevronsLeft color="white" />
+              </div>
             </div>
           )}
+
           {gameStatus != GAME_STATUS.WAITING &&
             gameStatus != GAME_STATUS.ONGOING &&
             gameStatus != GAME_STATUS.ENDED && (
@@ -264,7 +286,7 @@ const Board = () => {
         </div>
         <div className="w-full h-full grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8">
           {!gameIsOngoing && (
-            <div className="absolute cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+            <div className="absolute cursor-not-allowed inset-0 bg-stone-900/80 z-[100]"></div>
           )}
 
           {tilesOfGame &&
@@ -281,42 +303,52 @@ const Board = () => {
             )}
         </div>
 
-        <div className="w-full gap-2 flex flex-row space-x-2 items-between justify-center">
-          <div className="flex w-[50%] flex-col sm:flex-row justify-center sm:justify-start items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
+        <div className="w-full gap-1 flex flex-row space-x-2 items-between justify-center">
+          <div
+            className={`flex w-[50%] gap-2 ${
+              playerInGame?.color == HEX_GAME_HOUSE.GREEN ? "animate-pulse" : ""
+            }  flex-nowrap border border-lime-500 rounded px-2 py-2 justify-center items-start space-y-2 space-x-0 sm:space-y-0 sm:space-x-2`}
+          >
             <div className="w-full flex flex-col space-y-0">
-              <span className="text-sm text-right uppercase font-semibold text-stone-200">
+              <span className="text-[12px] md:text-sm text-right uppercase font-semibold text-lime-300">
                 {playerInGame?.joined
                   ? playerInGame?.color == HEX_GAME_HOUSE.GREEN
                     ? "YOUR EMPIRE"
                     : "OPPOSING EMPIRE"
-                  : "GREEN HOUSE"}
+                  : "GREEN EMPIRE"}
               </span>
               <div className="w-full flex flex-row space-x-3 items-center justify-end">
                 <div className="w-auto flex flex-row space-x-1 items-center">
-                  <span className="w-2 h-2 rounded bg-lime-300"></span>
-                  <span className="text-xl font-bold text-lime-300">
+                  <span className="w-1 h-1 rounded bg-lime-300"></span>
+                  <span className="text-2xl font-bold text-lime-300">
                     {greenTilesCount}
                   </span>
                 </div>
               </div>
             </div>
-            <div className="w-10 h-10 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-green-400 to-green-600"></div>
+            <div className="w-13 h-16 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-green-400 to-green-600"></div>
           </div>
 
-          <div className="flex w-[50%] flex-col sm:flex-row justify-center items-center space-y-2 space-x-0 sm:space-y-0 sm:space-x-2">
-            <div className="w-10 h-10 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-yellow-500 to-orange-500"></div>
+          <div
+            className={`flex w-[50%] ${
+              playerInGame?.color == HEX_GAME_HOUSE.YELLOW
+                ? "animate-pulse"
+                : ""
+            }  border border-amber-500 rounded px-2 py-2 gap-2 flex-nowrap justify-center items-start space-y-2 space-x-0 sm:space-y-0 sm:space-x-2`}
+          >
+            <div className="w-13 h-16 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-yellow-500 to-orange-500"></div>
             <div className="w-full flex flex-col space-y-0">
-              <span className="text-sm uppercase font-semibold text-stone-200">
+              <span className="text-[12px] md:text-sm text-left uppercase font-semibold text-amber-300">
                 {playerInGame?.joined
                   ? playerInGame?.color == HEX_GAME_HOUSE.YELLOW
                     ? "YOUR EMPIRE"
                     : "OPPOSING EMPIRE"
-                  : "YELLOW HOUSE"}
+                  : "YELLOW EMPIRE"}
               </span>
               <div className="w-full flex flex-row space-x-3 items-center justify-start">
                 <div className="w-auto flex flex-row space-x-1 items-center">
-                  <span className="w-2 h-2 rounded bg-amber-300"></span>
-                  <span className="text-xl font-bold text-amber-300">
+                  <span className="w-1 h-1 rounded bg-amber-300"></span>
+                  <span className="text-2xl font-bold text-amber-300">
                     {yellowTilesCount}
                   </span>
                 </div>
@@ -334,13 +366,38 @@ const Board = () => {
               onClick={async () => await startGame()}
             />
           )}
+        {gameStatus != GAME_STATUS.ENDED && (
+          <div className="flex justify-center items-center mt-5 gap-2 animate-bounce">
+            <ChevronsRight color="white" />
+            <a
+              href={`/#/game/${gameId}`}
+              className={`text-center text-white underline cursor-pointer`}
+            >
+              View game dashboard
+            </a>
+            <ChevronsLeft color="white" />
+          </div>
+        )}
 
-        <a
-          href={`/#/game/${gameId}`}
-          className="w-full text-center text-white underline cursor-pointer mt-5"
-        >
-          View game dashboard
-        </a>
+        {gameStatus == GAME_STATUS.ENDED && (
+          <div className="flex flex-col justify-center items-center mt-10">
+            <p className="text-amber-300 w-full text-center animate-pulse">
+              "Reclaim the glory. Flip again!"
+            </p>{" "}
+            <div className="flex w-full gap-2 justify-center items-center">
+              <MainButton
+                noArrow={true}
+                text="New game"
+                onClick={() => navigate("/new")}
+              />
+              <MainButton
+                noArrow={true}
+                text="Join game"
+                onClick={() => navigate("/join")}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </AnimatingBackgroundLayout>
   );

@@ -13,7 +13,7 @@ interface SoundContextType {
 
 const SoundContext = createContext<SoundContextType | undefined>(undefined);
 
-export const useSound = () => {
+export const useSoundCustom = () => {
     const context = useContext(SoundContext);
     if (!context) {
         throw new Error("useSound must be used within a SoundProvider");

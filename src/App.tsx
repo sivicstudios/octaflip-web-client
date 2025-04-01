@@ -10,7 +10,7 @@ const App = () => {
       <AnimatingBackgroundLayout>
        <SlidingTextBanner/>
 
-        <div className="flex flex-col w-full justify-start items-center">
+        <div className="flex flex-col w-full justify-start items-center pb-10">
           <MainButton text="New game" onClick={() => navigate('/new')} />
           <MainButton text="Join game" onClick={() => navigate('/join')}/>
           <MainButton text="Leaderboard" onClick={() => navigate('/leaderboard')} />

@@ -97,7 +97,7 @@ const JoinWithCode = () => {
           <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
             <input
               type="text"
-              className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
+              className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-4xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
               placeholder="Enter Game Code"
               disabled
               value={gameId}

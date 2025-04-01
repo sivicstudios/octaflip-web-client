@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { HEX_GAME_HOUSE, TILE_COLOR } from "../utils/constants";
+import clickWAV from "../assets/music/click.wav";
+import useSound from "use-sound";
 
 const Tile = ({
   key,
@@ -16,6 +18,8 @@ const Tile = ({
   claimTile: (x: string, y: string) => Promise<void>;
 }) => {
   const [rotate, setRotate] = useState(false);
+
+  const [play] = useSound(clickWAV, {volume: 0.3})
 
   const getTileColor = (): string => {
     let tileColor: TILE_COLOR = TILE_COLOR.NONE;
@@ -40,7 +44,7 @@ const Tile = ({
   };
 
   return (
-    <div>
+    <div onClick={() => play()}>
       <motion.button
         onClick={async () => {
           await claimTile(x.toString(), y.toString());

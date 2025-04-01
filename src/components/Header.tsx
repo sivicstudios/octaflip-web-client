@@ -12,7 +12,7 @@ import Drawer from "react-modern-drawer";
 
 import "react-modern-drawer/dist/index.css";
 import { useState } from "react";
-import { useSound } from "../context/sound-context";
+import { useSoundCustom } from "../context/sound-context";
 import { useDisconnect } from "@starknet-react/core";
 import MainButton from "./MainButton";
 
@@ -25,7 +25,7 @@ const Header = () => {
 
   const navigate = useNavigate();
   const { disconnect } = useDisconnect();
-  const { playBackgroundMusic, pauseBackgroundMusic } = useSound();
+  const { playBackgroundMusic, pauseBackgroundMusic } = useSoundCustom();
 
   return (
     <>
@@ -34,7 +34,7 @@ const Header = () => {
         style={{ fontFamily: "'Stalinist One', monospace" }}
       >
         <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
-          <div onClick={() => navigate("/")}>H</div>
+          <div className="cursor-pointer" onClick={() => navigate("/")}>FLIP</div>
           <div className="flex gap-5">
             {!playingBackgroundMusic && (
               <button
@@ -44,7 +44,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={20} height={20} src={noSoundPNG} />
+                <img width={15} height={15} src={noSoundPNG} />
               </button>
             )}
             {playingBackgroundMusic && (
@@ -55,7 +55,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={20} height={20} src={soundPNG} />
+                <img width={15} height={15} src={soundPNG} />
               </button>
             )}
 
@@ -74,7 +74,7 @@ const Header = () => {
           open={isOpen}
           onClose={toggleDrawer}
           direction="right"
-          className="bla bla bla"
+          className=""
         >
           <div className="flex flex-col bg-black h-full shadow-lg shadow-slate-900">
             <div className="flex justify-center gap-5 items-center p-x py-4 w-full">
