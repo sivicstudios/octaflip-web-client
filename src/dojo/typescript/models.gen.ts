@@ -2,64 +2,45 @@ import type { SchemaType as ISchemaType } from "@dojoengine/sdk";
 
 import { BigNumberish } from 'starknet';
 
-// Type definition for `octa_flip::models::CompetitiveGame` struct
-export interface CompetitiveGame {
-	id: BigNumberish;
-	board_width: BigNumberish;
-	board_height: BigNumberish;
-	number_of_players: BigNumberish;
-	status: BigNumberish;
-	is_live: boolean;
-	starts_at: BigNumberish;
-	ends_at: BigNumberish;
-	duration: BigNumberish;
-	pilot: string;
-}
-
-// Type definition for `octa_flip::models::CompetitiveGameValue` struct
-export interface CompetitiveGameValue {
-	board_width: BigNumberish;
-	board_height: BigNumberish;
-	number_of_players: BigNumberish;
-	status: BigNumberish;
-	is_live: boolean;
-	starts_at: BigNumberish;
-	ends_at: BigNumberish;
-	duration: BigNumberish;
-	pilot: string;
-}
-
-// Type definition for `octa_flip::models::Game` struct
+// Type definition for `octa_flip::models::game::Game` struct
 export interface Game {
 	id: BigNumberish;
 	board_width: BigNumberish;
 	board_height: BigNumberish;
 	number_of_players: BigNumberish;
-	data: BigNumberish;
+	status: BigNumberish;
 	is_live: boolean;
+	starts_at: BigNumberish;
+	ends_at: BigNumberish;
+	duration: BigNumberish;
+	pilot: string;
 }
 
-// Type definition for `octa_flip::models::GameCounter` struct
+// Type definition for `octa_flip::models::game::GameCounter` struct
 export interface GameCounter {
 	id: BigNumberish;
 	current_val: BigNumberish;
 }
 
-// Type definition for `octa_flip::models::GameCounterValue` struct
+// Type definition for `octa_flip::models::game::GameCounterValue` struct
 export interface GameCounterValue {
 	current_val: BigNumberish;
 }
 
-// Type definition for `octa_flip::models::GameValue` struct
+// Type definition for `octa_flip::models::game::GameValue` struct
 export interface GameValue {
 	board_width: BigNumberish;
 	board_height: BigNumberish;
 	number_of_players: BigNumberish;
-	data: BigNumberish;
+	status: BigNumberish;
 	is_live: boolean;
+	starts_at: BigNumberish;
+	ends_at: BigNumberish;
+	duration: BigNumberish;
+	pilot: string;
 }
 
-// Type definition for `octa_flip::models::PlayerAtPosition` struct
+// Type definition for `octa_flip::models::game::PlayerAtPosition` struct
 export interface PlayerAtPosition {
 	game_id: BigNumberish;
 	player: string;
@@ -67,94 +48,85 @@ export interface PlayerAtPosition {
 	y: BigNumberish;
 }
 
-// Type definition for `octa_flip::models::PlayerAtPositionValue` struct
+// Type definition for `octa_flip::models::game::PlayerAtPositionValue` struct
 export interface PlayerAtPositionValue {
 	x: BigNumberish;
 	y: BigNumberish;
 }
 
-// Type definition for `octa_flip::models::PlayerInCompetitiveGame` struct
-export interface PlayerInCompetitiveGame {
-	game_id: BigNumberish;
-	player_address: string;
-	color: BigNumberish;
-	joined: boolean;
-}
-
-// Type definition for `octa_flip::models::PlayerInCompetitiveGameValue` struct
-export interface PlayerInCompetitiveGameValue {
-	color: BigNumberish;
-	joined: boolean;
-}
-
-// Type definition for `octa_flip::models::PlayerInGame` struct
+// Type definition for `octa_flip::models::game::PlayerInGame` struct
 export interface PlayerInGame {
 	game_id: BigNumberish;
-	player_id: BigNumberish;
 	player_address: string;
+	color: BigNumberish;
+	joined: boolean;
 }
 
-// Type definition for `octa_flip::models::PlayerInGameValue` struct
+// Type definition for `octa_flip::models::game::PlayerInGameValue` struct
 export interface PlayerInGameValue {
-	player_address: string;
+	color: BigNumberish;
+	joined: boolean;
 }
 
-// Type definition for `octa_flip::models::Tile` struct
+// Type definition for `octa_flip::models::game::Tile` struct
 export interface Tile {
 	x: BigNumberish;
 	y: BigNumberish;
 	game_id: BigNumberish;
 	claimed: string;
-}
-
-// Type definition for `octa_flip::models::TileCompetitive` struct
-export interface TileCompetitive {
-	x: BigNumberish;
-	y: BigNumberish;
-	game_id: BigNumberish;
-	claimed: string;
 	color: BigNumberish;
 }
 
-// Type definition for `octa_flip::models::TileCompetitiveValue` struct
-export interface TileCompetitiveValue {
-	claimed: string;
-	color: BigNumberish;
-}
-
-// Type definition for `octa_flip::models::TileValue` struct
+// Type definition for `octa_flip::models::game::TileValue` struct
 export interface TileValue {
 	claimed: string;
-}
-
-// Type definition for `octa_flip::systems::actions::actions::CompetitiveGameEnded` struct
-export interface CompetitiveGameEnded {
-	game_id: BigNumberish;
-	end_time: BigNumberish;
-	winner: BigNumberish;
-	timestamp: BigNumberish;
-}
-
-// Type definition for `octa_flip::systems::actions::actions::CompetitiveGameEndedValue` struct
-export interface CompetitiveGameEndedValue {
-	timestamp: BigNumberish;
-}
-
-// Type definition for `octa_flip::systems::actions::actions::CompetitivePlayerJoined` struct
-export interface CompetitivePlayerJoined {
-	game_id: BigNumberish;
-	player_address: string;
 	color: BigNumberish;
-	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::CompetitivePlayerJoinedValue` struct
-export interface CompetitivePlayerJoinedValue {
-	color: BigNumberish;
-	timestamp: BigNumberish;
+// Type definition for `octa_flip::models::player::AddressToUsername` struct
+export interface AddressToUsername {
+	address: string;
+	username: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameCreated` struct
+// Type definition for `octa_flip::models::player::AddressToUsernameValue` struct
+export interface AddressToUsernameValue {
+	username: BigNumberish;
+}
+
+// Type definition for `octa_flip::models::player::Player` struct
+export interface Player {
+	username: BigNumberish;
+	owner: string;
+	birthed_at: BigNumberish;
+	number_of_games_played: BigNumberish;
+	number_of_games_won: BigNumberish;
+	number_of_games_created: BigNumberish;
+	number_of_tiles_flipped: BigNumberish;
+}
+
+// Type definition for `octa_flip::models::player::PlayerValue` struct
+export interface PlayerValue {
+	owner: string;
+	birthed_at: BigNumberish;
+	number_of_games_played: BigNumberish;
+	number_of_games_won: BigNumberish;
+	number_of_games_created: BigNumberish;
+	number_of_tiles_flipped: BigNumberish;
+}
+
+// Type definition for `octa_flip::models::player::UsernameToAddress` struct
+export interface UsernameToAddress {
+	username: BigNumberish;
+	address: string;
+}
+
+// Type definition for `octa_flip::models::player::UsernameToAddressValue` struct
+export interface UsernameToAddressValue {
+	address: string;
+}
+
+// Type definition for `octa_flip::events::game::GameEvents::GameCreated` struct
 export interface GameCreated {
 	game_id: BigNumberish;
 	board_width: BigNumberish;
@@ -162,52 +134,39 @@ export interface GameCreated {
 	number_of_players: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameCreatedValue` struct
+// Type definition for `octa_flip::events::game::GameEvents::GameCreatedValue` struct
 export interface GameCreatedValue {
 	board_width: BigNumberish;
 	board_height: BigNumberish;
 	number_of_players: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameEnded` struct
+// Type definition for `octa_flip::events::game::GameEvents::GameEnded` struct
 export interface GameEnded {
 	game_id: BigNumberish;
 	end_time: BigNumberish;
-	winner: string;
+	winner: BigNumberish;
 	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameEndedValue` struct
+// Type definition for `octa_flip::events::game::GameEvents::GameEndedValue` struct
 export interface GameEndedValue {
 	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameStarted` struct
+// Type definition for `octa_flip::events::game::GameEvents::GameStarted` struct
 export interface GameStarted {
 	game_id: BigNumberish;
 	start_time: BigNumberish;
 	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::GameStartedValue` struct
+// Type definition for `octa_flip::events::game::GameEvents::GameStartedValue` struct
 export interface GameStartedValue {
 	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::PlayerJoined` struct
-export interface PlayerJoined {
-	game_id: BigNumberish;
-	player_id: BigNumberish;
-	player_address: string;
-	timestamp: BigNumberish;
-}
-
-// Type definition for `octa_flip::systems::actions::actions::PlayerJoinedValue` struct
-export interface PlayerJoinedValue {
-	timestamp: BigNumberish;
-}
-
-// Type definition for `octa_flip::systems::actions::actions::TileClaim` struct
+// Type definition for `octa_flip::events::game::GameEvents::TileClaim` struct
 export interface TileClaim {
 	game_id: BigNumberish;
 	player: string;
@@ -216,77 +175,81 @@ export interface TileClaim {
 	timestamp: BigNumberish;
 }
 
-// Type definition for `octa_flip::systems::actions::actions::TileClaimValue` struct
+// Type definition for `octa_flip::events::game::GameEvents::TileClaimValue` struct
 export interface TileClaimValue {
+	timestamp: BigNumberish;
+}
+
+// Type definition for `octa_flip::events::player::PlayerEvents::PlayerBirthed` struct
+export interface PlayerBirthed {
+	username: BigNumberish;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `octa_flip::events::player::PlayerEvents::PlayerBirthedValue` struct
+export interface PlayerBirthedValue {
+	timestamp: BigNumberish;
+}
+
+// Type definition for `octa_flip::events::player::PlayerEvents::PlayerJoined` struct
+export interface PlayerJoined {
+	game_id: BigNumberish;
+	player_address: string;
+	color: BigNumberish;
+	timestamp: BigNumberish;
+}
+
+// Type definition for `octa_flip::events::player::PlayerEvents::PlayerJoinedValue` struct
+export interface PlayerJoinedValue {
+	color: BigNumberish;
 	timestamp: BigNumberish;
 }
 
 export interface SchemaType extends ISchemaType {
 	octa_flip: {
-		CompetitiveGame: CompetitiveGame,
-		CompetitiveGameValue: CompetitiveGameValue,
 		Game: Game,
 		GameCounter: GameCounter,
 		GameCounterValue: GameCounterValue,
 		GameValue: GameValue,
 		PlayerAtPosition: PlayerAtPosition,
 		PlayerAtPositionValue: PlayerAtPositionValue,
-		PlayerInCompetitiveGame: PlayerInCompetitiveGame,
-		PlayerInCompetitiveGameValue: PlayerInCompetitiveGameValue,
 		PlayerInGame: PlayerInGame,
 		PlayerInGameValue: PlayerInGameValue,
 		Tile: Tile,
-		TileCompetitive: TileCompetitive,
-		TileCompetitiveValue: TileCompetitiveValue,
 		TileValue: TileValue,
-		CompetitiveGameEnded: CompetitiveGameEnded,
-		CompetitiveGameEndedValue: CompetitiveGameEndedValue,
-		CompetitivePlayerJoined: CompetitivePlayerJoined,
-		CompetitivePlayerJoinedValue: CompetitivePlayerJoinedValue,
+		AddressToUsername: AddressToUsername,
+		AddressToUsernameValue: AddressToUsernameValue,
+		Player: Player,
+		PlayerValue: PlayerValue,
+		UsernameToAddress: UsernameToAddress,
+		UsernameToAddressValue: UsernameToAddressValue,
 		GameCreated: GameCreated,
 		GameCreatedValue: GameCreatedValue,
 		GameEnded: GameEnded,
 		GameEndedValue: GameEndedValue,
 		GameStarted: GameStarted,
 		GameStartedValue: GameStartedValue,
-		PlayerJoined: PlayerJoined,
-		PlayerJoinedValue: PlayerJoinedValue,
 		TileClaim: TileClaim,
 		TileClaimValue: TileClaimValue,
+		PlayerBirthed: PlayerBirthed,
+		PlayerBirthedValue: PlayerBirthedValue,
+		PlayerJoined: PlayerJoined,
+		PlayerJoinedValue: PlayerJoinedValue,
 	},
 }
 export const schema: SchemaType = {
 	octa_flip: {
-		CompetitiveGame: {
-			id: 0,
-			board_width: 0,
-			board_height: 0,
-			number_of_players: 0,
-			status: 0,
-			is_live: false,
-			starts_at: 0,
-			ends_at: 0,
-			duration: 0,
-			pilot: "",
-		},
-		CompetitiveGameValue: {
-			board_width: 0,
-			board_height: 0,
-			number_of_players: 0,
-			status: 0,
-			is_live: false,
-			starts_at: 0,
-			ends_at: 0,
-			duration: 0,
-			pilot: "",
-		},
 		Game: {
 			id: 0,
 			board_width: 0,
 			board_height: 0,
 			number_of_players: 0,
-			data: 0,
+			status: 0,
 			is_live: false,
+			starts_at: 0,
+			ends_at: 0,
+			duration: 0,
+			pilot: "",
 		},
 		GameCounter: {
 			id: 0,
@@ -299,8 +262,12 @@ export const schema: SchemaType = {
 			board_width: 0,
 			board_height: 0,
 			number_of_players: 0,
-			data: 0,
+			status: 0,
 			is_live: false,
+			starts_at: 0,
+			ends_at: 0,
+			duration: 0,
+			pilot: "",
 		},
 		PlayerAtPosition: {
 			game_id: 0,
@@ -312,62 +279,57 @@ export const schema: SchemaType = {
 			x: 0,
 			y: 0,
 		},
-		PlayerInCompetitiveGame: {
-			game_id: 0,
-			player_address: "",
-			color: 0,
-			joined: false,
-		},
-		PlayerInCompetitiveGameValue: {
-			color: 0,
-			joined: false,
-		},
 		PlayerInGame: {
 			game_id: 0,
-			player_id: 0,
 			player_address: "",
+			color: 0,
+			joined: false,
 		},
 		PlayerInGameValue: {
-			player_address: "",
+			color: 0,
+			joined: false,
 		},
 		Tile: {
 			x: 0,
 			y: 0,
 			game_id: 0,
 			claimed: "",
-		},
-		TileCompetitive: {
-			x: 0,
-			y: 0,
-			game_id: 0,
-			claimed: "",
-			color: 0,
-		},
-		TileCompetitiveValue: {
-			claimed: "",
 			color: 0,
 		},
 		TileValue: {
 			claimed: "",
-		},
-		CompetitiveGameEnded: {
-			game_id: 0,
-			end_time: 0,
-			winner: 0,
-			timestamp: 0,
-		},
-		CompetitiveGameEndedValue: {
-			timestamp: 0,
-		},
-		CompetitivePlayerJoined: {
-			game_id: 0,
-			player_address: "",
 			color: 0,
-			timestamp: 0,
 		},
-		CompetitivePlayerJoinedValue: {
-			color: 0,
-			timestamp: 0,
+		AddressToUsername: {
+			address: "",
+			username: 0,
+		},
+		AddressToUsernameValue: {
+			username: 0,
+		},
+		Player: {
+			username: 0,
+			owner: "",
+			birthed_at: 0,
+		number_of_games_played: 0,
+		number_of_games_won: 0,
+		number_of_games_created: 0,
+		number_of_tiles_flipped: 0,
+		},
+		PlayerValue: {
+			owner: "",
+			birthed_at: 0,
+		number_of_games_played: 0,
+		number_of_games_won: 0,
+		number_of_games_created: 0,
+		number_of_tiles_flipped: 0,
+		},
+		UsernameToAddress: {
+			username: 0,
+			address: "",
+		},
+		UsernameToAddressValue: {
+			address: "",
 		},
 		GameCreated: {
 			game_id: 0,
@@ -383,7 +345,7 @@ export const schema: SchemaType = {
 		GameEnded: {
 			game_id: 0,
 			end_time: 0,
-			winner: "",
+			winner: 0,
 			timestamp: 0,
 		},
 		GameEndedValue: {
@@ -397,15 +359,6 @@ export const schema: SchemaType = {
 		GameStartedValue: {
 			timestamp: 0,
 		},
-		PlayerJoined: {
-			game_id: 0,
-			player_id: 0,
-			player_address: "",
-			timestamp: 0,
-		},
-		PlayerJoinedValue: {
-			timestamp: 0,
-		},
 		TileClaim: {
 			game_id: 0,
 			player: "",
@@ -416,37 +369,52 @@ export const schema: SchemaType = {
 		TileClaimValue: {
 			timestamp: 0,
 		},
+		PlayerBirthed: {
+			username: 0,
+			timestamp: 0,
+		},
+		PlayerBirthedValue: {
+			timestamp: 0,
+		},
+		PlayerJoined: {
+			game_id: 0,
+			player_address: "",
+			color: 0,
+			timestamp: 0,
+		},
+		PlayerJoinedValue: {
+			color: 0,
+			timestamp: 0,
+		},
 	},
 };
 export enum ModelsMapping {
-	CompetitiveGame = 'octa_flip-CompetitiveGame',
-	CompetitiveGameValue = 'octa_flip-CompetitiveGameValue',
 	Game = 'octa_flip-Game',
 	GameCounter = 'octa_flip-GameCounter',
 	GameCounterValue = 'octa_flip-GameCounterValue',
 	GameValue = 'octa_flip-GameValue',
 	PlayerAtPosition = 'octa_flip-PlayerAtPosition',
 	PlayerAtPositionValue = 'octa_flip-PlayerAtPositionValue',
-	PlayerInCompetitiveGame = 'octa_flip-PlayerInCompetitiveGame',
-	PlayerInCompetitiveGameValue = 'octa_flip-PlayerInCompetitiveGameValue',
 	PlayerInGame = 'octa_flip-PlayerInGame',
 	PlayerInGameValue = 'octa_flip-PlayerInGameValue',
 	Tile = 'octa_flip-Tile',
-	TileCompetitive = 'octa_flip-TileCompetitive',
-	TileCompetitiveValue = 'octa_flip-TileCompetitiveValue',
 	TileValue = 'octa_flip-TileValue',
-	CompetitiveGameEnded = 'octa_flip-CompetitiveGameEnded',
-	CompetitiveGameEndedValue = 'octa_flip-CompetitiveGameEndedValue',
-	CompetitivePlayerJoined = 'octa_flip-CompetitivePlayerJoined',
-	CompetitivePlayerJoinedValue = 'octa_flip-CompetitivePlayerJoinedValue',
+	AddressToUsername = 'octa_flip-AddressToUsername',
+	AddressToUsernameValue = 'octa_flip-AddressToUsernameValue',
+	Player = 'octa_flip-Player',
+	PlayerValue = 'octa_flip-PlayerValue',
+	UsernameToAddress = 'octa_flip-UsernameToAddress',
+	UsernameToAddressValue = 'octa_flip-UsernameToAddressValue',
 	GameCreated = 'octa_flip-GameCreated',
 	GameCreatedValue = 'octa_flip-GameCreatedValue',
 	GameEnded = 'octa_flip-GameEnded',
 	GameEndedValue = 'octa_flip-GameEndedValue',
 	GameStarted = 'octa_flip-GameStarted',
 	GameStartedValue = 'octa_flip-GameStartedValue',
-	PlayerJoined = 'octa_flip-PlayerJoined',
-	PlayerJoinedValue = 'octa_flip-PlayerJoinedValue',
 	TileClaim = 'octa_flip-TileClaim',
 	TileClaimValue = 'octa_flip-TileClaimValue',
+	PlayerBirthed = 'octa_flip-PlayerBirthed',
+	PlayerBirthedValue = 'octa_flip-PlayerBirthedValue',
+	PlayerJoined = 'octa_flip-PlayerJoined',
+	PlayerJoinedValue = 'octa_flip-PlayerJoinedValue',
 }

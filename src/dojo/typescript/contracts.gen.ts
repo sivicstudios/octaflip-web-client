@@ -4,19 +4,19 @@ import * as models from "./models.gen";
 
 export function setupWorld(provider: DojoProvider) {
 
-	const build_actions_claimTile_calldata = (gameId: BigNumberish, x: BigNumberish, y: BigNumberish): DojoCall => {
+	const build_GameActions_claimTile_calldata = (gameId: BigNumberish, x: BigNumberish, y: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
+			contractName: "GameActions",
 			entrypoint: "claim_tile",
 			calldata: [gameId, x, y],
 		};
 	};
 
-	const actions_claimTile = async (snAccount: Account | AccountInterface, gameId: BigNumberish, x: BigNumberish, y: BigNumberish) => {
+	const GameActions_claimTile = async (snAccount: Account | AccountInterface, gameId: BigNumberish, x: BigNumberish, y: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
-				build_actions_claimTile_calldata(gameId, x, y),
+				build_GameActions_claimTile_calldata(gameId, x, y),
 				"octa_flip",
 			);
 		} catch (error) {
@@ -25,57 +25,19 @@ export function setupWorld(provider: DojoProvider) {
 		}
 	};
 
-	const build_actions_claimTileCompetitive_calldata = (gameId: BigNumberish, x: BigNumberish, y: BigNumberish): DojoCall => {
+	const build_GameActions_createGame_calldata = (gridSize: BigNumberish, duration: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
-			entrypoint: "claim_tile_competitive",
-			calldata: [gameId, x, y],
-		};
-	};
-
-	const actions_claimTileCompetitive = async (snAccount: Account | AccountInterface, gameId: BigNumberish, x: BigNumberish, y: BigNumberish) => {
-		try {
-			return await provider.execute(
-				snAccount,
-				build_actions_claimTileCompetitive_calldata(gameId, x, y),
-				"octa_flip",
-			);
-		} catch (error) {
-			console.error(error);
-			throw error;
-		}
-	};
-
-	const build_actions_competitiveGameWinner_calldata = (gameId: BigNumberish): DojoCall => {
-		return {
-			contractName: "actions",
-			entrypoint: "competitive_game_winner",
-			calldata: [gameId],
-		};
-	};
-
-	const actions_competitiveGameWinner = async (gameId: BigNumberish) => {
-		try {
-			return await provider.call("octa_flip", build_actions_competitiveGameWinner_calldata(gameId));
-		} catch (error) {
-			console.error(error);
-			throw error;
-		}
-	};
-
-	const build_actions_createCompetitiveGame_calldata = (gridSize: BigNumberish, duration: BigNumberish): DojoCall => {
-		return {
-			contractName: "actions",
-			entrypoint: "create_competitive_game",
+			contractName: "GameActions",
+			entrypoint: "create_game",
 			calldata: [gridSize, duration],
 		};
 	};
 
-	const actions_createCompetitiveGame = async (snAccount: Account | AccountInterface, gridSize: BigNumberish, duration: BigNumberish) => {
+	const GameActions_createGame = async (snAccount: Account | AccountInterface, gridSize: BigNumberish, duration: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
-				build_actions_createCompetitiveGame_calldata(gridSize, duration),
+				build_GameActions_createGame_calldata(gridSize, duration),
 				"octa_flip",
 			);
 		} catch (error) {
@@ -84,19 +46,19 @@ export function setupWorld(provider: DojoProvider) {
 		}
 	};
 
-	const build_actions_createGame_calldata = (): DojoCall => {
+	const build_GameActions_createNewPlayer_calldata = (username: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
-			entrypoint: "create_game",
-			calldata: [],
+			contractName: "GameActions",
+			entrypoint: "create_new_player",
+			calldata: [username],
 		};
 	};
 
-	const actions_createGame = async (snAccount: Account | AccountInterface) => {
+	const GameActions_createNewPlayer = async (snAccount: Account | AccountInterface, username: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
-				build_actions_createGame_calldata(),
+				build_GameActions_createNewPlayer_calldata(username),
 				"octa_flip",
 			);
 		} catch (error) {
@@ -105,57 +67,70 @@ export function setupWorld(provider: DojoProvider) {
 		}
 	};
 
-	const build_actions_gameWinner_calldata = (gameId: BigNumberish): DojoCall => {
+	const build_GameActions_gameWinner_calldata = (gameId: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
+			contractName: "GameActions",
 			entrypoint: "game_winner",
 			calldata: [gameId],
 		};
 	};
 
-	const actions_gameWinner = async (gameId: BigNumberish) => {
+	const GameActions_gameWinner = async (gameId: BigNumberish) => {
 		try {
-			return await provider.call("octa_flip", build_actions_gameWinner_calldata(gameId));
+			return await provider.call("octa_flip", build_GameActions_gameWinner_calldata(gameId));
 		} catch (error) {
 			console.error(error);
 			throw error;
 		}
 	};
 
-	const build_actions_joinCompetitiveGame_calldata = (gameId: BigNumberish): DojoCall => {
+	const build_GameActions_getAddressFromUsername_calldata = (username: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
-			entrypoint: "join_competitive_game",
-			calldata: [gameId],
+			contractName: "GameActions",
+			entrypoint: "get_address_from_username",
+			calldata: [username],
 		};
 	};
 
-	const actions_joinCompetitiveGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
+	const GameActions_getAddressFromUsername = async (username: BigNumberish) => {
 		try {
-			return await provider.execute(
-				snAccount,
-				build_actions_joinCompetitiveGame_calldata(gameId),
-				"octa_flip",
-			);
+			return await provider.call("octa_flip", build_GameActions_getAddressFromUsername_calldata(username));
 		} catch (error) {
 			console.error(error);
 			throw error;
 		}
 	};
 
-	const build_actions_joinGame_calldata = (gameId: BigNumberish): DojoCall => {
+	const build_GameActions_getUsernameFromAddress_calldata = (address: string): DojoCall => {
 		return {
-			contractName: "actions",
+			contractName: "GameActions",
+			entrypoint: "get_username_from_address",
+			calldata: [address],
+		};
+	};
+
+	const GameActions_getUsernameFromAddress = async (address: string) => {
+		try {
+			return await provider.call("octa_flip", build_GameActions_getUsernameFromAddress_calldata(address));
+		} catch (error) {
+			console.error(error);
+			throw error;
+		}
+	};
+
+	const build_GameActions_joinGame_calldata = (gameId: BigNumberish): DojoCall => {
+		return {
+			contractName: "GameActions",
 			entrypoint: "join_game",
 			calldata: [gameId],
 		};
 	};
 
-	const actions_joinGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
+	const GameActions_joinGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
-				build_actions_joinGame_calldata(gameId),
+				build_GameActions_joinGame_calldata(gameId),
 				"octa_flip",
 			);
 		} catch (error) {
@@ -164,74 +139,19 @@ export function setupWorld(provider: DojoProvider) {
 		}
 	};
 
-	const build_actions_playersTilesFlipped_calldata = (gameId: BigNumberish): DojoCall => {
+	const build_GameActions_startGame_calldata = (gameId: BigNumberish): DojoCall => {
 		return {
-			contractName: "actions",
-			entrypoint: "players_tiles_flipped",
-			calldata: [gameId],
-		};
-	};
-
-	const actions_playersTilesFlipped = async (gameId: BigNumberish) => {
-		try {
-			return await provider.call("octa_flip", build_actions_playersTilesFlipped_calldata(gameId));
-		} catch (error) {
-			console.error(error);
-			throw error;
-		}
-	};
-
-	const build_actions_startAndEndTime_calldata = (gameId: BigNumberish): DojoCall => {
-		return {
-			contractName: "actions",
-			entrypoint: "start_and_end_time",
-			calldata: [gameId],
-		};
-	};
-
-	const actions_startAndEndTime = async (gameId: BigNumberish) => {
-		try {
-			return await provider.call("octa_flip", build_actions_startAndEndTime_calldata(gameId));
-		} catch (error) {
-			console.error(error);
-			throw error;
-		}
-	};
-
-	const build_actions_startCompetitiveGame_calldata = (gameId: BigNumberish): DojoCall => {
-		return {
-			contractName: "actions",
-			entrypoint: "start_competitive_game",
-			calldata: [gameId],
-		};
-	};
-
-	const actions_startCompetitiveGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
-		try {
-			return await provider.execute(
-				snAccount,
-				build_actions_startCompetitiveGame_calldata(gameId),
-				"octa_flip",
-			);
-		} catch (error) {
-			console.error(error);
-			throw error;
-		}
-	};
-
-	const build_actions_startGame_calldata = (gameId: BigNumberish): DojoCall => {
-		return {
-			contractName: "actions",
+			contractName: "GameActions",
 			entrypoint: "start_game",
 			calldata: [gameId],
 		};
 	};
 
-	const actions_startGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
+	const GameActions_startGame = async (snAccount: Account | AccountInterface, gameId: BigNumberish) => {
 		try {
 			return await provider.execute(
 				snAccount,
-				build_actions_startGame_calldata(gameId),
+				build_GameActions_startGame_calldata(gameId),
 				"octa_flip",
 			);
 		} catch (error) {
@@ -243,31 +163,23 @@ export function setupWorld(provider: DojoProvider) {
 
 
 	return {
-		actions: {
-			claimTile: actions_claimTile,
-			buildClaimTileCalldata: build_actions_claimTile_calldata,
-			claimTileCompetitive: actions_claimTileCompetitive,
-			buildClaimTileCompetitiveCalldata: build_actions_claimTileCompetitive_calldata,
-			competitiveGameWinner: actions_competitiveGameWinner,
-			buildCompetitiveGameWinnerCalldata: build_actions_competitiveGameWinner_calldata,
-			createCompetitiveGame: actions_createCompetitiveGame,
-			buildCreateCompetitiveGameCalldata: build_actions_createCompetitiveGame_calldata,
-			createGame: actions_createGame,
-			buildCreateGameCalldata: build_actions_createGame_calldata,
-			gameWinner: actions_gameWinner,
-			buildGameWinnerCalldata: build_actions_gameWinner_calldata,
-			joinCompetitiveGame: actions_joinCompetitiveGame,
-			buildJoinCompetitiveGameCalldata: build_actions_joinCompetitiveGame_calldata,
-			joinGame: actions_joinGame,
-			buildJoinGameCalldata: build_actions_joinGame_calldata,
-			playersTilesFlipped: actions_playersTilesFlipped,
-			buildPlayersTilesFlippedCalldata: build_actions_playersTilesFlipped_calldata,
-			startAndEndTime: actions_startAndEndTime,
-			buildStartAndEndTimeCalldata: build_actions_startAndEndTime_calldata,
-			startCompetitiveGame: actions_startCompetitiveGame,
-			buildStartCompetitiveGameCalldata: build_actions_startCompetitiveGame_calldata,
-			startGame: actions_startGame,
-			buildStartGameCalldata: build_actions_startGame_calldata,
+		GameActions: {
+			claimTile: GameActions_claimTile,
+			buildClaimTileCalldata: build_GameActions_claimTile_calldata,
+			createGame: GameActions_createGame,
+			buildCreateGameCalldata: build_GameActions_createGame_calldata,
+			createNewPlayer: GameActions_createNewPlayer,
+			buildCreateNewPlayerCalldata: build_GameActions_createNewPlayer_calldata,
+			gameWinner: GameActions_gameWinner,
+			buildGameWinnerCalldata: build_GameActions_gameWinner_calldata,
+			getAddressFromUsername: GameActions_getAddressFromUsername,
+			buildGetAddressFromUsernameCalldata: build_GameActions_getAddressFromUsername_calldata,
+			getUsernameFromAddress: GameActions_getUsernameFromAddress,
+			buildGetUsernameFromAddressCalldata: build_GameActions_getUsernameFromAddress_calldata,
+			joinGame: GameActions_joinGame,
+			buildJoinGameCalldata: build_GameActions_joinGame_calldata,
+			startGame: GameActions_startGame,
+			buildStartGameCalldata: build_GameActions_startGame_calldata,
 		},
 	};
 }
