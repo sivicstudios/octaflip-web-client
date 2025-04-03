@@ -1,13 +1,16 @@
-import React, { Children, useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Gamepad2, Zap, ArrowRight, Power } from "lucide-react";
-import { useNavigate } from "react-router";
+import { useEffect, useState } from "react";
 import Header from "./Header";
 
 const generateInitialTiles = () =>
   Array.from({ length: 64 }).map(() => Math.random() < 0.5);
 
-const AnimatingBackgroundLayout = ({ children }) => {
+const AnimatingBackgroundLayout = ({
+  children,
+  showHeader = true,
+}: {
+  children: any;
+  showHeader?: boolean;
+}) => {
   const [tiles, setTiles] = useState(generateInitialTiles);
   const [showButton, setShowButton] = useState(false);
   const [pixelPosition, setPixelPosition] = useState({ x: 0, y: 0 });
@@ -217,7 +220,7 @@ const AnimatingBackgroundLayout = ({ children }) => {
       {/* Background Animation Elements - End */}
 
       <div className="flex flex-col gap-15 items-center justify-start z-10 w-full h-full">
-        <Header/>
+        {showHeader && <Header />}
         {children}
       </div>
     </div>

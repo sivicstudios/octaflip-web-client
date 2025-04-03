@@ -32,7 +32,7 @@ export const QUERY_PLAYERS_IN_GAME = gql`
   }
 `;
 export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME = gql`
-  query octaFlipPlayerInCompetitiveGameModels($gameId: u64, $color: felt252) {
+  query octaFlipPlayerInGameModels($gameId: u64, $color: felt252) {
     octaFlipPlayerInCompetitiveGameModels(
       where: { game_id: $gameId, color: $color }
     ) {
@@ -48,22 +48,7 @@ export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME = gql`
 
 export const QUERY_TILES_OF_GAME = gql`
   query octaFlipTileModels($gameId: u64) {
-    octaFlipTileModels(limit: 64, where: { game_id: $gameId }) {
-      edges {
-        node {
-          x
-          y
-          game_id
-          claimed
-        }
-      }
-    }
-  }
-`;
-
-export const QUERY_TILES_OF_COMPETITIVE_GAME = gql`
-  query octaFlipTileModels($gameId: u64) {
-    octaFlipTileCompetitiveModels(where: { game_id: $gameId }, limit: 64) {
+    octaFlipTileModels(where: { game_id: $gameId }, limit: 64) {
       edges {
         node {
           x
@@ -76,7 +61,7 @@ export const QUERY_TILES_OF_COMPETITIVE_GAME = gql`
   }
 `;
 export const QUERY_TILE_CLAIMER = gql`
-  query octaFlipTileCompetitiveModels($gameId: u64, $x: u8, $y: u8) {
+  query octaFlipTileModels($gameId: u64, $x: u8, $y: u8) {
     octaFlipTileCompetitiveModels(where: { game_id: $gameId, x: $x, y: $y }) {
       edges {
         node {
@@ -112,7 +97,7 @@ export const QUERY_FLIPPED_TILES_COUNT = gql`
 
 export const QUERY_TILES_BY_COLOR = gql`
   query octaFlipTileModels($gameId: u64, $color: felt252) {
-    octaFlipTileCompetitiveModels(where: { game_id: $gameId, color: $color }) {
+    octaFlipTileModels(where: { game_id: $gameId, color: $color }) {
       totalCount
     }
   }
@@ -120,7 +105,7 @@ export const QUERY_TILES_BY_COLOR = gql`
 
 export const QUERY_PLAYER_HAS_JOINED = gql`
   query playerHasJoined($gameId: u64, $player_address: felt252) {
-    octaFlipPlayerInCompetitiveGameModels(
+    octaFlipPlayerInGameModels(
       where: { game_id: $gameId, player_address: $player_address }
     ) {
       edges {
@@ -132,12 +117,12 @@ export const QUERY_PLAYER_HAS_JOINED = gql`
   }
 `;
 
-export const QUERY_PLAYER_IN_COMPETITIVE_GAME = gql`
-  query octaFlipPlayerInCompetitiveGameModels(
+export const QUERY_PLAYER_IN_GAME = gql`
+  query octaFlipPlayerInGameModels(
     $gameId: u64
     $player_address: felt252
   ) {
-    octaFlipPlayerInCompetitiveGameModels(
+    octaFlipPlayerInGameModels(
       where: { game_id: $gameId, player_address: $player_address }
     ) {
       edges {

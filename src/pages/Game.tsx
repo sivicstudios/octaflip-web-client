@@ -21,7 +21,7 @@ import {
   QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME,
   QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
-  QUERY_TILES_OF_COMPETITIVE_GAME,
+  QUERY_TILES_OF_GAME,
 } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import JazzIcon, { jsNumberForAddress } from "react-jazzicon";
@@ -78,7 +78,7 @@ const Game = () => {
   );
 
   const [queryTilesOfCompetitiveGame, { data: tilesOfCompetitiveGameData }] =
-    useLazyQuery(QUERY_TILES_OF_COMPETITIVE_GAME, {
+    useLazyQuery(QUERY_TILES_OF_GAME, {
       variables: { gameId },
     });
 

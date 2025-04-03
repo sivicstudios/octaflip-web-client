@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Toaster } from 'sonner';
+import { Toaster } from "sonner";
 import "./index.css";
 
 import App from "./App.tsx";
@@ -30,6 +30,13 @@ import Account from "./pages/Account.tsx";
 import Leaderboard from "./pages/Leaderboard.tsx";
 import Help from "./pages/Help.tsx";
 import GameSettings from "./pages/GameSettings.tsx";
+import Oops from "./pages/Oops.tsx";
+import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
+
+
+import { registerSW } from 'virtual:pwa-register';
+
+registerSW(); // registers and auto-updates service worker
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -38,6 +45,7 @@ import GameSettings from "./pages/GameSettings.tsx";
  * @throws {Error} If initialization fails
  */
 async function main() {
+
   const sdk = await init<SchemaType>(
     {
       client: {
@@ -91,6 +99,25 @@ async function main() {
   );
 }
 
-main().catch((error) => {
+async function sub() {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <AnimatingBackgroundLayout showHeader={false}>
+        <div
+          className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8"
+          style={{ fontFamily: "'Stalinist One', monospace" }}
+        >
+          <p className="text-4xl lg:text-4xl">Oops 🙁 </p> 
+          <p>An error has occured. Try refreshing
+          the page or check back later.</p> 
+          <p className="mt-5 text-xs text-amber-300 text-center">If this issue persists for a long time, contact us on X or Telegram</p>
+        </div>
+      </AnimatingBackgroundLayout>
+    </StrictMode>
+  );
+}
+
+main().catch(async (error) => {
+  await sub();
   console.error("Failed to initialize the application:", error);
 });

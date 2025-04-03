@@ -10,7 +10,6 @@ import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import MainButton from "../components/MainButton";
-import SlidingTextBanner from "../components/SlidingTextBanner";
 
 const JoinWithCode = () => {
   const { gameId } = useParams();
@@ -49,7 +48,7 @@ const JoinWithCode = () => {
       // First check if player has already joined game
       const playerHasJoinedQuery = await queryPlayerHasJoined();
       const joined =
-        playerHasJoinedQuery?.data?.octaFlipPlayerInCompetitiveGameModels
+        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels
           ?.edges[0]?.node?.joined;
 
       // Redirect player to game page if they have already joined
@@ -58,7 +57,7 @@ const JoinWithCode = () => {
         navigate(`/play/${gameId}`, { replace: false });
         return;
       }
-      const join = await client.actions.joinCompetitiveGame(account, gameId);
+      const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
       getEvents(

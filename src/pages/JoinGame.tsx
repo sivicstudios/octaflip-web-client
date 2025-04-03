@@ -43,7 +43,7 @@ const JoinGame = () => {
       // First check if player has already joined game
       const playerHasJoinedQuery = await queryPlayerHasJoined();
       const joined =
-        playerHasJoinedQuery?.data?.octaFlipPlayerInCompetitiveGameModels
+        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels
           ?.edges[0]?.node?.joined;
 
       // Redirect player to game page if they have already joined
@@ -53,7 +53,7 @@ const JoinGame = () => {
         return;
       }
 
-      const join = await client.actions.joinCompetitiveGame(account, gameId);
+      const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
       getEvents(

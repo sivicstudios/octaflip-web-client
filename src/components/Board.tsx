@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { useNavigate, useParams } from "react-router";
 import {
-  QUERY_PLAYER_IN_COMPETITIVE_GAME,
+  QUERY_PLAYER_IN_GAME,
   QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
-  QUERY_TILES_OF_COMPETITIVE_GAME,
+  QUERY_TILES_OF_GAME,
   QUERY_TILE_CLAIMER,
 } from "../utils/queries";
 import { useAccount } from "@starknet-react/core";
@@ -21,7 +21,7 @@ import { CountdownTimer } from "./Countdown";
 import Tile from "./Tile";
 import { GAME_STATUS, GRID_SIZE, HEX_GAME_HOUSE } from "../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
-import { ModelsMapping } from "../dojo/typescript/models.gen";
+import { Game, ModelsMapping } from "../dojo/typescript/models.gen";
 import { toast } from "sonner";
 import AnimatingBackgroundLayout from "./AnimatingBackground";
 import MainButton from "./MainButton";
@@ -38,15 +38,12 @@ const Board = () => {
   const { account } = useAccount();
   const { client } = useDojoSDK();
 
-  const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_GAME,
-    {
-      variables: { gameId },
-    }
-  );
+  const [queryGameData, { data: gameData }] = useLazyQuery(QUERY_SINGLE_GAME, {
+    variables: { gameId },
+  });
 
   const [queryTilesOfGame, { data: tilesOfGameData }] = useLazyQuery(
-    QUERY_TILES_OF_COMPETITIVE_GAME,
+    QUERY_TILES_OF_GAME,
     {
       variables: { gameId },
     }
@@ -67,7 +64,7 @@ const Board = () => {
   );
 
   const [queryPlayerInGame, { data: playerInGameData }] = useLazyQuery(
-    QUERY_PLAYER_IN_COMPETITIVE_GAME,
+    QUERY_PLAYER_IN_GAME,
     {
       variables: { gameId, player_address: account?.address },
     }
@@ -78,21 +75,18 @@ const Board = () => {
   const xCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
   const yCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
 
-  const game = gameData?.octaFlipCompetitiveGameModels?.edges[0]?.node;
+  const game = gameData?.octaFlipGameModels?.edges[0]?.node;
   const gameStatus = hexToAscii(game?.status ?? "0x");
   const gameStartTime = parseInt(game?.starts_at ?? 0);
   const gameDuration = parseInt(game?.duration ?? 0);
   const gameIsOngoing = gameStatus == GAME_STATUS.ONGOING;
   const playerInGame =
-    playerInGameData?.octaFlipPlayerInCompetitiveGameModels?.edges[0]?.node ??
-    null;
+    playerInGameData?.octaFlipPlayerInGameModels?.edges[0]?.node ?? null;
 
-  const greenTilesCount =
-    greenTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
-  const yellowTilesCount =
-    yellowTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+  const greenTilesCount = greenTilesCountData?.octaFlipTileModels?.totalCount;
+  const yellowTilesCount = yellowTilesCountData?.octaFlipTileModels?.totalCount;
 
-  const tilesOfGame = tilesOfGameData?.octaFlipTileCompetitiveModels?.edges;
+  const tilesOfGame = tilesOfGameData?.octaFlipTileModels?.edges;
 
   async function startGame() {
     if (!account) {
@@ -105,14 +99,16 @@ const Board = () => {
       return;
     }
 
-    if (game?.number_of_players < 2) {
+    const game: Game = await client.GameActions.getGameData(gameId);
+
+    if (parseInt(game.number_of_players.toString()) < 2) {
       toast.error("Need atleast two players to start");
       return;
     }
 
     try {
       setStarting(true);
-      const { transaction_hash } = await client.actions.startCompetitiveGame(
+      const { transaction_hash } = await client.GameActions.startGame(
         account,
         gameId
       );
@@ -156,18 +152,12 @@ const Board = () => {
         variables: { gameId, x: Number(x), y: Number(y) },
       });
       const tileClaimer =
-        tileClaimerData?.data?.octaFlipTileCompetitiveModels?.edges[0]?.node
-          ?.claimed;
+        tileClaimerData?.data?.octaFlipTileModels?.edges[0]?.node?.claimed;
 
       // Don't send the transaction of player has already claimed tile
       if (tileClaimer == account?.address) return;
 
-      const claim = await client.actions.claimTileCompetitive(
-        account,
-        gameId,
-        x,
-        y
-      );
+      const claim = await client.GameActions.claimTile(account, gameId, x, y);
 
       const transaction_hash = claim.transaction_hash;
       getEvents(
@@ -221,8 +211,7 @@ const Board = () => {
     }
 
     if (
-      eventEmitted ==
-        getModelFromModelMapping(ModelsMapping.CompetitiveGameEnded) &&
+      eventEmitted == getModelFromModelMapping(ModelsMapping.GameEnded) &&
       emittedEventKeys[0] == gameId
     ) {
       queryGameData();
