@@ -60,12 +60,7 @@ export function ConnectWallet() {
             className="flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
             {!isWalletConnecting(connector.id) && (
-              <img
-                alt="connector-icon"
-                height={45}
-                width={45}
-                src={`${connector?.icon}`}
-              />
+            <div className="animate-bounce">Connect</div>
             )}
 
             {isWalletConnecting(connector.id) && (

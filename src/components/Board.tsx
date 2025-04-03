@@ -276,7 +276,8 @@ const Board = () => {
             </div>
           )}
 
-          {gameStatus != GAME_STATUS.WAITING &&
+          {gameStatus &&
+            gameStatus != GAME_STATUS.WAITING &&
             gameStatus != GAME_STATUS.ONGOING &&
             gameStatus != GAME_STATUS.ENDED && (
               <div className="text-white text-3xl font-black">

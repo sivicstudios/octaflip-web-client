@@ -27,6 +27,7 @@ import HoverText from "../components/HoverText";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import Loading from "../components/Loading";
 import MainButton from "../components/MainButton";
+import { ConnectWallet } from "../components/ConnectWallet";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -186,12 +187,16 @@ const NewGame = () => {
         ) : (
           <div className="w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
-              <HoverText text={"Accout not connected"}>
-                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]"></div>
+              <HoverText text={"Account not connected"}>
+                {/* <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]"></div> */}
+                <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
+                  {/* <MainButton text="Connect account now" onClick={() => navigate(0)} className="text-white"/> */}
+                  <ConnectWallet/>
+                </div>
               </HoverText>
             )}
 
-            {!gameId && (
+            {!gameId && account && (
               <HoverText text={"Game has not been created!"}>
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
                   <MainButton text="Create game now" onClick={() => navigate(0)} className="text-white"/>

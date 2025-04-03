@@ -27,6 +27,9 @@ import Claim from "./pages/Claim";
 import IntroAnimation from "./pages/Intro.tsx";
 import { SoundProvider } from "./context/sound-context.tsx";
 import Account from "./pages/Account.tsx";
+import Leaderboard from "./pages/Leaderboard.tsx";
+import Help from "./pages/Help.tsx";
+import GameSettings from "./pages/GameSettings.tsx";
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -74,6 +77,9 @@ async function main() {
                   <Route path="game/:gameId" element={<Game />} />
                   <Route path="claim" element={<Claim />} />
                   <Route path="account" element={<Account />} />
+                  <Route path="leaderboard" element={<Leaderboard />} />
+                  <Route path="settings" element={<GameSettings />} />
+                  <Route path="help" element={<Help />} />
                 </Routes>
                 <Toaster />
               </BrowserRouter>
