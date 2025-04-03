@@ -1,5 +1,5 @@
 import { toast } from "sonner";
-import { ONE_HOUR_IN_SECONDS } from "./constants";
+import { ONE_HOUR_IN_SECONDS, RAMDOM_USERNAMES } from "./constants";
 
 // Function to extract the error message from a JSONRPC error object
 export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
@@ -18,6 +18,11 @@ export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
     return null;
   }
 };
+
+export function getRandomUsername(): string {
+  const randomIndex = Math.floor(Math.random() * RAMDOM_USERNAMES.length);
+  return RAMDOM_USERNAMES[randomIndex];
+}
 
 export async function delay(ms: number) {
   if (!ms) return;

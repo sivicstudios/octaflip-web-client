@@ -19,7 +19,7 @@ import {
 } from "../utils/helpers";
 import {
   QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME,
-  QUERY_SINGLE_COMPETITIVE_GAME,
+  QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
   QUERY_TILES_OF_COMPETITIVE_GAME,
 } from "../utils/queries";
@@ -47,7 +47,7 @@ const Game = () => {
 
   // Get game state
   const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_COMPETITIVE_GAME,
+    QUERY_SINGLE_GAME,
     {
       variables: { gameId },
     }

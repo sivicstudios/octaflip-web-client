@@ -47,3 +47,27 @@ export const USDT_TOKEN_ADDRESS =
 
 export const USDC_TOKEN_ADDRESS =
   "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8";
+
+export const RAMDOM_USERNAMES = [
+  "FlipFury",
+  "TileTitan",
+  "PixelPhantom",
+  "GridGladiator",
+  "Flipzord9000",
+  "ShadowFlipper",
+  "DominoWarlord",
+  "TapNTrap",
+  "HexaHero",
+  "RapidRaster",
+  "ClaimCraze",
+  "TileSniperX",
+  "ZapFlare",
+  "ZoneCrusher",
+  "BoardBlazer",
+  "TileTactix",
+  "EpicFlipsOnly",
+  "GridOverlord",
+  "NeoTileMaster",
+  "FlipKnight"
+];
+

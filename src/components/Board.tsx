@@ -3,7 +3,7 @@ import { useLazyQuery, useSubscription } from "@apollo/client";
 import { useNavigate, useParams } from "react-router";
 import {
   QUERY_PLAYER_IN_COMPETITIVE_GAME,
-  QUERY_SINGLE_COMPETITIVE_GAME,
+  QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
   QUERY_TILES_OF_COMPETITIVE_GAME,
   QUERY_TILE_CLAIMER,
@@ -39,7 +39,7 @@ const Board = () => {
   const { client } = useDojoSDK();
 
   const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_COMPETITIVE_GAME,
+    QUERY_SINGLE_GAME,
     {
       variables: { gameId },
     }

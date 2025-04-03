@@ -101,6 +101,23 @@ export function setupWorld(provider: DojoProvider) {
 		}
 	};
 
+	const build_GameActions_getGameData_calldata = (gameId: BigNumberish): DojoCall => {
+		return {
+			contractName: "GameActions",
+			entrypoint: "get_game_data",
+			calldata: [gameId],
+		};
+	};
+
+	const GameActions_getGameData = async (gameId: BigNumberish) => {
+		try {
+			return await provider.call("octa_flip", build_GameActions_getGameData_calldata(gameId));
+		} catch (error) {
+			console.error(error);
+			throw error;
+		}
+	};
+
 	const build_GameActions_getUsernameFromAddress_calldata = (address: string): DojoCall => {
 		return {
 			contractName: "GameActions",
@@ -174,6 +191,8 @@ export function setupWorld(provider: DojoProvider) {
 			buildGameWinnerCalldata: build_GameActions_gameWinner_calldata,
 			getAddressFromUsername: GameActions_getAddressFromUsername,
 			buildGetAddressFromUsernameCalldata: build_GameActions_getAddressFromUsername_calldata,
+			getGameData: GameActions_getGameData,
+			buildGetGameDataCalldata: build_GameActions_getGameData_calldata,
 			getUsernameFromAddress: GameActions_getUsernameFromAddress,
 			buildGetUsernameFromAddressCalldata: build_GameActions_getUsernameFromAddress_calldata,
 			joinGame: GameActions_joinGame,

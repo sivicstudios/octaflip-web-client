@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { Gamepad2, Zap, ArrowRight, Power } from "lucide-react";
 import { useNavigate } from "react-router";
 import { useSoundCustom } from "../context/sound-context";
 import MainButton from "../components/MainButton";

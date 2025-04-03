@@ -18,39 +18,6 @@ export const QUERY_ALL_GAMES = gql`
   }
 `;
 
-export const QUERY_SINGLE_GAME = gql`
-  query octaFlipGameModels($gameId: u64) {
-    octaFlipGameModels(where: { id: $gameId }) {
-      edges {
-        node {
-          id
-          number_of_players
-          is_live
-        }
-      }
-    }
-  }
-`;
-
-export const QUERY_SINGLE_COMPETITIVE_GAME = gql`
-  query octaFlipGameModels($gameId: u64) {
-    octaFlipCompetitiveGameModels(where: { id: $gameId }) {
-      edges {
-        node {
-          id
-          number_of_players
-          starts_at
-          ends_at
-          duration
-          status
-          is_live
-          pilot
-        }
-      }
-    }
-  }
-`;
-
 export const QUERY_PLAYERS_IN_GAME = gql`
   query octaFlipPlayerInGameModels($gameId: u64) {
     octaFlipPlayerInGameModels(where: { game_id: $gameId }) {
@@ -177,6 +144,29 @@ export const QUERY_PLAYER_IN_COMPETITIVE_GAME = gql`
         node {
           joined
           color
+        }
+      }
+    }
+  }
+`;
+
+///
+
+export const QUERY_SINGLE_GAME = gql`
+  query octaFlipGameModels($gameId: u64) {
+    octaFlipGameModels(where: { id: $gameId }) {
+      edges {
+        node {
+          id
+          board_width
+          board_height
+          number_of_players
+          status
+          is_live
+          starts_at
+          ends_at
+          duration
+          pilot
         }
       }
     }

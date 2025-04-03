@@ -2,15 +2,11 @@ import { useDojoSDK } from "@dojoengine/sdk/react";
 import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
-import { useLazyQuery, useSubscription } from "@apollo/client";
 import { toast } from "sonner";
 import {
   copyToClipboard,
   delay,
   extractErrorMessageFromJSONRPCError,
-  getEmittedEventKeys,
-  getEmittedEventModel,
-  getModelFromModelMapping,
 } from "../utils/helpers";
 import { useNavigate } from "react-router";
 import {
@@ -18,9 +14,7 @@ import {
   GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
 } from "../utils/constants";
-import { QUERY_SINGLE_COMPETITIVE_GAME } from "../utils/queries";
-import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
-import { ModelsMapping } from "../dojo/typescript/models.gen";
+import { Game } from "../dojo/typescript/models.gen";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
@@ -38,26 +32,6 @@ const NewGame = () => {
 
   const navigate = useNavigate();
 
-  const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
-
-  // Get game state
-  const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_COMPETITIVE_GAME,
-    {
-      variables: { gameId },
-    }
-  );
-
-  if (
-    getEmittedEventModel(data) ==
-    getModelFromModelMapping(ModelsMapping.PlayerJoined)
-  ) {
-    const joinedAddress = getEmittedEventKeys(data)[2];
-    if (joinedAddress != account?.address) {
-      navigate(`/play/${gameId}`);
-    }
-  }
-
   // Create and join game
   const createNewGame = async () => {
     if (!account) {
@@ -72,7 +46,7 @@ const NewGame = () => {
     try {
       setCreatingNewGame(true);
 
-      const { transaction_hash } = await client.actions.createCompetitiveGame(
+      const { transaction_hash } = await client.GameActions.createGame(
         account,
         GRID_SIZE,
         GAME_PLAY_DURATION_IN_SECONDS
@@ -124,19 +98,18 @@ const NewGame = () => {
 
     try {
       setJoiningGame(true);
-      const game = await queryGameData({ variables: { gameId } });
+      toast.info("Joining game...");
 
-      /// TODO: Call the "get_game_data()" function from the contract and check 
-      // if game has been created instead of checking with Torii. 
-      // Sometimes torii delays before indexing game data
-      const gameCount =
-        game.data?.octaFlipCompetitiveGameModels?.edges?.length ?? 0;
+      const gameData: Game = await client.GameActions.getGameData(gameId);
 
-      if (gameCount < 1) {
+      // `gamePilot` will be 0 if game has not been created
+      const gamePilot = parseInt(gameData.pilot.toString());
+
+      if (gamePilot === 0) {
         navigate("/");
       }
 
-      const join = await client.actions.joinCompetitiveGame(account, gameId);
+      const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
 
@@ -155,6 +128,8 @@ const NewGame = () => {
         toast.error("Failed to join");
         throw new Error("Failed to join game");
       }
+
+      toast.success("Joined game successfully");
     } catch (e: any) {
       const errorMessage = extractErrorMessageFromJSONRPCError(
         JSON.stringify(e)
@@ -191,7 +166,7 @@ const NewGame = () => {
                 {/* <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]"></div> */}
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
                   {/* <MainButton text="Connect account now" onClick={() => navigate(0)} className="text-white"/> */}
-                  <ConnectWallet/>
+                  <ConnectWallet />
                 </div>
               </HoverText>
             )}
@@ -199,7 +174,11 @@ const NewGame = () => {
             {!gameId && account && (
               <HoverText text={"Game has not been created!"}>
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
-                  <MainButton text="Create game now" onClick={() => navigate(0)} className="text-white"/>
+                  <MainButton
+                    text="Create game now"
+                    onClick={() => navigate(0)}
+                    className="text-white"
+                  />
                 </div>
               </HoverText>
             )}
