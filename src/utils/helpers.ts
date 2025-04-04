@@ -19,6 +19,14 @@ export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
   }
 };
 
+export function truncateAddress(address: string, length: number = 4): string {
+  if (!address || address.length < 10) return address;
+
+  const prefix = address.slice(0, 2 + length);
+  const suffix = address.slice(-length);
+  return `${prefix}...${suffix}`;
+}
+
 export function getRandomUsername(): string {
   const randomIndex = Math.floor(Math.random() * RAMDOM_USERNAMES.length);
   return RAMDOM_USERNAMES[randomIndex];

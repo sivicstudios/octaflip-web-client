@@ -54,8 +54,6 @@ const connector = new ControllerConnector({
   // },
 });
 
-console.log("iiiiwwwwwwww");
-
 // Configure RPC provider
 const provider = jsonRpcProvider({
   rpc: (chain: Chain) => {

@@ -108,6 +108,11 @@ const Header = () => {
               />
               <div className="h-10"></div>
               <MainButton
+                text="Ongoing games"
+                onClick={() => navigate("/games/ongoing")}
+                noArrow={true}
+              />
+              <MainButton
                 text="Main menu"
                 onClick={() => navigate("/home")}
                 noArrow={true}

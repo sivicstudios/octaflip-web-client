@@ -118,10 +118,7 @@ export const QUERY_PLAYER_HAS_JOINED = gql`
 `;
 
 export const QUERY_PLAYER_IN_GAME = gql`
-  query octaFlipPlayerInGameModels(
-    $gameId: u64
-    $player_address: felt252
-  ) {
+  query octaFlipPlayerInGameModels($gameId: u64, $player_address: felt252) {
     octaFlipPlayerInGameModels(
       where: { game_id: $gameId, player_address: $player_address }
     ) {
@@ -154,6 +151,28 @@ export const QUERY_SINGLE_GAME = gql`
           pilot
         }
       }
+    }
+  }
+`;
+
+export const QUERY_TOTAL_GAMES_PLAYED_BY_PLAYER = gql`
+  query octaFlipPlayerInGameModels($player_address: felt252) {
+    octaFlipPlayerInGameModels(
+      limit: 1000000
+      where: { player_address: $player_address }
+    ) {
+      totalCount
+    }
+  }
+`;
+
+export const QUERY_TOTAL_TILES_CLAIMED_BY_PLAYER = gql`
+  query octaFlipTileClaimModels($player_address: felt252) {
+    octaFlipTileClaimModels(
+      limit: 1000000
+      where: { player: $player_address}
+    ) {
+      totalCount
     }
   }
 `;

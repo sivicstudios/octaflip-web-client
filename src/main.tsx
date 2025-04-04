@@ -35,6 +35,7 @@ import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
 
 
 import { registerSW } from 'virtual:pwa-register';
+import OngoingGames from "./pages/OngoingGames.tsx";
 
 registerSW(); // registers and auto-updates service worker
 
@@ -88,6 +89,7 @@ async function main() {
                   <Route path="leaderboard" element={<Leaderboard />} />
                   <Route path="settings" element={<GameSettings />} />
                   <Route path="help" element={<Help />} />
+                  <Route path="games/ongoing" element={<OngoingGames />} />
                 </Routes>
                 <Toaster />
               </BrowserRouter>
