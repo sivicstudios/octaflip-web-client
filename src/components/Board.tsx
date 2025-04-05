@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { useNavigate, useParams } from "react-router";
 import {
@@ -136,7 +136,7 @@ const Board = () => {
     }
   }
 
-  async function claimTile(x: string, y: string) {
+  const claimTile = useCallback(async (x: string, y: string) => {
     if (!account) {
       toast.error("Account not connected");
       return;
@@ -154,7 +154,7 @@ const Board = () => {
       const tileClaimer =
         tileClaimerData?.data?.octaFlipTileModels?.edges[0]?.node?.claimed;
 
-      // Don't send the transaction of player has already claimed tile
+      // Don't send the transaction if player has already claimed tile
       if (tileClaimer == account?.address) return;
 
       const claim = await client.GameActions.claimTile(account, gameId, x, y);
@@ -177,7 +177,7 @@ const Board = () => {
       );
       toast.error(errorMessage);
     }
-  }
+  }, [account, gameId]);
 
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
   const eventEmitted = getEmittedEventModel(data);

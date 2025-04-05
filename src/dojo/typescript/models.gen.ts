@@ -14,6 +14,7 @@ export interface Game {
 	ends_at: BigNumberish;
 	duration: BigNumberish;
 	pilot: string;
+	winner: BigNumberish;
 }
 
 // Type definition for `octa_flip::models::game::GameCounter` struct
@@ -38,6 +39,7 @@ export interface GameValue {
 	ends_at: BigNumberish;
 	duration: BigNumberish;
 	pilot: string;
+	winner: BigNumberish;
 }
 
 // Type definition for `octa_flip::models::game::PlayerAtPosition` struct
@@ -102,7 +104,7 @@ export interface Player {
 	number_of_games_played: BigNumberish;
 	number_of_games_won: BigNumberish;
 	number_of_games_created: BigNumberish;
-	number_of_tiles_flipped: BigNumberish;
+	number_of_tiles_claimed: BigNumberish;
 }
 
 // Type definition for `octa_flip::models::player::PlayerValue` struct
@@ -112,7 +114,7 @@ export interface PlayerValue {
 	number_of_games_played: BigNumberish;
 	number_of_games_won: BigNumberish;
 	number_of_games_created: BigNumberish;
-	number_of_tiles_flipped: BigNumberish;
+	number_of_tiles_claimed: BigNumberish;
 }
 
 // Type definition for `octa_flip::models::player::UsernameToAddress` struct
@@ -172,6 +174,7 @@ export interface TileClaim {
 	player: string;
 	x: BigNumberish;
 	y: BigNumberish;
+	color: BigNumberish;
 	timestamp: BigNumberish;
 }
 
@@ -250,6 +253,7 @@ export const schema: SchemaType = {
 			ends_at: 0,
 			duration: 0,
 			pilot: "",
+			winner: 0,
 		},
 		GameCounter: {
 			id: 0,
@@ -268,6 +272,7 @@ export const schema: SchemaType = {
 			ends_at: 0,
 			duration: 0,
 			pilot: "",
+			winner: 0,
 		},
 		PlayerAtPosition: {
 			game_id: 0,
@@ -314,7 +319,7 @@ export const schema: SchemaType = {
 		number_of_games_played: 0,
 		number_of_games_won: 0,
 		number_of_games_created: 0,
-		number_of_tiles_flipped: 0,
+		number_of_tiles_claimed: 0,
 		},
 		PlayerValue: {
 			owner: "",
@@ -322,7 +327,7 @@ export const schema: SchemaType = {
 		number_of_games_played: 0,
 		number_of_games_won: 0,
 		number_of_games_created: 0,
-		number_of_tiles_flipped: 0,
+		number_of_tiles_claimed: 0,
 		},
 		UsernameToAddress: {
 			username: 0,
@@ -364,6 +369,7 @@ export const schema: SchemaType = {
 			player: "",
 			x: 0,
 			y: 0,
+			color: 0,
 			timestamp: 0,
 		},
 		TileClaimValue: {

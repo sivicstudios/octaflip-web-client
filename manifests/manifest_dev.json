@@ -1312,8 +1312,8 @@
   },
   "contracts": [
     {
-      "address": "0x10981a0c10235ce79095e71172ded7cff6546b43cffaa77d03c5d895d97a6c7",
-      "class_hash": "0x15fb6c874052a6cd908cf30e300c818d045658be66fe326f1aa360ce6f69cad",
+      "address": "0x3355ac955a8b8a0bba15f54a3891cd6505e37c9d93b9da3e1dc85c278212533",
+      "class_hash": "0x6ee7cf5a233db46bad22959e71104ca06589851adee58d58b4bcf0123ed87b8",
       "abi": [
         {
           "type": "impl",
@@ -1427,6 +1427,10 @@
             {
               "name": "pilot",
               "type": "core::starknet::contract_address::ContractAddress"
+            },
+            {
+              "name": "winner",
+              "type": "core::felt252"
             }
           ]
         },
@@ -1714,7 +1718,7 @@
     },
     {
       "members": [],
-      "class_hash": "0x3f809d5abab7b3a0b01ad9e037e39a6ec5971fbb8ff94b5b79ddbc4ef65bd72",
+      "class_hash": "0x164f1b2fb6806a00e36747d682e876c45a421add09dd29166dedf9f991c0235",
       "tag": "octa_flip-Game",
       "selector": "0x23892fb4f5e5c817c4b7eee1a1e631cfb70d60266e4446e982afa2c78ca91ad"
     },

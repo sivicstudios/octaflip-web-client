@@ -1,8 +1,4 @@
-import {
-  Connector,
-  useAccount,
-  useConnect,
-} from "@starknet-react/core";
+import { Connector, useAccount, useConnect } from "@starknet-react/core";
 import { useCallback, useEffect, useState } from "react";
 import ControllerConnector from "@cartridge/connector/controller";
 import UsernameCard from "./UsernameCard";
@@ -18,7 +14,7 @@ export function ConnectWallet() {
   const [username, setUsername] = useState<string>();
 
   useEffect(() => {
-    if (!address) return;
+    if (!address || typeof controller.username != "function") return;
     controller.username()?.then((n) => setUsername(n));
   }, [address, controller]);
 
@@ -43,7 +39,7 @@ export function ConnectWallet() {
     return (
       <div className="">
         <div style={{ display: "flex", gap: "1rem" }}>
-            <UsernameCard text={username ? username : "Connected"} />
+          <UsernameCard text={username ? username : "Connected"} />
         </div>
       </div>
     );
@@ -60,7 +56,7 @@ export function ConnectWallet() {
             className="flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
             {!isWalletConnecting(connector.id) && (
-            <div className="animate-bounce">Connect</div>
+              <div className="animate-bounce">Connect</div>
             )}
 
             {isWalletConnecting(connector.id) && (

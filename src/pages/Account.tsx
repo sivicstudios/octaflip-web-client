@@ -4,11 +4,14 @@ import { useAccount } from "@starknet-react/core";
 import { copyToClipboard, truncateAddress } from "../utils/helpers";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { shortString } from "starknet";
-import { useLazyQuery } from "@apollo/client";
+import { useLazyQuery, useQuery } from "@apollo/client";
 import {
+  QUERY_GAMES_PLAYED_BY_PLAYER,
+  QUERY_MANY_GAMES,
   QUERY_TOTAL_GAMES_PLAYED_BY_PLAYER,
   QUERY_TOTAL_TILES_CLAIMED_BY_PLAYER,
 } from "../utils/queries";
+import { Game, PlayerInGame } from "../dojo/typescript/models.gen";
 
 const Account = () => {
   const [username, setUsername] = useState(null);
@@ -16,6 +19,17 @@ const Account = () => {
   const { address } = useAccount();
   const { client } = useDojoSDK();
 
+  const getUsername = async () => {
+    try {
+      if (!address) return;
+
+      const username = await client.GameActions.getUsernameFromAddress(address);
+      setUsername(shortString.decodeShortString(username.toString()));
+    } catch (error) {}
+  };
+
+  let totalGamesWon = 0;
+  let totalGamesLost = 0;
   const [
     queryTotalGamesPlayedByPlayer,
     { data: totalGamesPlayedByPlayerData },
@@ -30,19 +44,32 @@ const Account = () => {
     variables: { player_address: address },
   });
 
-  const totalGamesPlayedByPlayer =
+  const { data: gamesPlayedByPlayerData } = useQuery(
+    QUERY_GAMES_PLAYED_BY_PLAYER,
+    {
+      variables: { player_address: address },
+    }
+  );
+
+  const [querySingleGame, { data: singleGameData, loading }] =
+    useLazyQuery(QUERY_MANY_GAMES);
+
+  const totalGamesPlayed =
     totalGamesPlayedByPlayerData?.octaFlipPlayerInGameModels?.totalCount ?? 0;
-  const totalTilesClaimedByPlayer =
+  const totalTilesClaimed =
     totalTilesClaimedByPlayerData?.octaFlipTileClaimModels?.totalCount ?? 0;
+  const gamesPlayed: Array<{
+    node: PlayerInGame;
+  }> = gamesPlayedByPlayerData?.octaFlipPlayerInGameModels?.edges ?? [];
 
-  const getUsername = async () => {
-    try {
-      if (!address) return;
+  const gamesPlayedIds =
+    gamesPlayed.map((gamePlayed) => gamePlayed.node.game_id) ?? null;
 
-      const username = await client.GameActions.getUsernameFromAddress(address);
-      setUsername(shortString.decodeShortString(username.toString()));
-    } catch (error) {}
-  };
+  gamesPlayed.map(async (gamePlayed) => {
+    const game: Game = singleGameData?.octaFlipGameModels?.edges[0]?.node;
+
+    if (game?.winner == gamePlayed.node.color) totalGamesWon += 1;
+  });
 
   useEffect(() => {
     if (address) {
@@ -51,6 +78,11 @@ const Account = () => {
       queryTotalTilesClaimedByPlayer();
     }
   }, [address]);
+
+  useEffect(() => {
+    if (gamesPlayedByPlayerData)
+      querySingleGame({ variables: { gameIds: gamesPlayedIds } });
+  }, [gamesPlayedByPlayerData]);
 
   useEffect(() => {
     const tabs = document.querySelectorAll(".tab-bar button");
@@ -90,23 +122,19 @@ const Account = () => {
           <div className="flex justify-around flex-wrap gap-3 text-center mb-5">
             <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
               <div className="text-lg">Games Played</div>
-              <div className="text-xl font-semibold">
-                {totalGamesPlayedByPlayer}
-              </div>
+              <div className="text-xl font-semibold">{totalGamesPlayed}</div>
             </div>
             <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
               <div className="text-lg">Games Won</div>
-              <div className="text-xl font-semibold">_</div>
+              <div className="text-xl font-semibold">{totalGamesWon}</div>
             </div>
             <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
               <div className="text-lg">Games Lost</div>
-              <div className="text-xl font-semibold">_</div>
+              <div className="text-xl font-semibold">{totalGamesPlayed - totalGamesWon}</div>
             </div>
             <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
               <div className="text-lg">Tiles Claimed</div>
-              <div className="text-xl font-semibold">
-                {totalTilesClaimedByPlayer}
-              </div>
+              <div className="text-xl font-semibold">{totalTilesClaimed}</div>
             </div>
           </div>
 

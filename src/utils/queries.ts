@@ -60,17 +60,6 @@ export const QUERY_TILES_OF_GAME = gql`
     }
   }
 `;
-export const QUERY_TILE_CLAIMER = gql`
-  query octaFlipTileModels($gameId: u64, $x: u8, $y: u8) {
-    octaFlipTileCompetitiveModels(where: { game_id: $gameId, x: $x, y: $y }) {
-      edges {
-        node {
-          claimed
-        }
-      }
-    }
-  }
-`;
 
 export const QUERY_PLAYER_AT_POSITION = gql`
   query octaFlipPlayerInGameModels($gameId: u64, $x: u8, $y: u8) {
@@ -148,6 +137,29 @@ export const QUERY_SINGLE_GAME = gql`
           starts_at
           ends_at
           duration
+          winner
+          pilot
+        }
+      }
+    }
+  }
+`;
+
+export const QUERY_MANY_GAMES = gql`
+  query octaFlipGamesByIds($gameIds: [u64!]) {
+    octaFlipGameModels(where: { idIN: $gameIds }) {
+      edges {
+        node {
+          id
+          board_width
+          board_height
+          number_of_players
+          status
+          is_live
+          starts_at
+          ends_at
+          duration
+          winner
           pilot
         }
       }
@@ -170,9 +182,38 @@ export const QUERY_TOTAL_TILES_CLAIMED_BY_PLAYER = gql`
   query octaFlipTileClaimModels($player_address: felt252) {
     octaFlipTileClaimModels(
       limit: 1000000
-      where: { player: $player_address}
+      where: { player: $player_address }
     ) {
       totalCount
+    }
+  }
+`;
+
+export const QUERY_GAMES_PLAYED_BY_PLAYER = gql`
+  query octaFlipPlayerInGameModels($player_address: felt252) {
+    octaFlipPlayerInGameModels(
+      limit: 1000000
+      where: { player_address: $player_address }
+    ) {
+      edges {
+        node {
+          game_id
+          color
+          joined
+        }
+      }
+    }
+  }
+`;
+
+export const QUERY_TILE_CLAIMER = gql`
+  query octaFlipTileModels($gameId: u64, $x: u8, $y: u8) {
+    octaFlipTileModels(where: { game_id: $gameId, x: $x, y: $y }) {
+      edges {
+        node {
+          claimed
+        }
+      }
     }
   }
 `;
