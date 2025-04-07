@@ -1,23 +1,9 @@
 import { toast } from "sonner";
-import { ONE_HOUR_IN_SECONDS, RAMDOM_USERNAMES } from "./constants";
-
-// Function to extract the error message from a JSONRPC error object
-export const extractErrorMessageFromJSONRPCError = (errorStr: string) => {
-  try {
-    // Parse the JSON string into an object
-    const errorObj = JSON.parse(errorStr);
-
-    // Access the execution error message
-    const executionError = errorObj?.baseError?.data?.execution_error;
-    if (!executionError) return null;
-
-    // Extract the message inside single quotes using regex
-    const match = executionError.match(/'(.*?)'/);
-    return match ? match[1] : null;
-  } catch (e) {
-    return null;
-  }
-};
+import {
+  ONE_HOUR_IN_SECONDS,
+  RAMDOM_USERNAMES,
+  TRANSACTION_EXECUTION_ERROR,
+} from "./constants";
 
 export function truncateAddress(address: string, length: number = 4): string {
   if (!address || address.length < 10) return address;
@@ -65,4 +51,25 @@ export async function copyToClipboard(text: string) {
   } catch (error) {
     console.error("Failed to copy:", error);
   }
+}
+
+export function parseError(error: any) {
+  if (!error) return "Unknown error";
+
+  if (error?.baseError?.message !== "Transaction execution error") {
+    console.log(error);
+    return;
+  }
+
+  let errorMessage: string;
+  for (const [key, value] of Object.entries(TRANSACTION_EXECUTION_ERROR)) {
+    if (error.baseError.data.execution_error.includes(key)) {
+      errorMessage = value;
+      break;
+    }
+  }
+
+  if (errorMessage) return errorMessage;
+
+  return error?.message;
 }

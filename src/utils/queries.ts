@@ -31,20 +31,6 @@ export const QUERY_PLAYERS_IN_GAME = gql`
     }
   }
 `;
-export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME = gql`
-  query octaFlipPlayerInGameModels($gameId: u64, $color: felt252) {
-    octaFlipPlayerInCompetitiveGameModels(
-      where: { game_id: $gameId, color: $color }
-    ) {
-      edges {
-        node {
-          player_address
-          joined
-        }
-      }
-    }
-  }
-`;
 
 export const QUERY_TILES_OF_GAME = gql`
   query octaFlipTileModels($gameId: u64) {
@@ -212,6 +198,21 @@ export const QUERY_TILE_CLAIMER = gql`
       edges {
         node {
           claimed
+        }
+      }
+    }
+  }
+`;
+
+export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME = gql`
+  query octaFlipInGameModels($gameId: u64, $color: felt252) {
+    octaFlipPlayerInGameModels(
+      where: { game_id: $gameId, color: $color }
+    ) {
+      edges {
+        node {
+          player_address
+          joined
         }
       }
     }

@@ -16,6 +16,7 @@ import {
   getEmittedEventKeys,
   getEmittedEventModel,
   getModelFromModelMapping,
+  parseError,
 } from "../utils/helpers";
 import { CountdownTimer } from "./Countdown";
 import Tile from "./Tile";
@@ -122,62 +123,52 @@ const Board = () => {
       const tx = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        toast.error("Failed to start game");
-        throw new Error("Failed to start game");
       }
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
+      toast.error(parseError(e));
     } finally {
       setStarting(false);
     }
   }
 
-  const claimTile = useCallback(async (x: string, y: string) => {
-    if (!account) {
-      toast.error("Account not connected");
-      return;
-    }
-
-    if (!gameId) {
-      toast.error("Invalid or empty game Id");
-      return;
-    }
-
-    try {
-      const tileClaimerData = await queryTileClaimer({
-        variables: { gameId, x: Number(x), y: Number(y) },
-      });
-      const tileClaimer =
-        tileClaimerData?.data?.octaFlipTileModels?.edges[0]?.node?.claimed;
-
-      // Don't send the transaction if player has already claimed tile
-      if (tileClaimer == account?.address) return;
-
-      const claim = await client.GameActions.claimTile(account, gameId, x, y);
-
-      const transaction_hash = claim.transaction_hash;
-      getEvents(
-        await account.waitForTransaction(transaction_hash, {
-          retryInterval: 100,
-        })
-      );
-
-      const tx = await account.getTransactionReceipt(transaction_hash);
-      if (!tx.isSuccess()) {
-        toast.error("Failed to claim tile");
-        throw new Error("Failed to claim tile");
+  const claimTile = useCallback(
+    async (x: string, y: string) => {
+      if (!account) {
+        toast.error("Account not connected");
+        return;
       }
-    } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-    }
-  }, [account, gameId]);
+
+      if (!gameId) {
+        toast.error("Invalid or empty game Id");
+        return;
+      }
+
+      try {
+        const tileClaimerData = await queryTileClaimer({
+          variables: { gameId, x: Number(x), y: Number(y) },
+        });
+        const tileClaimer =
+          tileClaimerData?.data?.octaFlipTileModels?.edges[0]?.node?.claimed;
+
+        // Don't send the transaction if player has already claimed tile
+        if (tileClaimer == account?.address) return;
+
+        const claim = await client.GameActions.claimTile(account, gameId, x, y);
+
+        const transaction_hash = claim.transaction_hash;
+        getEvents(
+          await account.waitForTransaction(transaction_hash, {
+            retryInterval: 100,
+          })
+        );
+
+        const tx = await account.getTransactionReceipt(transaction_hash);
+      } catch (e: any) {
+        toast.error(parseError(e));
+      }
+    },
+    [account, gameId]
+  );
 
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
   const eventEmitted = getEmittedEventModel(data);

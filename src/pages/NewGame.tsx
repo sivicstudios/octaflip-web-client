@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import {
   copyToClipboard,
   delay,
-  extractErrorMessageFromJSONRPCError,
+  parseError,
 } from "../utils/helpers";
 import { useNavigate } from "react-router";
 import {
@@ -76,8 +76,7 @@ const NewGame = () => {
       setGameId(gameId);
       return gameId;
     } catch (e: any) {
-      toast.error(e);
-      console.error(e);
+      toast.error(parseError(e));
     } finally {
       setCreatingNewGame(false);
     }
@@ -131,11 +130,8 @@ const NewGame = () => {
 
       toast.success("Joined game successfully");
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
+    
+      toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }

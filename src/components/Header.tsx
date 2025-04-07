@@ -34,7 +34,7 @@ const Header = () => {
         style={{ fontFamily: "'Stalinist One', monospace" }}
       >
         <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
-          <div className="cursor-pointer" onClick={() => navigate("/")}>FLIP</div>
+          <div className="text-[8px] md:text-lg cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>
           <div className="flex gap-5">
             {!playingBackgroundMusic && (
               <button

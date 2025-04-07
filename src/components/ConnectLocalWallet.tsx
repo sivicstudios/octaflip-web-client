@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { toast } from "sonner";
 import { getEvents } from "@dojoengine/utils";
-import { getRandomUsername } from "../utils/helpers";
+import { getRandomUsername, parseError } from "../utils/helpers";
 
 export function ConnectLocalWallet() {
   const { connectAsync, connectors } = useConnect();
@@ -50,7 +50,9 @@ export function ConnectLocalWallet() {
         } else {
           toast.success("Created username successfully");
         }
-      } catch (error) {}
+      } catch (error) {
+        toast.error(parseError(error))
+      }
     };
 
     createUsername()

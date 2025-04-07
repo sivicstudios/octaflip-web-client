@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import { DELAY_MILLISECONDS } from "../utils/constants";
-import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
+import { delay, parseError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import MainButton from "../components/MainButton";
@@ -74,10 +74,8 @@ const JoinWithCode = () => {
 
       navigate(`/play/${gameId}`, { replace: false });
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
+    
+      toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }
