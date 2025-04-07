@@ -1,7 +1,6 @@
 export enum ENV_OPTIONS {
   MAINNET = "mainnet",
   SEPOLIA = "sepolia",
-  RELEASE = "release",
   LOCAL = "local",
 }
 
@@ -48,6 +47,8 @@ export const USDT_TOKEN_ADDRESS =
 export const USDC_TOKEN_ADDRESS =
   "0x053c91253bc9682c04929ca02ed00b3e423f6710d2ee7e0d5ebb06f3ecf368a8";
 
+export const OCTAFLIP_GAMEACTIONS_TAG = "octa_flip-GameActions";
+
 export const RAMDOM_USERNAMES = [
   "FlipFury",
   "TileTitan",
@@ -68,7 +69,7 @@ export const RAMDOM_USERNAMES = [
   "EpicFlipsOnly",
   "GridOverlord",
   "NeoTileMaster",
-  "FlipKnight"
+  "FlipKnight",
 ];
 
 export const TRANSACTION_EXECUTION_ERROR = {
@@ -91,4 +92,3 @@ export const TRANSACTION_EXECUTION_ERROR = {
   "Y is out of bounds": "Y is out of bounds",
   "Player not in game": "Player not in game",
 };
-

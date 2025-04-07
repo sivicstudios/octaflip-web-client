@@ -1,6 +1,8 @@
 import { LOCAL_KATANA, LOCAL_TORII } from "@dojoengine/core";
 import { SessionPolicies } from "@cartridge/controller";
-import { ENV_OPTIONS } from "../utils/constants";
+import { ENV_OPTIONS, OCTAFLIP_GAMEACTIONS_TAG } from "../utils/constants";
+import manifestSepolia from "../../manifests/manifest_sepolia.json";
+import manifestMainnet from "../../manifests/manifest_mainnet.json";
 
 const ENV: ENV_OPTIONS = import.meta.env.VITE_ENVIRONMENT;
 
@@ -11,24 +13,18 @@ const SEPOLIA_URL = import.meta.env.VITE_SEPOLIA_URL;
 const LIVE_URL = import.meta.env.VITE_LIVE_URL;
 
 const TORII_SEPOLIA_URL = import.meta.env.VITE_TORII_SEPOLIA_URL;
-const TORII_RELEASE_URL = import.meta.env.VITE_TORII_RELEASE_URL;
 const TORII_MAINNET_URL = import.meta.env.VITE_TORII_MAINNET_URL;
 
 const RPC_SEPOLIA_URL = import.meta.env.VITE_RPC_SEPOLIA_URL;
-const RPC_RELEASE_URL = import.meta.env.VITE_RPC_RELEASE_URL;
 const RPC_MAINNET_URL = import.meta.env.VITE_RPC_MAINNET_URL;
 
-const OCTAFLIP_SEPOLIA_WORLD_ADDRESS = import.meta.env
-  .VITE_OCTAFLIP_SEPOLIA_WORLD_ADDRESS;
-const OCTAFLIP_RELEASE_WORLD_ADDRESS = import.meta.env
-  .VITE_OCTAFLIP_RELEASE_WORLD_ADDRESS;
-const OCTAFLIP_MAINNET_WORLD_ADDRESS = import.meta.env
-  .VITE_OCTAFLIP_MAINNET_WORLD_ADDRESS;
+const OCTAFLIP_SEPOLIA_POLICIES_ADDRESS = manifestSepolia.contracts.find(
+  (contract) => contract.tag === OCTAFLIP_GAMEACTIONS_TAG
+)?.address;
 
-const OCTAFLIP_SEPOLIA_POLICIES_ADDRESS = import.meta.env
-  .VITE_OCTAFLIP_SEPOLIA_POLICIES_ADDRESS;
-const OCTAFLIP_MAINNET_POLICIES_ADDRESS = import.meta.env
-  .VITE_OCTAFLIP_MAINNET_POLICIES_ADDRESS;
+const OCTAFLIP_MAINNET_POLICIES_ADDRESS = manifestMainnet.contracts.find(
+  (contract) => contract.tag === OCTAFLIP_GAMEACTIONS_TAG
+)?.address;
 
 // Decide TORII URL. Defaults to LOCAL_TORII
 const TORII_URL =
@@ -36,8 +32,6 @@ const TORII_URL =
     ? TORII_MAINNET_URL
     : ENV == ENV_OPTIONS.SEPOLIA
     ? TORII_SEPOLIA_URL
-    : ENV == ENV_OPTIONS.RELEASE
-    ? TORII_RELEASE_URL
     : LOCAL_TORII;
 
 // Decide RPC URL. Defaults to LOCAL_KATANA
@@ -46,18 +40,7 @@ const RPC_URL =
     ? RPC_MAINNET_URL
     : ENV == ENV_OPTIONS.SEPOLIA
     ? RPC_SEPOLIA_URL
-    : ENV == ENV_OPTIONS.RELEASE
-    ? RPC_RELEASE_URL
     : LOCAL_KATANA;
-
-const OCTAFLIP_WORLD_ADDRESS =
-  ENV == ENV_OPTIONS.MAINNET
-    ? OCTAFLIP_MAINNET_WORLD_ADDRESS
-    : ENV == ENV_OPTIONS.SEPOLIA
-    ? OCTAFLIP_SEPOLIA_WORLD_ADDRESS
-    : ENV == ENV_OPTIONS.RELEASE
-    ? OCTAFLIP_RELEASE_WORLD_ADDRESS
-    : null;
 
 const OCTAFLIP_POLICIES_ADDRESS =
   ENV == ENV_OPTIONS.MAINNET
@@ -101,41 +84,6 @@ const POLICIES: SessionPolicies = {
           name: "game_winner",
           entrypoint: "game_winner",
           description: "Decide game winner",
-        },
-        {
-          name: "create_competitive_game",
-          entrypoint: "create_competitive_game",
-          description: "Create competitive game",
-        },
-        {
-          name: "join_competitive_game",
-          entrypoint: "join_competitive_game",
-          description: "Join competitive game",
-        },
-        {
-          name: "start_competitive_game",
-          entrypoint: "start_competitive_game",
-          description: "Start competitive game",
-        },
-        {
-          name: "claim_tile_competitive",
-          entrypoint: "claim_tile_competitive",
-          description: "Claim tile in competitive game",
-        },
-        {
-          name: "competitive_game_winner",
-          entrypoint: "competitive_game_winner",
-          description: "Get competitive game winner",
-        },
-        {
-          name: "players_tiles_flipped",
-          entrypoint: "players_tiles_flipped",
-          description: "Get number of tiles flipped by player",
-        },
-        {
-          name: "start_and_end_time",
-          entrypoint: "start_and_end_time",
-          description: "Get start and end time",
         },
       ],
     },
