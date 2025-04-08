@@ -1,42 +1,125 @@
-import logo from "./../assets/images/flip.png";
 import { ConnectWallet } from "./ConnectWallet";
 import { useNavigate } from "react-router";
 import { CONFIG } from "../config";
 import { ENV_OPTIONS } from "../utils/constants";
 import { ConnectLocalWallet } from "./ConnectLocalWallet";
-import NavButton from "./NavButton";
+import hamburgerSvg from "../assets/svgs/hamburger-1.svg";
+import soundPNG from "../assets/images/sound.png";
+import noSoundPNG from "../assets/images/no-sound.png";
+import logoutPNG from "../assets/images/logout.png";
+
+import Drawer from "react-modern-drawer";
+
+import "react-modern-drawer/dist/index.css";
+import { useState } from "react";
+import { useSoundCustom } from "../context/sound-context";
+import { useDisconnect } from "@starknet-react/core";
+import MainButton from "./MainButton";
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [playingBackgroundMusic, setPlayingBackgroundMusic] = useState(false);
+  const toggleDrawer = () => {
+    setIsOpen((prevState) => !prevState);
+  };
+
   const navigate = useNavigate();
+  const { disconnect } = useDisconnect();
+  const { playBackgroundMusic, pauseBackgroundMusic } = useSoundCustom();
 
   return (
     <>
-      <header className="w-full bg-stone-900 items-center flex justify-center mx-auto px-8">
-        <nav className="w-full sm:max-w-[90%] items-center flex justify-between pt-2">
-          <h2
-            onClick={() => navigate("/")}
-            className="text-2xl font-black w-auto flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <span className="text-stone-300">OCTA</span>
-            <img
-              src={logo}
-              alt="logo"
-              className="w-6 h-6"
-              width={24}
-              height={24}
-            />
-            <span className="text-stone-400">FLIP</span>
-          </h2>
-          <div className="flex gap-20">
-            <NavButton text="Home" onClick={() => navigate("/")} />
-          </div>
+      <header
+        className="w-full h-[40px] text-white bg-stone-900 items-center flex justify-center mx-auto px-3"
+        style={{ fontFamily: "'Stalinist One', monospace" }}
+      >
+        <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
+          <div className="text-[8px] md:text-lg cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>
+          <div className="flex gap-5">
+            {!playingBackgroundMusic && (
+              <button
+                onClick={() => {
+                  setPlayingBackgroundMusic(true);
+                  playBackgroundMusic();
+                }}
+                className="cursor-pointer"
+              >
+                <img width={15} height={15} src={noSoundPNG} />
+              </button>
+            )}
+            {playingBackgroundMusic && (
+              <button
+                onClick={() => {
+                  setPlayingBackgroundMusic(false);
+                  pauseBackgroundMusic();
+                }}
+                className="cursor-pointer"
+              >
+                <img width={15} height={15} src={soundPNG} />
+              </button>
+            )}
 
-          {CONFIG.ENV === ENV_OPTIONS.LOCAL ? (
-            <ConnectLocalWallet />
-          ) : (
-            <ConnectWallet />
-          )}
+            {CONFIG.ENV === ENV_OPTIONS.LOCAL ? (
+              <ConnectLocalWallet />
+            ) : (
+              <ConnectWallet />
+            )}
+            <button className="cursor-pointer" onClick={toggleDrawer}>
+              <img src={hamburgerSvg} />
+            </button>
+          </div>
         </nav>
+
+        <Drawer
+          open={isOpen}
+          onClose={toggleDrawer}
+          direction="right"
+          className=""
+        >
+          <div className="flex flex-col bg-black h-full shadow-lg shadow-slate-900">
+            <div className="flex justify-center gap-5 items-center p-x py-4 w-full">
+              {CONFIG.ENV === ENV_OPTIONS.LOCAL ? (
+                <ConnectLocalWallet />
+              ) : (
+                <ConnectWallet />
+              )}
+              <button className="cursor-pointer" onClick={() => disconnect()}>
+                <img src={logoutPNG} width={25} height={25} />
+              </button>
+            </div>
+            <div className="h-5"></div>
+            <div className="w-full text-center text-xs italic">"They’ll remember your name… if you flip enough tiles."</div>
+            <div className="h-5"></div>
+            <div className="flex flex-col w-full justify-start items-center">
+              <MainButton
+                text="Account"
+                onClick={() => navigate("/account")}
+                noArrow={true}
+              />
+              <MainButton
+                text="Settings"
+                onClick={() => navigate("/settings")}
+                noArrow={true}
+              />
+              <MainButton
+                text="Help"
+                onClick={() => navigate("/help")}
+                noArrow={true}
+              />
+              <div className="h-10"></div>
+              <MainButton
+                text="Ongoing games"
+                onClick={() => navigate("/games/ongoing")}
+                noArrow={true}
+              />
+              <MainButton
+                text="Main menu"
+                onClick={() => navigate("/home")}
+                noArrow={true}
+              />
+            </div>
+          </div>
+        </Drawer>
       </header>
     </>
   );

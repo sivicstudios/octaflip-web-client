@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 
 const useCopyToClipboard = (text: string) => {
   const [copied, setCopied] = useState(false);

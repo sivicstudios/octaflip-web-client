@@ -4,30 +4,29 @@ import { useDojoSDK } from "@dojoengine/sdk/react";
 import { useAccount, useExplorer } from "@starknet-react/core";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import Button from "../components/Button";
 import { CountdownTimer } from "../components/Countdown";
-import Header from "../components/Header";
 import Tooltip from "../components/Tooltip";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import { GAME_STATUS, HEX_GAME_HOUSE } from "../utils/constants";
 import {
-  extractErrorMessageFromJSONRPCError,
   getEmittedEventKeys,
   getEmittedEventModel,
   getModelFromModelMapping,
+  parseError,
 } from "../utils/helpers";
 import {
-  QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME,
-  QUERY_SINGLE_COMPETITIVE_GAME,
+  QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME,
+  QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
-  QUERY_TILES_OF_COMPETITIVE_GAME,
+  QUERY_TILES_OF_GAME,
 } from "../utils/queries";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 import JazzIcon, { jsNumberForAddress } from "react-jazzicon";
 import UsernameOrAddress from "../components/UsernameOrAddress";
 import MobileResponsiveWarning from "../components/MobileResponsiveWarning";
-import Footer from "../components/Footer";
+import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 
 const Game = () => {
   const { gameId } = useParams();
@@ -46,20 +45,17 @@ const Game = () => {
     useState(false);
 
   // Get game state
-  const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_COMPETITIVE_GAME,
-    {
-      variables: { gameId },
-    }
-  );
+  const [queryGameData, { data: gameData }] = useLazyQuery(QUERY_SINGLE_GAME, {
+    variables: { gameId },
+  });
 
   const [queryPlayersInGreenHouse, { data: playersInGreenHouseData }] =
-    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME, {
+    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME, {
       variables: { gameId, color: HEX_GAME_HOUSE.GREEN },
     });
 
   const [queryPlayersInYellowHouse, { data: playersInYellowHouseData }] =
-    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_COMPETITIVE_GAME, {
+    useLazyQuery(QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME, {
       variables: { gameId, color: HEX_GAME_HOUSE.YELLOW },
     });
 
@@ -77,8 +73,8 @@ const Game = () => {
     }
   );
 
-  const [queryTilesOfCompetitiveGame, { data: tilesOfCompetitiveGameData }] =
-    useLazyQuery(QUERY_TILES_OF_COMPETITIVE_GAME, {
+  const [queryTilesOfGame, { data: tilesOfGameData }] =
+    useLazyQuery(QUERY_TILES_OF_GAME, {
       variables: { gameId },
     });
 
@@ -86,20 +82,20 @@ const Game = () => {
   const eventEmitted = getEmittedEventModel(data);
   const emittedEventKeys = getEmittedEventKeys(data);
 
-  const game = gameData?.octaFlipCompetitiveGameModels?.edges[0]?.node;
+  const game = gameData?.octaFlipGameModels?.edges[0]?.node;
   const gameStatus = hexToAscii(game?.status ?? "0x");
   const gameStartTime = parseInt(game?.starts_at ?? 0);
   const gameDuration = parseInt(game?.duration ?? 0);
 
   const greenTilesCount =
-    greenTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+    greenTilesCountData?.octaFlipTileModels?.totalCount;
   const yellowTilesCount =
-    yellowTilesCountData?.octaFlipTileCompetitiveModels?.totalCount;
+    yellowTilesCountData?.octaFlipTileModels?.totalCount;
 
   const playersInGreenHouse =
-    playersInGreenHouseData?.octaFlipPlayerInCompetitiveGameModels?.edges ?? [];
+    playersInGreenHouseData?.octaFlipPlayerInGameModels?.edges ?? [];
   const playersInYellowHouse =
-    playersInYellowHouseData?.octaFlipPlayerInCompetitiveGameModels?.edges ??
+    playersInYellowHouseData?.octaFlipPlayerInGameModels?.edges ??
     [];
 
   async function startGame() {
@@ -120,7 +116,7 @@ const Game = () => {
 
     try {
       setStarting(true);
-      const { transaction_hash } = await client.actions.startCompetitiveGame(
+      const { transaction_hash } = await client.actions.startGame(
         account,
         gameId
       );
@@ -138,19 +134,17 @@ const Game = () => {
         throw new Error("Failed to start game");
       }
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
+   
+      toast.error(parseError(e));
+
     } finally {
       setStarting(false);
     }
   }
 
   async function getGameWinner() {
-    const tilesData = await queryTilesOfCompetitiveGame();
-    const tiles = tilesData?.data?.octaFlipTileCompetitiveModels?.edges ?? [];
+    const tilesData = await queryTilesOfGame();
+    const tiles = tilesData?.data?.octaFlipTileModels?.edges ?? [];
 
     let yellowClaimed = 0;
     let greenClaimed = 0;
@@ -189,8 +183,7 @@ const Game = () => {
 
   useEffect(() => {
     if (
-      eventEmitted ==
-        getModelFromModelMapping(ModelsMapping.CompetitivePlayerJoined) &&
+      eventEmitted == getModelFromModelMapping(ModelsMapping.PlayerJoined) &&
       emittedEventKeys[0] == gameId
     ) {
       queryGameData();
@@ -214,8 +207,7 @@ const Game = () => {
     }
 
     if (
-      eventEmitted ==
-        getModelFromModelMapping(ModelsMapping.CompetitiveGameEnded) &&
+      eventEmitted == getModelFromModelMapping(ModelsMapping.GameEnded) &&
       emittedEventKeys[0] == gameId
     ) {
       getGameWinner();
@@ -238,13 +230,11 @@ const Game = () => {
   }, []);
 
   return (
-    <div className="w-full min-h-screen bg-stone-900">
-      <Header />
-
+    <AnimatingBackgroundLayout>
       {showMobileResponsiveWarning ? (
         <MobileResponsiveWarning />
       ) : (
-        <>
+        <div style={{ fontFamily: "'Stalinist One', monospace" }}>
           <div className="font-black text-4xl text-white w-full text-center mt-5">
             {gameStatus == GAME_STATUS.WAITING && (
               <div>Waiting for players to join...</div>
@@ -259,6 +249,7 @@ const Game = () => {
             )}
             {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>}
           </div>
+
           <div className="h-full w-full px-10 mt-10 text-white">
             <div className="flex w-full gap-10 items-start">
               <div className="rounded bg-lime-950 w-[50%] p-3 relative">
@@ -355,6 +346,7 @@ const Game = () => {
                 </div>
               )}
           </div>
+
           {/* Game Stats */}
           {gameStatus == GAME_STATUS.ENDED && (
             <div className="w-full text-center text-white pt-[100px] font-black">
@@ -385,6 +377,7 @@ const Game = () => {
               </div>
             </div>
           )}
+
           {gameStatus == GAME_STATUS.ENDED && (
             <div className="w-full text-center text-white pt-[100px] font-black pb-20">
               <p className="text-7xl underline mb-10">WINNER</p>
@@ -397,12 +390,9 @@ const Game = () => {
               {isTie && <div className="text-5xl">TIE</div>}
             </div>
           )}
-        </>
+        </div>
       )}
-
-      <div className="h-[50px] bg-stone-900"></div>
-      <Footer />
-    </div>
+    </AnimatingBackgroundLayout>
   );
 };
 
