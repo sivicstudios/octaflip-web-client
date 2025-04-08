@@ -8,7 +8,6 @@ import App from "./App.tsx";
 // Dojo related imports
 import { init, SchemaType } from "@dojoengine/sdk";
 import { DojoSdkProvider } from "@dojoengine/sdk/react";
-// import { SchemaType, schema } from "./typescript/models.gen.ts";
 import { ApolloProvider } from "@apollo/client";
 
 import "./index.css";

@@ -44,13 +44,12 @@ const Tile = ({
   };
 
   return (
-    <div onClick={() => play()}>
+    <div key={key} onClick={() => play()}>
       <motion.button
         onClick={async () => {
           await claimTile(x.toString(), y.toString());
           setRotate(!rotate);
         }}
-        key={key}
         animate={{ rotateX: rotate ? 0 : 180 }}
         transition={{ duration: 0.6 }}
         className={`w-full py-6 sm:py-8 h-10 rounded shadow-lg transform perspective-1000 ${

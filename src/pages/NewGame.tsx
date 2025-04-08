@@ -97,7 +97,7 @@ const NewGame = () => {
 
     try {
       setJoiningGame(true);
-      toast.info("Joining game...");
+      // toast.info("Joining game...");
 
       const gameData: Game = await client.GameActions.getGameData(gameId);
 
@@ -128,7 +128,7 @@ const NewGame = () => {
         throw new Error("Failed to join game");
       }
 
-      toast.success("Joined game successfully");
+      // toast.success("Joined game successfully");
     } catch (e: any) {
     
       toast.error(parseError(e));

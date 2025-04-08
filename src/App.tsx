@@ -6,11 +6,11 @@ const App = () => {
   let navigate = useNavigate();
 
   return (
-    <>
+
       <AnimatingBackgroundLayout>
        <SlidingTextBanner/>
 
-        <div className="flex flex-col w-full justify-start items-center pb-10">
+        <div className="flex flex-col w-full justify-start items-center pb-10 px-1">
           <MainButton text="New game" onClick={() => navigate('/new')} />
           <MainButton text="Join game" onClick={() => navigate('/join')}/>
           <MainButton text="Leaderboard" onClick={() => navigate('/leaderboard')} />
@@ -20,7 +20,7 @@ const App = () => {
           <MainButton text="Get Help" onClick={() => navigate('/help')} />
         </div>
       </AnimatingBackgroundLayout>
-    </>
+
   );
 };
 

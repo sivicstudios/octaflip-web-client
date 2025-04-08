@@ -12,7 +12,6 @@ import { useAccount } from "@starknet-react/core";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { getEvents, hexToAscii } from "@dojoengine/utils";
 import {
-  extractErrorMessageFromJSONRPCError,
   getEmittedEventKeys,
   getEmittedEventModel,
   getModelFromModelMapping,
@@ -155,14 +154,15 @@ const Board = () => {
 
         const claim = await client.GameActions.claimTile(account, gameId, x, y);
 
-        const transaction_hash = claim.transaction_hash;
+        const transaction_hash = claim?.transaction_hash;
+
         getEvents(
           await account.waitForTransaction(transaction_hash, {
             retryInterval: 100,
           })
         );
 
-        const tx = await account.getTransactionReceipt(transaction_hash);
+        // const tx = await account.getTransactionReceipt(transaction_hash);
       } catch (e: any) {
         toast.error(parseError(e));
       }

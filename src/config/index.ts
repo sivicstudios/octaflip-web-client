@@ -81,9 +81,9 @@ const POLICIES: SessionPolicies = {
           description: "Claim tile",
         },
         {
-          name: "game_winner",
-          entrypoint: "game_winner",
-          description: "Decide game winner",
+          name: "create_new_player",
+          entrypoint: "create_new_player",
+          description: "Create new player",
         },
       ],
     },

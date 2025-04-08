@@ -1,10 +1,10 @@
-import React from "react";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import UnderConstruction from "../components/UnderConstruction";
 
 const Leaderboard = () => {
   return (
     <AnimatingBackgroundLayout>
-      <div>Leaderboard</div>
+      <UnderConstruction title="Leaderboard" />
     </AnimatingBackgroundLayout>
   );
 };

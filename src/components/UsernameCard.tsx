@@ -1,9 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router';
 
 const UsernameCard = ({text}) => {
+  const navigate = useNavigate()
+
   const handleClick = () => {
-    alert('Profile clicked!');
+    navigate("/account")
   };
 
   return (

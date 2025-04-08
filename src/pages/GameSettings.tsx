@@ -1,11 +1,12 @@
 import React from "react";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import UnderConstruction from "../components/UnderConstruction";
 
 const GameSettings = () => {
   return (
     <AnimatingBackgroundLayout>
-      <div>Settings</div>
-    </AnimatingBackgroundLayout>
+    <UnderConstruction title="Game settings" />
+  </AnimatingBackgroundLayout>
   );
 };
 

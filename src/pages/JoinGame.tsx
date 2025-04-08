@@ -56,6 +56,7 @@ const JoinGame = () => {
       const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
+      
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -64,7 +65,6 @@ const JoinGame = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
         throw new Error("Failed to join game");
       }
 

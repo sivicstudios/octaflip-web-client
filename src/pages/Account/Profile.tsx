@@ -86,6 +86,7 @@ const Profile = () => {
     if (gamesPlayedByPlayerData)
       querySingleGame({ variables: { gameIds: gamesPlayedIds } });
   }, [gamesPlayedByPlayerData]);
+  
   return (
     <div
       className="flex mb-12 justify-center items-center p-2 min-h-screen font-[\'Stalinist One\']"

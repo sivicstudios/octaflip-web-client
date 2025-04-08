@@ -1,11 +1,15 @@
 import { Connector, useAccount, useConnect } from "@starknet-react/core";
 import { useCallback, useEffect, useState } from "react";
+import { useDojoSDK } from "@dojoengine/sdk/react";
 import ControllerConnector from "@cartridge/connector/controller";
 import UsernameCard from "./UsernameCard";
+import { getEvents } from "@dojoengine/utils";
+import { toast } from "sonner";
+import { parseError } from "../utils/helpers";
 
 export function ConnectWallet() {
   const { connectAsync, connectors } = useConnect();
-  const { address } = useAccount();
+  const { address, account } = useAccount();
   const [pendingConnectorId, setPendingConnectorId] = useState<
     string | undefined
   >(undefined);
@@ -13,9 +17,40 @@ export function ConnectWallet() {
   const controller = connectors[0] as ControllerConnector;
   const [username, setUsername] = useState<string>();
 
+  const { client } = useDojoSDK();
+
   useEffect(() => {
     if (!address || typeof controller.username != "function") return;
-    controller.username()?.then((n) => setUsername(n));
+
+    controller.username()?.then(async (username) => {
+      setUsername(username);
+
+      try {
+        const usernameOfAddress =
+          await client.GameActions.getUsernameFromAddress(address);
+
+        if (parseInt(usernameOfAddress) !== 0) return;
+
+        const { transaction_hash } = await client.GameActions.createNewPlayer(
+          account,
+          username
+        );
+
+        getEvents(
+          await account.waitForTransaction(transaction_hash, {
+            retryInterval: 100,
+          })
+        );
+
+        const tx: any = await account.getTransactionReceipt(transaction_hash);
+
+        if (!tx.isSuccess()) toast.error("Failed to create username");
+
+        toast.success("Created username successfully");
+      } catch (error) {
+        toast.error(parseError(error));
+      }
+    });
   }, [address, controller]);
 
   const connect = useCallback(

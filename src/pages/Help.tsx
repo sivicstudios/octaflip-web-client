@@ -1,10 +1,11 @@
 import React from "react";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import UnderConstruction from "../components/UnderConstruction";
 
 const Help = () => {
   return (
     <AnimatingBackgroundLayout>
-      <div>Help</div>
+      <UnderConstruction title="Help" />
     </AnimatingBackgroundLayout>
   );
 };

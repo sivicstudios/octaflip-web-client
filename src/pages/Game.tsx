@@ -7,7 +7,6 @@ import { useParams } from "react-router";
 import { toast } from "sonner";
 import Button from "../components/Button";
 import { CountdownTimer } from "../components/Countdown";
-import Header from "../components/Header";
 import Tooltip from "../components/Tooltip";
 import { ModelsMapping } from "../dojo/typescript/models.gen";
 import { GAME_STATUS, HEX_GAME_HOUSE } from "../utils/constants";

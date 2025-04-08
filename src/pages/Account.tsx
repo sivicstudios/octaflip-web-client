@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
-import Games from "./Account/Games";
-import AccountSettings from "./Account/Settings";
-import Social from "./Account/Social";
+import Games from "./Account/Tab/Games";
+import AccountSettings from "./Account/Tab/Settings";
+import Social from "./Account/Tab/Social";
 import Profile from "./Account/Profile";
 
 const Account = () => {
