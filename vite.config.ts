@@ -38,7 +38,7 @@ export default defineConfig({
       workbox: {
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/your-api-domain\.com\/.*$/,
+            urlPattern: /^https:\/\/octaflip\.com\/.*$/,
             handler: "NetworkFirst",
             options: {
               cacheName: "api-cache",
@@ -46,6 +46,7 @@ export default defineConfig({
           },
         ],
         navigateFallback: "/offline.html",
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024, // 5 MB
       },
     }),
   ],
