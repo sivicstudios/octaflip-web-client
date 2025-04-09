@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import useSound from 'use-sound';
-import clickWAV from "../assets/music/click.wav"
+import useSound from "use-sound";
+import clickWAV from "../assets/music/click.wav";
 
 const MainButton = (props) => {
-  const [play] = useSound(clickWAV, {volume: 0.3})
+  const [play] = useSound(clickWAV, { volume: 0.3 });
   return (
     <div className="w-full max-w-[700px]">
       <motion.button
@@ -15,7 +15,10 @@ const MainButton = (props) => {
         disabled={props.disabled}
         className="font-minor cursor-pointer mt-5 w-full bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-zinc-900 font-bold py-3 rounded-none transition-all duration-200 shadow-[0_0_10px_rgba(249,115,22,0.3)] hover:shadow-[0_0_15px_rgba(249,115,22,0.5)] border-2 border-amber-500 uppercase tracking-widest"
       >
-        <div onClick={() => play()} className="flex items-center justify-center">
+        <div
+          onClick={() => play()}
+          className="flex items-center justify-center text-xs"
+        >
           <motion.span
             animate={{
               scale: [1, 1.1, 1],

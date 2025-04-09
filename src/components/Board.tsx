@@ -124,7 +124,7 @@ const Board = () => {
       if (!tx.isSuccess()) {
       }
     } catch (e: any) {
-      toast.error(parseError(e));
+      if (toast.error(parseError(e))) toast.error(parseError(e));
     } finally {
       setStarting(false);
     }
@@ -164,7 +164,7 @@ const Board = () => {
 
         // const tx = await account.getTransactionReceipt(transaction_hash);
       } catch (e: any) {
-        toast.error(parseError(e));
+        if (parseError(e)) toast.error(parseError(e));
       }
     },
     [account, gameId]
@@ -211,9 +211,7 @@ const Board = () => {
 
   return (
     <AnimatingBackgroundLayout>
-      <div
-        className="font-major min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
-      >
+      <div className="font-major min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative">
         <div className="flex justify-center items-end">
           <img src={crownPNG} />
           <p className="text-white text-center">
@@ -224,12 +222,12 @@ const Board = () => {
         </div>
         <div className="w-full mx-auto flex items-center justify-center">
           {gameStatus == GAME_STATUS.WAITING && (
-            <div className="text-center animate-pulse text-amber-400 text-3xl font-black">
+            <div className="text-center animate-pulse text-amber-400 text-3xl ">
               Waiting for game to start...
             </div>
           )}
           {gameStatus == GAME_STATUS.ONGOING && (
-            <div className="font-black text-5xl">
+            <div className="text-5xl">
               <CountdownTimer
                 startTime={gameStartTime}
                 duration={gameDuration}
@@ -239,7 +237,7 @@ const Board = () => {
           {gameStatus == GAME_STATUS.ENDED && (
             <div className="flex flex-col justify-center items-center">
               {" "}
-              <div className="text-white animate-pulse text-center text-3xl font-black">
+              <div className="text-white animate-pulse text-center text-3xl ">
                 Game has ended!
               </div>
               <div className="flex justify-center items-center mt-5 gap-2 animate-bounce">
@@ -248,7 +246,7 @@ const Board = () => {
                   href={`/#/game/${gameId}`}
                   className={`text-center text-white underline cursor-pointer`}
                 >
-                  View game dashboard
+                  View game stats
                 </a>
                 <ChevronsLeft color="white" />
               </div>
@@ -259,7 +257,7 @@ const Board = () => {
             gameStatus != GAME_STATUS.WAITING &&
             gameStatus != GAME_STATUS.ONGOING &&
             gameStatus != GAME_STATUS.ENDED && (
-              <div className="text-white text-3xl font-black">
+              <div className="text-white text-3xl ">
                 Game does not exist!
               </div>
             )}
@@ -283,14 +281,14 @@ const Board = () => {
             )}
         </div>
 
-        <div className="w-full gap-1 flex flex-row space-x-2 items-between justify-center">
+        <div className="w-full gap-1 flex flex-row space-x-2 items-between justify-center px-2">
           <div
             className={`flex w-[50%] gap-2 ${
               playerInGame?.color == HEX_GAME_HOUSE.GREEN ? "animate-pulse" : ""
             }  flex-nowrap border border-lime-500 rounded px-2 py-2 justify-center items-start space-y-2 space-x-0 sm:space-y-0 sm:space-x-2`}
           >
             <div className="w-full flex flex-col space-y-0">
-              <span className="text-[12px] md:text-sm text-right uppercase font-semibold text-lime-300">
+              <span className="text-[11px] md:text-sm text-right uppercase text-lime-300">
                 {playerInGame?.joined
                   ? playerInGame?.color == HEX_GAME_HOUSE.GREEN
                     ? "YOUR EMPIRE"
@@ -300,7 +298,7 @@ const Board = () => {
               <div className="w-full flex flex-row space-x-3 items-center justify-end">
                 <div className="w-auto flex flex-row space-x-1 items-center">
                   <span className="w-1 h-1 rounded bg-lime-300"></span>
-                  <span className="text-2xl font-bold text-lime-300">
+                  <span className="text-2xl  text-lime-300">
                     {greenTilesCount}
                   </span>
                 </div>
@@ -318,7 +316,7 @@ const Board = () => {
           >
             <div className="w-13 h-16 rounded shadow-lg transform perspective-1000 bg-gradient-to-br from-yellow-500 to-orange-500"></div>
             <div className="w-full flex flex-col space-y-0">
-              <span className="text-[12px] md:text-sm text-left uppercase font-semibold text-amber-300">
+              <span className="text-[11px] md:text-sm text-left uppercase text-amber-300">
                 {playerInGame?.joined
                   ? playerInGame?.color == HEX_GAME_HOUSE.YELLOW
                     ? "YOUR EMPIRE"
@@ -328,7 +326,7 @@ const Board = () => {
               <div className="w-full flex flex-row space-x-3 items-center justify-start">
                 <div className="w-auto flex flex-row space-x-1 items-center">
                   <span className="w-1 h-1 rounded bg-amber-300"></span>
-                  <span className="text-2xl font-bold text-amber-300">
+                  <span className="text-2xl  text-amber-300">
                     {yellowTilesCount}
                   </span>
                 </div>
@@ -353,14 +351,14 @@ const Board = () => {
               href={`/#/game/${gameId}`}
               className={`text-center text-white underline cursor-pointer`}
             >
-              View game dashboard
+              View game stats
             </a>
             <ChevronsLeft color="white" />
           </div>
         )}
 
         {gameStatus == GAME_STATUS.ENDED && (
-          <div className="flex flex-col justify-center items-center mt-10">
+          <div className="flex flex-col justify-center items-center mt-10 px-2">
             <p className="text-amber-300 w-full text-center animate-pulse">
               "Reclaim the glory. Flip again!"
             </p>{" "}

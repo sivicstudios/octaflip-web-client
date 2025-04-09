@@ -20,7 +20,7 @@ export function ConnectWallet() {
   const { client } = useDojoSDK();
 
   useEffect(() => {
-    if (!address || typeof controller.username != "function") return;
+    if (!address || !account || typeof controller.username != "function") return;
 
     controller.username()?.then(async (username) => {
       setUsername(username);
@@ -30,6 +30,7 @@ export function ConnectWallet() {
           await client.GameActions.getUsernameFromAddress(address);
 
         if (parseInt(usernameOfAddress) !== 0) return;
+
 
         const { transaction_hash } = await client.GameActions.createNewPlayer(
           account,
@@ -48,10 +49,10 @@ export function ConnectWallet() {
 
         toast.success("Created username successfully");
       } catch (error) {
-        toast.error(parseError(error));
+       if (parseError(error)) toast.error(parseError(error));
       }
     });
-  }, [address, controller]);
+  }, [address, account, controller]);
 
   const connect = useCallback(
     async (connector: Connector) => {

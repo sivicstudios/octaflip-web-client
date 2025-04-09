@@ -92,8 +92,8 @@ const Profile = () => {
       className="font-major flex mb-12 justify-center items-center p-2 min-h-screen"
     >
       <div className="w-full max-w-3xl shadow-xl flex flex-col min-h-[80vh] animate-fade-in">
-        <div className="flex items-center gap-6 mb-5 justify-center">
-          <div className="text-amber-300 text-2xl drop-shadow">{username}</div>
+        <div className="mb-5 w-full text-center text-wrap">
+          <p className="text-amber-300 text-3xl drop-shadow">{username}</p>
         </div>
 
         <div className="text-sm text-gray-400 mb-5 text-center p-2  border border-gray-600">

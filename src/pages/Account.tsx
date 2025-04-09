@@ -35,12 +35,12 @@ const Account = () => {
   return (
     <AnimatingBackgroundLayout>
       {currentTab?.content}
-      <div className="font-major w-full h-15 fixed bottom-0 shadow-md z-50 tab-bar flex justify-around animate-none hover:animate-none bg-gray-800 p-3 border-gray-600">
+      <div className="font-major w-full h-15 fixed bottom-0 shadow-md z-50 tab-bar flex justify-around animate-none hover:animate-none bg-gray-800 border-gray-600">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => handleTabClick(tab.id)}
-            className={`text-white text-[15px] md:text-lg px-4  drop-shadow-sm ${
+            className={`text-white text-[15px] md:text-lg w-full drop-shadow-sm ${
               tab.id === activeTab
                 ? "bg-amber-600 animate-pulse"
                 : "hover:bg-white/10"

@@ -222,7 +222,7 @@ const AnimatingBackgroundLayout = ({
       </div>
       <div className="font-main flex flex-col gap-15 items-center justify-start z-10 w-full h-full relative">
         {showHeader && <Header />}
-        <div className="h-10"></div>
+        <div className=""></div>
         {children}
       </div>
     </>

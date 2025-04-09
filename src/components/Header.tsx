@@ -116,6 +116,11 @@ const Header = () => {
                 onClick={() => navigate("/home")}
                 noArrow={true}
               />
+              <MainButton
+                text="Logout"
+                onClick={() => disconnect()}
+                noArrow={true}
+              />
             </div>
           </div>
         </Drawer>

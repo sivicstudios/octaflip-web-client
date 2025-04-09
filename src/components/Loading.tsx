@@ -39,7 +39,7 @@ const Loading = () => {
           ))}
         </div>
       </div>
-      <p className="font-minor text-white mt-2 text-[10px]">Loading...</p>
+      <p className="font-major text-white mt-2 text-[10px]">Loading...</p>
     </div>
   );
 };
