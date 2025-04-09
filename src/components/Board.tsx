@@ -212,7 +212,7 @@ const Board = () => {
   return (
     <AnimatingBackgroundLayout>
       <div
-        className="min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
+        className="font-major min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
       >
         <div className="flex justify-center items-end">
           <img src={crownPNG} />

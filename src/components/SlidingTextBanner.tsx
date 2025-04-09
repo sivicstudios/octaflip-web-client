@@ -26,7 +26,7 @@ const SlidingTextBanner = () => {
   };
 
   return (
-    <div className="font-major overflow-hidden text-amber-400">
+    <div className="font-major overflow-hidden text-xl text-amber-400">
       <AnimatePresence mode="wait">
         <motion.p
           key={currentTextIndex}

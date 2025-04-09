@@ -30,10 +30,10 @@ const Header = () => {
   return (
     <>
       <header
-        className="font-major w-full h-[40px] text-white bg-stone-900 items-center flex justify-center mx-auto px-3"
+        className="font-major fixed top-0 w-full h-[40px] text-white bg-stone-900 items-center flex justify-center z-10 mx-auto px-3"
       >
         <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
-          <div className="text-[8px] md:text-lg cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>
+          <div className="text-lg md:text-xl cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>
           <div className="flex gap-5">
             {!playingBackgroundMusic && (
               <button
@@ -43,7 +43,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={15} height={15} src={noSoundPNG} />
+                <img width={30} height={30} src={noSoundPNG} />
               </button>
             )}
             {playingBackgroundMusic && (
@@ -54,7 +54,7 @@ const Header = () => {
                 }}
                 className="cursor-pointer"
               >
-                <img width={15} height={15} src={soundPNG} />
+                <img width={30} height={30} src={soundPNG} />
               </button>
             )}
 

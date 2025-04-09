@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Press+Start+2P&family=Stalinist+One&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Galindo&family=Iceland&family=Press+Start+2P&family=Stalinist+One&display=swap');
 @tailwind base;
 @tailwind utilities;
 
@@ -7,8 +7,8 @@
     /* --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
     --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; */
-    --font-major: 'Stalinist One', SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-major: Galindo, Iceland, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     --font-minor: 'Press Start 2P', cursive, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-    --font-misc: 'Stalinist One', SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-misc: 'Stalinist One', sans-serif;
 }
 

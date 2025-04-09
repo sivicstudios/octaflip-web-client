@@ -93,7 +93,6 @@ const Profile = () => {
     >
       <div className="w-full max-w-3xl shadow-xl flex flex-col min-h-[80vh] animate-fade-in">
         <div className="flex items-center gap-6 mb-5 justify-center">
-          {/* <div className="w-[100px] h-[100px] -full bg-gray-500 border-4 border-amber-300 shadow-lg animate-spin-slow hover:scale-110 transition" /> */}
           <div className="text-amber-300 text-2xl drop-shadow">{username}</div>
         </div>
 

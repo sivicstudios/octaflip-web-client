@@ -240,7 +240,7 @@ const IntroAnimation = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              className="font-major mt-8 text-3xl text-amber-500 -tracking-widest"
+              className="font-major mt-8 text-5xl text-amber-500 -tracking-widest"
               style={{
                 textShadow: "3px 3px 0px rgba(0,0,0,0.3)",
               }}
@@ -251,8 +251,7 @@ const IntroAnimation = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 1, delay: 0.5 }}
-              className="mt-2 mb-10 text-xs text-amber-300/80 font-sans text-center mx-2"
-              style={{ fontFamily: "'Press Start 2P', monospace" }}
+              className="font-major mt-2 mb-10 text-amber-300/80 text-center mx-2"
             >
               Claim your tiles, dominate your world!
             </motion.p>
