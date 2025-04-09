@@ -3,8 +3,7 @@ import React from "react";
 const UnderConstruction = ({ title }) => {
   return (
     <div
-      className="text-white"
-      style={{ fontFamily: "'Stalinist One', monospace" }}
+      className="text-white font-major"
     >
       <div className="relative h-full flex flex-col items-center md:justify-center overflow-hidden">
         <div className="relative bg-opacity-80 border border-yellow-300 mb-5 p-5 w-11/12 max-w-xl shadow-xl flex flex-col items-center justify-center min-h-[40vh] animate-fadeIn text-center z-10">

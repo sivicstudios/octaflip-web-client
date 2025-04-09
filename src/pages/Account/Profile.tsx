@@ -89,8 +89,7 @@ const Profile = () => {
   
   return (
     <div
-      className="flex mb-12 justify-center items-center p-2 min-h-screen font-[\'Stalinist One\']"
-      style={{ fontFamily: "'Stalinist One', monospace" }}
+      className="font-major flex mb-12 justify-center items-center p-2 min-h-screen"
     >
       <div className="w-full max-w-3xl shadow-xl flex flex-col min-h-[80vh] animate-fade-in">
         <div className="flex items-center gap-6 mb-5 justify-center">

@@ -29,7 +29,6 @@ import Account from "./pages/Account.tsx";
 import Leaderboard from "./pages/Leaderboard.tsx";
 import Help from "./pages/Help.tsx";
 import GameSettings from "./pages/GameSettings.tsx";
-import Oops from "./pages/Oops.tsx";
 import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
 
 
@@ -106,7 +105,6 @@ async function sub() {
       <AnimatingBackgroundLayout showHeader={false}>
         <div
           className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8"
-          style={{ fontFamily: "'Stalinist One', monospace" }}
         >
           <p className="text-4xl lg:text-4xl">Oops 🙁 </p> 
           <p>An error has occured. Try refreshing

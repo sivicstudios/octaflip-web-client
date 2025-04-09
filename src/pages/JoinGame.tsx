@@ -82,8 +82,7 @@ const JoinGame = () => {
   return (
     <AnimatingBackgroundLayout>
       <div
-        className="w-full mt-[10%]"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
+        className="w-full mt-[10%] font-major"
       >
         <div className="text-amber-400 w-full text-center mb-15">
           "Ready to dominate? Your tiles await!"

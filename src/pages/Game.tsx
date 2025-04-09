@@ -234,7 +234,7 @@ const Game = () => {
       {showMobileResponsiveWarning ? (
         <MobileResponsiveWarning />
       ) : (
-        <div style={{ fontFamily: "'Stalinist One', monospace" }}>
+        <div>
           <div className="font-black text-4xl text-white w-full text-center mt-5">
             {gameStatus == GAME_STATUS.WAITING && (
               <div>Waiting for players to join...</div>

@@ -84,8 +84,7 @@ const JoinWithCode = () => {
   return (
     <AnimatingBackgroundLayout>
       <div
-        className="w-full"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
+        className="w-full font-major"
       >
         <div className="text-amber-400 w-full text-center mb-35">
           "Invite your squad. Crush the board together."

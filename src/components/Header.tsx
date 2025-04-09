@@ -30,8 +30,7 @@ const Header = () => {
   return (
     <>
       <header
-        className="w-full h-[40px] text-white bg-stone-900 items-center flex justify-center mx-auto px-3"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
+        className="font-major w-full h-[40px] text-white bg-stone-900 items-center flex justify-center mx-auto px-3"
       >
         <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
           <div className="text-[8px] md:text-lg cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>

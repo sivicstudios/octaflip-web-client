@@ -36,8 +36,7 @@ const Account = () => {
     <AnimatingBackgroundLayout>
       {currentTab?.content}
       <div
-        className="fixed bottom-0 shadow-md z-50 tab-bar flex justify-around animate-none hover:animate-none bg-gray-800 p-3 border-t-2 border-gray-600 mt-auto"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
+        className="font-major fixed bottom-0 shadow-md z-50 tab-bar flex justify-around animate-none hover:animate-none bg-gray-800 p-3 border-t-2 border-gray-600 mt-auto"
       >
         {tabs.map((tab) => (
           <button

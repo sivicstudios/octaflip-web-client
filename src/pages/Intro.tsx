@@ -45,7 +45,7 @@ const IntroAnimation = () => {
   }, []);
 
   return (
-    <div className="flex font-black items-center justify-center h-screen bg-black overflow-hidden relative">
+    <div className="flex font-black items-center justify-center h-screen bg-black overflow-hidden fixed top-0 left-0 w-full -z-10">
       {/* Background Animation Elements - Start */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* CRT Scanlines Effect */}
@@ -240,9 +240,8 @@ const IntroAnimation = () => {
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
-              className="mt-8 text-3xl text-amber-500 -tracking-widest"
+              className="font-major mt-8 text-3xl text-amber-500 -tracking-widest"
               style={{
-                fontFamily: "'Stalinist One', sans-serif",
                 textShadow: "3px 3px 0px rgba(0,0,0,0.3)",
               }}
             >

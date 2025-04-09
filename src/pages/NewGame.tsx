@@ -3,11 +3,7 @@ import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import {
-  copyToClipboard,
-  delay,
-  parseError,
-} from "../utils/helpers";
+import { copyToClipboard, delay, parseError } from "../utils/helpers";
 import { useNavigate } from "react-router";
 import {
   DELAY_MILLISECONDS,
@@ -38,8 +34,6 @@ const NewGame = () => {
       toast.error(
         "Account not connected. Please connect your account before creating game"
       );
-      delay(DELAY_MILLISECONDS);
-      navigate("/");
       return;
     }
 
@@ -51,6 +45,7 @@ const NewGame = () => {
         GRID_SIZE,
         GAME_PLAY_DURATION_IN_SECONDS
       );
+
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -60,7 +55,6 @@ const NewGame = () => {
       const tx: any = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        toast.error("Failed to create new game");
         throw new Error("Failed to create new game");
       }
 
@@ -74,9 +68,10 @@ const NewGame = () => {
       }
 
       setGameId(gameId);
+
       return gameId;
     } catch (e: any) {
-      toast.error(parseError(e));
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setCreatingNewGame(false);
     }
@@ -90,14 +85,11 @@ const NewGame = () => {
 
     if (!gameId) {
       toast.error("Invalid game Id");
-      delay(DELAY_MILLISECONDS);
-      navigate("/");
       return;
     }
 
     try {
       setJoiningGame(true);
-      // toast.info("Joining game...");
 
       const gameData: Game = await client.GameActions.getGameData(gameId);
 
@@ -110,7 +102,7 @@ const NewGame = () => {
 
       const join = await client.GameActions.joinGame(account, gameId);
 
-      const transaction_hash = join.transaction_hash;
+      const transaction_hash = join?.transaction_hash;
 
       if (!transaction_hash) {
         toast.error("Failed to join");
@@ -124,13 +116,10 @@ const NewGame = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
         throw new Error("Failed to join game");
       }
 
-      // toast.success("Joined game successfully");
     } catch (e: any) {
-    
       toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
@@ -148,15 +137,12 @@ const NewGame = () => {
   }, [account]);
 
   return (
-    <AnimatingBackgroundLayout>
-      <div
-        className="w-full"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
-      >
-        {creatingNewGame ? (
-          <Loading />
-        ) : (
-          <div className="w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
+    <>
+      {creatingNewGame ? (
+        <Loading />
+      ) : (
+        <AnimatingBackgroundLayout>
+          <div className="font-major w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
               <HoverText text={"Account not connected"}>
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
@@ -214,9 +200,9 @@ const NewGame = () => {
               onClick={async () => navigate(`/play/${gameId}`)}
             />
           </div>
-        )}
-      </div>
-    </AnimatingBackgroundLayout>
+        </AnimatingBackgroundLayout>
+      )}
+    </>
   );
 };
 

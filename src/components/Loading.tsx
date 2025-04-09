@@ -22,7 +22,7 @@ const Loading = () => {
   }, []);
 
   return (
-    <div className="flex flex-col font-black items-center justify-center h-screen bg-black overflow-hidden">
+    <div className="flex flex-col font-black items-center justify-center h-screen bg-black">
       <div className="flex flex-col items-center justify-center">
         <div className="grid grid-cols-2 gap-1">
           {tiles.map((tile, i) => (
@@ -39,7 +39,7 @@ const Loading = () => {
           ))}
         </div>
       </div>
-      {/* <p className="text-white mt-2">Loading...</p> */}
+      <p className="font-minor text-white mt-2 text-[10px]">Loading...</p>
     </div>
   );
 };

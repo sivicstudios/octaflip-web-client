@@ -213,7 +213,6 @@ const Board = () => {
     <AnimatingBackgroundLayout>
       <div
         className="min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative"
-        style={{ fontFamily: "'Stalinist One', monospace" }}
       >
         <div className="flex justify-center items-end">
           <img src={crownPNG} />
