@@ -31,8 +31,7 @@ import Help from "./pages/Help.tsx";
 import GameSettings from "./pages/GameSettings.tsx";
 import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
 
-
-import { registerSW } from 'virtual:pwa-register';
+import { registerSW } from "virtual:pwa-register";
 import OngoingGames from "./pages/OngoingGames.tsx";
 
 registerSW(); // registers and auto-updates service worker
@@ -44,7 +43,6 @@ registerSW(); // registers and auto-updates service worker
  * @throws {Error} If initialization fails
  */
 async function main() {
-
   const sdk = await init<SchemaType>(
     {
       client: {
@@ -89,7 +87,14 @@ async function main() {
                   <Route path="help" element={<Help />} />
                   <Route path="games/ongoing" element={<OngoingGames />} />
                 </Routes>
-                <Toaster />
+                <Toaster
+                  toastOptions={{
+                    style: {
+                      fontFamily: "Galindo, monospace"
+                    },
+                     
+                  }}
+                />
               </BrowserRouter>
             </SoundProvider>
           </StarknetProvider>
@@ -103,13 +108,14 @@ async function sub() {
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       <AnimatingBackgroundLayout showHeader={false}>
-        <div
-          className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8"
-        >
-          <p className="text-4xl lg:text-4xl">Oops 🙁 </p> 
-          <p>An error has occured. Try refreshing
-          the page or check back later.</p> 
-          <p className="mt-5 text-xs text-amber-300 text-center">If this issue persists for a long time, contact us on X or Telegram</p>
+        <div className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8">
+          <p className="text-4xl lg:text-4xl">Oops 🙁 </p>
+          <p>
+            An error has occured. Try refreshing the page or check back later.
+          </p>
+          <p className="mt-5 text-xs text-amber-300 text-center">
+            If this issue persists for a long time, contact us on X or Telegram
+          </p>
         </div>
       </AnimatingBackgroundLayout>
     </StrictMode>

@@ -218,3 +218,14 @@ export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME = gql`
     }
   }
 `;
+
+export const QUERY_TOTAL_TILES_CLAIMED_IN_GAME = gql`
+  query octaFlipTileClaimModels($gameId: u64) {
+    octaFlipTileClaimModels(
+      limit: 1000000
+      where: { game_id: $gameId }
+    ) {
+      totalCount
+    }
+  }
+`;

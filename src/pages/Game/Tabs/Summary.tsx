@@ -10,19 +10,24 @@ import {
   QUERY_SINGLE_GAME,
   QUERY_TILES_BY_COLOR,
   QUERY_TILES_OF_GAME,
+  QUERY_TOTAL_TILES_CLAIMED_IN_GAME,
 } from "../../../utils/queries";
 import { GAME_STATUS, HEX_GAME_HOUSE } from "../../../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../../../utils/subscriptions";
 import {
+  formatTime,
   getEmittedEventKeys,
   getEmittedEventModel,
   getModelFromModelMapping,
   parseError,
 } from "../../../utils/helpers";
-import { ModelsMapping } from "../../../dojo/typescript/models.gen";
+import {
+  Game,
+  ModelsMapping,
+  TileClaim,
+} from "../../../dojo/typescript/models.gen";
 import AnimatingBackgroundLayout from "../../../components/AnimatingBackground";
 import { CountdownTimer } from "../../../components/Countdown";
-
 
 const GameSummary = () => {
   const { gameId } = useParams();
@@ -75,14 +80,21 @@ const GameSummary = () => {
     }
   );
 
+  const [queryTilesClaimedInGame, { data: tilesClaimedInGame }] = useLazyQuery(
+    QUERY_TOTAL_TILES_CLAIMED_IN_GAME,
+    {
+      variables: { gameId },
+    }
+  );
+
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
   const eventEmitted = getEmittedEventModel(data);
   const emittedEventKeys = getEmittedEventKeys(data);
 
-  const game = gameData?.octaFlipGameModels?.edges[0]?.node;
-  const gameStatus = hexToAscii(game?.status ?? "0x");
-  const gameStartTime = parseInt(game?.starts_at ?? 0);
-  const gameDuration = parseInt(game?.duration ?? 0);
+  const game: Game = gameData?.octaFlipGameModels?.edges[0]?.node;
+  const gameStatus = hexToAscii(game?.status.toString() ?? "0x");
+  const gameStartTime = parseInt(game?.starts_at.toString());
+  const gameDuration = parseInt(game?.duration.toString());
 
   const greenTilesCount = greenTilesCountData?.octaFlipTileModels?.totalCount;
   const yellowTilesCount = yellowTilesCountData?.octaFlipTileModels?.totalCount;
@@ -91,6 +103,9 @@ const GameSummary = () => {
     playersInGreenHouseData?.octaFlipPlayerInGameModels?.edges ?? [];
   const playersInYellowHouse =
     playersInYellowHouseData?.octaFlipPlayerInGameModels?.edges ?? [];
+
+  const tilesClaimed =
+    tilesClaimedInGame?.octaFlipTileClaimModels?.totalCount ?? 0;
 
   async function startGame() {
     if (!account) {
@@ -103,7 +118,7 @@ const GameSummary = () => {
       return;
     }
 
-    if (game?.number_of_players < 2) {
+    if (parseInt(game?.number_of_players.toString()) < 2) {
       toast.error("Need atleast two players to start");
       return;
     }
@@ -170,6 +185,7 @@ const GameSummary = () => {
       queryYellowTilesCount();
       queryPlayersInGreenHouse();
       queryPlayersInYellowHouse();
+      queryTilesClaimedInGame();
     }
   }, [gameId]);
 
@@ -271,14 +287,16 @@ const GameSummary = () => {
               <p className="text-3xl underline mb-5">GAME STATS</p>
               <div className="mb-3 text-center">
                 <p>Game duration: </p>
-                <p className="text-2xl text-amber-500">2:00 minutes</p>
+                <p className="text-2xl text-amber-500">
+                  {formatTime(parseInt(game.duration.toString()))} minutes
+                </p>
               </div>
               <div className="mb-3 text-center">
-                <p>Total tiles flipped: </p>
-                <p className="text-2xl text-amber-400">975 tiles</p>
+                <p>Total tiles claimed: </p>
+                <p className="text-2xl text-amber-400">{tilesClaimed}</p>
               </div>
               <div className="mb-3 text-center">
-                <p>Average tiles flipped per second: </p>
+                <p>Average tiles claimed per second: </p>
                 <p className="text-2xl text-amber-400">42 tiles</p>
               </div>
               <div className="mb-3 text-center">
@@ -293,10 +311,14 @@ const GameSummary = () => {
           <div className="w-full text-center text-white pt-[100px] mb-20">
             <p className="text-5xl underline mb-5">WINNER</p>
             {yellowWon && (
-              <div className="text-amber-500 text-4xl animate-bounce">YELLOW EMPIRE</div>
+              <div className="text-amber-500 text-4xl animate-bounce">
+                YELLOW EMPIRE
+              </div>
             )}
             {greenWon && (
-              <div className="text-lime-500 text-5xl animate-bounce">GREEN EMPIRE</div>
+              <div className="text-lime-500 text-5xl animate-bounce">
+                GREEN EMPIRE
+              </div>
             )}
             {isTie && <div className="text-5xl">TIE</div>}
           </div>

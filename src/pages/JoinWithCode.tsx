@@ -10,6 +10,7 @@ import { delay, parseError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import MainButton from "../components/MainButton";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const JoinWithCode = () => {
   const { gameId } = useParams();
@@ -36,9 +37,7 @@ const JoinWithCode = () => {
     }
 
     if (!account) {
-      toast.error("Account not connected");
-      // delay(DELAY_MILLISECONDS);
-      // navigate("/");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -48,8 +47,8 @@ const JoinWithCode = () => {
       // First check if player has already joined game
       const playerHasJoinedQuery = await queryPlayerHasJoined();
       const joined =
-        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels
-          ?.edges[0]?.node?.joined;
+        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels?.edges[0]?.node
+          ?.joined;
 
       // Redirect player to game page if they have already joined
       if (joined) {
@@ -74,7 +73,6 @@ const JoinWithCode = () => {
 
       navigate(`/play/${gameId}`, { replace: false });
     } catch (e: any) {
-    
       toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
@@ -83,9 +81,7 @@ const JoinWithCode = () => {
 
   return (
     <AnimatingBackgroundLayout>
-      <div
-        className="w-full font-major"
-      >
+      <div className="w-full font-major px-4">
         <div className="text-amber-400 w-full text-center mb-35">
           "Invite your squad. Crush the board together."
         </div>

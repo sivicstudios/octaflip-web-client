@@ -9,6 +9,7 @@ import { delay, parseError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import MainButton from "../components/MainButton";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const JoinGame = () => {
   const [gameId, setGameId] = useState("");
@@ -33,8 +34,7 @@ const JoinGame = () => {
     }
 
     if (!account) {
-      toast.error("Account not connected");
-
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -43,8 +43,8 @@ const JoinGame = () => {
       // First check if player has already joined game
       const playerHasJoinedQuery = await queryPlayerHasJoined();
       const joined =
-        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels
-          ?.edges[0]?.node?.joined;
+        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels?.edges[0]?.node
+          ?.joined;
 
       // Redirect player to game page if they have already joined
       if (joined) {
@@ -56,7 +56,7 @@ const JoinGame = () => {
       const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
-      
+
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -71,7 +71,7 @@ const JoinGame = () => {
       setHasJoined(true);
       navigate(`/play/${gameId}`, { replace: false });
     } catch (e: any) {
-     toast.error(parseError(e))
+      toast.error(parseError(e));
     } finally {
       // Give enough time for the JOIN event to be emitted to the client
       await delay(1000);
@@ -81,9 +81,7 @@ const JoinGame = () => {
 
   return (
     <AnimatingBackgroundLayout>
-      <div
-        className="w-full mt-[10%] font-major"
-      >
+      <div className="w-full mt-[10%] font-major px-4">
         <div className="text-amber-400 w-full text-center mb-15">
           "Ready to dominate? Your tiles await!"
         </div>

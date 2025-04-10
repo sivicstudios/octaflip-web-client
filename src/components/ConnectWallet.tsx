@@ -92,11 +92,11 @@ export function ConnectWallet() {
             className="flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
             {!isWalletConnecting(connector.id) && (
-              <div className="animate-bounce">Connect</div>
+              <div className="animate-bounce">Login</div>
             )}
 
             {isWalletConnecting(connector.id) && (
-              <div className="text-amber-400 text-[12px]">Connecting...</div>
+              <div className="text-amber-400 text-[12px]">Login...</div>
             )}
           </button>
         ))}

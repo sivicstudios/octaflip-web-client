@@ -29,11 +29,14 @@ const Header = () => {
 
   return (
     <>
-      <header
-        className="font-major fixed top-0 w-full h-[40px] text-white bg-stone-900 items-center flex justify-center z-10 mx-auto px-3"
-      >
+      <header className="font-major fixed top-0 w-full h-[40px] text-white bg-stone-900 items-center flex justify-center z-101 mx-auto px-3">
         <nav className="w-full sm:max-w-[90%] items-center flex justify-between">
-          <div className="text-lg md:text-xl cursor-pointer" onClick={() => navigate("/")}>OCTAFLIP</div>
+          <div
+            className="text-lg md:text-xl cursor-pointer"
+            onClick={() => navigate("/")}
+          >
+            OCTAFLIP
+          </div>
           <div className="flex gap-5">
             {!playingBackgroundMusic && (
               <button
@@ -87,7 +90,9 @@ const Header = () => {
               </button>
             </div>
             <div className="h-5"></div>
-            <div className="w-full text-center text-xs italic">"They’ll remember your name… if you flip enough tiles."</div>
+            <div className="w-full text-center text-xs italic">
+              "They’ll remember your name… if you flip enough tiles."
+            </div>
             <div className="h-5"></div>
             <div className="flex flex-col w-full justify-start items-center">
               <MainButton
@@ -107,13 +112,13 @@ const Header = () => {
               />
               <div className="h-10"></div>
               <MainButton
-                text="Ongoing games"
-                onClick={() => navigate("/games/ongoing")}
+                text="Main menu"
+                onClick={() => navigate("/home")}
                 noArrow={true}
               />
               <MainButton
-                text="Main menu"
-                onClick={() => navigate("/home")}
+                text="Ongoing games"
+                onClick={() => navigate("/games/ongoing")}
                 noArrow={true}
               />
               <MainButton
