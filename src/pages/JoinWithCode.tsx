@@ -67,13 +67,12 @@ const JoinWithCode = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
-        throw new Error("Failed to join game");
+        throw tx;
       }
 
       navigate(`/play/${gameId}`, { replace: false });
     } catch (e: any) {
-      toast.error(parseError(e));
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }

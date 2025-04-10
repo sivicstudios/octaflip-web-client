@@ -11,21 +11,20 @@ import logoutPNG from "../assets/images/logout.png";
 import Drawer from "react-modern-drawer";
 
 import "react-modern-drawer/dist/index.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSoundCustom } from "../context/sound-context";
 import { useDisconnect } from "@starknet-react/core";
 import MainButton from "./MainButton";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [playingBackgroundMusic, setPlayingBackgroundMusic] = useState(false);
   const toggleDrawer = () => {
     setIsOpen((prevState) => !prevState);
   };
 
   const navigate = useNavigate();
   const { disconnect } = useDisconnect();
-  const { playBackgroundMusic, pauseBackgroundMusic } = useSoundCustom();
+  const { playBackgroundMusic, pauseBackgroundMusic, playingBackgroundMusic } = useSoundCustom();
 
   return (
     <>
@@ -41,7 +40,6 @@ const Header = () => {
             {!playingBackgroundMusic && (
               <button
                 onClick={() => {
-                  setPlayingBackgroundMusic(true);
                   playBackgroundMusic();
                 }}
                 className="cursor-pointer"
@@ -52,7 +50,6 @@ const Header = () => {
             {playingBackgroundMusic && (
               <button
                 onClick={() => {
-                  setPlayingBackgroundMusic(false);
                   pauseBackgroundMusic();
                 }}
                 className="cursor-pointer"

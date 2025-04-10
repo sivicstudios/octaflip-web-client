@@ -41,9 +41,9 @@ export function ConnectWalletToast({ id }) {
 
         const tx: any = await account.getTransactionReceipt(transaction_hash);
 
-        if (!tx.isSuccess()) toast.error("Failed to create username");
+        if (!tx.isSuccess()) throw tx;
 
-        toast.success("Created username successfully");
+        toast.success("Username created successfully");
       } catch (error) {
         if (parseError(error)) toast.error(parseError(error));
       }

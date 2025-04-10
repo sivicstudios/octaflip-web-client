@@ -56,6 +56,18 @@ export async function copyToClipboard(text: string) {
 export function parseError(error: any) {
   if (!error) return "Unknown error";
 
+  if (error?.execution_status == "REVERTED" && error?.revert_reason) {
+    let errorMessage: string;
+    for (const [key, value] of Object.entries(TRANSACTION_EXECUTION_ERROR)) {
+      if (error.revert_reason.includes(key)) {
+        errorMessage = value;
+        break;
+      }
+    }
+
+    if (errorMessage) return errorMessage;
+  }
+
   if (error?.baseError?.message !== "Transaction execution error") {
     console.log(error);
     return;

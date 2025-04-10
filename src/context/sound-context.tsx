@@ -9,6 +9,7 @@ interface SoundContextType {
     playBackgroundMusic: () => void;
     pauseBackgroundMusic: () => void;
     playSoundEffect: (src: string) => void;
+    playingBackgroundMusic: boolean;
 }
 
 const SoundContext = createContext<SoundContextType | undefined>(undefined);
@@ -26,6 +27,8 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const [sfxVolume, setSfxVolume] = useState(1.0); // Default sound effect volume 100%
     const backgroundAudioRef = useRef<HTMLAudioElement | null>(null);
 
+    const [playingBackgroundMusic, setPlayingBackgroundMusic] = useState(false);
+
     useEffect(() => {
         backgroundAudioRef.current = new Audio(bgMusic1); // Replace with actual path
         backgroundAudioRef.current.loop = true;
@@ -39,10 +42,12 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }, [musicVolume]);
 
     const playBackgroundMusic = () => {
+        setPlayingBackgroundMusic(true)
         backgroundAudioRef.current?.play().catch((error) => console.error("Error playing background music:", error));
     };
 
     const pauseBackgroundMusic = () => {
+        setPlayingBackgroundMusic(false)
         backgroundAudioRef.current?.pause();
     };
 
@@ -54,7 +59,7 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
     return (
         <SoundContext.Provider
-            value={{ musicVolume, setMusicVolume, sfxVolume, setSfxVolume, playBackgroundMusic, pauseBackgroundMusic, playSoundEffect }}
+            value={{ musicVolume, setMusicVolume, sfxVolume, setSfxVolume, playBackgroundMusic, pauseBackgroundMusic, playSoundEffect, playingBackgroundMusic }}
         >
             {children}
         </SoundContext.Provider>

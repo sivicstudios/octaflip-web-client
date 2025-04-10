@@ -56,7 +56,7 @@ const NewGame = () => {
       const tx: any = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        throw new Error("Failed to create new game");
+        throw tx
       }
 
       const gameId = tx.events[0].data[3];
@@ -105,10 +105,6 @@ const NewGame = () => {
 
       const transaction_hash = join?.transaction_hash;
 
-      if (!transaction_hash) {
-        toast.error("Failed to join");
-        navigate("/join");
-      }
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -117,11 +113,11 @@ const NewGame = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        throw new Error("Failed to join game");
+        throw tx
       }
 
     } catch (e: any) {
-      toast.error(parseError(e));
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }

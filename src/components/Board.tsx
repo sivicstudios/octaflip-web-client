@@ -103,7 +103,7 @@ const Board = () => {
     const game: Game = await client.GameActions.getGameData(gameId);
 
     if (parseInt(game.number_of_players.toString()) < 2) {
-      toast.error("Need atleast two players to start");
+      toast.error("You're the only one here. Invite another player to be able start game");
       return;
     }
 
@@ -123,9 +123,10 @@ const Board = () => {
       const tx = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
+        throw tx;
       }
     } catch (e: any) {
-      if (toast.error(parseError(e))) toast.error(parseError(e));
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setStarting(false);
     }

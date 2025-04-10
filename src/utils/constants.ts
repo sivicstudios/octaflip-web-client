@@ -82,7 +82,7 @@ export const TRANSACTION_EXECUTION_ERROR = {
   // Game errors
   "Invalid game session": "Invalid game session",
   "Game does not exist": "Game does not exist",
-  "Game not in session": "Game not in session",
+  "Game not in session": "Game has ended or does not exist",
   "Already joined": "Already joined",
   "Atleast two players": "Need one more player to start the game",
   "Invalid caller": "Invalid or unauthorised caller",
@@ -90,5 +90,5 @@ export const TRANSACTION_EXECUTION_ERROR = {
   "Game is not ongoing": "Game is not ongoing",
   "X is out of bounds": "X is out of bounds",
   "Y is out of bounds": "Y is out of bounds",
-  "Player not in game": "Player not in game",
+  "Player not in game": "You are not in this game",
 };
