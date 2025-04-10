@@ -27,6 +27,7 @@ import AnimatingBackgroundLayout from "./AnimatingBackground";
 import MainButton from "./MainButton";
 import crownPNG from "../assets/images/crown.png";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ConnectWalletToast } from "./ConnectWalletToast";
 
 const Board = () => {
   const { gameId } = useParams();
@@ -90,7 +91,7 @@ const Board = () => {
 
   async function startGame() {
     if (!account) {
-      toast.error("Account not connected");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -133,7 +134,7 @@ const Board = () => {
   const claimTile = useCallback(
     async (x: string, y: string) => {
       if (!account) {
-        toast.error("Account not connected");
+        toast.custom((id) => <ConnectWalletToast id={id} />);
         return;
       }
 
@@ -257,9 +258,7 @@ const Board = () => {
             gameStatus != GAME_STATUS.WAITING &&
             gameStatus != GAME_STATUS.ONGOING &&
             gameStatus != GAME_STATUS.ENDED && (
-              <div className="text-white text-3xl ">
-                Game does not exist!
-              </div>
+              <div className="text-white text-3xl ">Game does not exist!</div>
             )}
         </div>
         <div className="w-full h-full grid grid-cols-8 gap-1 md:gap-2 relative rounded-md border-8">

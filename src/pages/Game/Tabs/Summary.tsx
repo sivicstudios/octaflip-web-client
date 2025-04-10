@@ -28,6 +28,7 @@ import {
 } from "../../../dojo/typescript/models.gen";
 import AnimatingBackgroundLayout from "../../../components/AnimatingBackground";
 import { CountdownTimer } from "../../../components/Countdown";
+import { ConnectWalletToast } from "../../../components/ConnectWalletToast";
 
 const GameSummary = () => {
   const { gameId } = useParams();
@@ -109,7 +110,7 @@ const GameSummary = () => {
 
   async function startGame() {
     if (!account) {
-      toast.error("Account not connected");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 

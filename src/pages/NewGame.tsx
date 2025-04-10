@@ -18,6 +18,7 @@ import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import Loading from "../components/Loading";
 import MainButton from "../components/MainButton";
 import { ConnectWallet } from "../components/ConnectWallet";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -32,7 +33,7 @@ const NewGame = () => {
   const createNewGame = async () => {
     if (!account) {
       toast.error(
-        "Account not connected. Please connect your account before creating game"
+        "You are not logged in. Please login to your account before creating game"
       );
       return;
     }
@@ -79,7 +80,7 @@ const NewGame = () => {
 
   const joinGame = async (gameId: string) => {
     if (!account) {
-      toast.error("Account not connected");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -144,7 +145,7 @@ const NewGame = () => {
         <AnimatingBackgroundLayout>
           <div className="font-major w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
-              <HoverText text={"Account not connected"}>
+              <HoverText text={"You are not logged in"}>
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
                   <ConnectWallet />
                 </div>

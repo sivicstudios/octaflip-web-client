@@ -7,6 +7,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 import { USDC_TOKEN_ADDRESS } from "../utils/constants";
 import { getERC20Contract } from "../utils/erc20";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const Claim = () => {
   const [claiming, setClaiming] = useState(false);
@@ -26,7 +27,7 @@ const Claim = () => {
 
   async function claim() {
     if (!account?.address) {
-      toast.error("Account not connected");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -92,7 +93,7 @@ const Claim = () => {
           <p className="text-green-500">
             {account?.address
               ? `Bal: ${BigNumber(bal).shiftedBy(-6).toString()} USDC`
-              : "Account not connected"}
+              : "You are not logged in"}
           </p>
           <Button
             disabled={claiming || bal == 0}
