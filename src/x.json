@@ -1,0 +1,31 @@
+{
+  "actual_fee": { "amount": "0xb4bf4a52b13d1", "unit": "FRI" },
+  "events": [
+    {
+      "data": [
+        "0x69085d9e3ae812972383276285265e55cbdd641f661b2d579fbf371cf669486",
+        "0x1176a1bd84444c89232ec27754698e5d2e7e1a7f1539f12027f28b23ec9f3d8",
+        "0xb4bf4a52b13d1",
+        "0x0"
+      ],
+      "from_address": "0x4718f5a0fc34cc1af16a1cdee98ffb20c31f5cd61d6ab07201858f4287c938d",
+      "keys": [
+        "0x99cd8bde557814842a3121e8ddfd433a539b8c9f14bf31ebf108d12e6196e9"
+      ]
+    }
+  ],
+  "execution_resources": {
+    "data_availability": { "l1_data_gas": 128, "l1_gas": 0 },
+    "ec_op_builtin_applications": 3,
+    "pedersen_builtin_applications": 249,
+    "poseidon_builtin_applications": 3,
+    "range_check_builtin_applications": 159,
+    "steps": 37660
+  },
+  "execution_status": "REVERTED",
+  "finality_status": "ACCEPTED_ON_L2",
+  "messages_sent": [],
+  "revert_reason": "Transaction execution has failed:\n0: Error in the called contract (contract address: 0x069085d9e3ae812972383276285265e55cbdd641f661b2d579fbf371cf669486, class hash: 0x00e2eb8f5672af4e6a4e8a8f1b44989685e668489b0a25437733756c5a34a1d6, selector: 0x015d40a3d6ca2ac30f4031e42be28da9b056fef9bb7357ac5e85627ee876e5ad):\nExecution failed. Failure reason:\n(0x617267656e742f6d756c746963616c6c2d6661696c6564 ('argent/multicall-failed'), 0x0 (''), 0x47616d65206e6f7420696e2073657373696f6e ('Game not in session'), 0x454e545259504f494e545f4641494c4544 ('ENTRYPOINT_FAILED'), 0x454e545259504f494e545f4641494c4544 ('ENTRYPOINT_FAILED')).\n",
+  "transaction_hash": "0x30a37be92e049c4e3607bfded40c12fee9ab5c6b88ab0d93c0d5223892e2275",
+  "type": "INVOKE"
+}

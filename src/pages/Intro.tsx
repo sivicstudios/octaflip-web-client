@@ -219,7 +219,7 @@ const IntroAnimation = () => {
       </div>
       {/* Background Animation Elements - End */}
 
-      <div className="flex flex-col items-center justify-center z-10">
+      <div className="flex flex-col items-center justify-center z-50">
         <div className="grid grid-cols-8 gap-1">
           {tiles.map((tile, i) => (
             <motion.div

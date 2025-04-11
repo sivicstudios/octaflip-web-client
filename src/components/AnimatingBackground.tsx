@@ -46,11 +46,11 @@ const AnimatingBackgroundLayout = ({
 
   return (
     <>
-      <div className="flex flex-col font-black items-center justify-start min-h-screen bg-black overflow-hidden fixed top-0 left-0 w-full h-full">
+      <div className="flex flex-col font-black items-center justify-start min-h-screen bg-black overflow-hidden fixed top-0 left-0 w-full h-full -z-50">
         {/* Background Animation Elements - Start */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* CRT Scanlines Effect */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_2px] z-10 opacity-30"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[length:100%_2px] -z-10 opacity-30"></div>
 
           {/* Grid pattern */}
           <div className="absolute inset-0 bg-[radial-gradient(rgba(255,165,0,0.05)_1px,transparent_1px)] bg-[size:20px_20px]"></div>
@@ -220,7 +220,7 @@ const AnimatingBackgroundLayout = ({
         </div>
         {/* Background Animation Elements - End */}
       </div>
-      <div className="font-main flex flex-col gap-15 items-center justify-start z-10 w-full h-full relative">
+      <div className="font-main flex flex-col gap-15 items-center justify-start z-50 w-full h-full relative">
         {showHeader && <Header />}
         <div className=""></div>
         {children}
