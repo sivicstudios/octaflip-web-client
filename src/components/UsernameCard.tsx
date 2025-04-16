@@ -22,7 +22,7 @@ const UsernameCard = ({ text }) => {
         transition={{ duration: 0.6 }}
         className="tracking-wider"
       >
-        <p className={`${text?.lenght > 8 ? "truncate" : ""}`}> {text}</p>
+        <p className={`${text?.length > 8 ? "truncate" : ""}`}> {text}</p>
       </motion.span>
     </motion.div>
   );

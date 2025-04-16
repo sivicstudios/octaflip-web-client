@@ -6,7 +6,7 @@ const LOADING_TILES_LENGTH = 4;
 const generateInitialTiles = () =>
   Array.from({ length: LOADING_TILES_LENGTH }).map(() => Math.random() < 0.5);
 
-const Loading = () => {
+const Loading = ({ text }: { text?: string }) => {
   const [tiles, setTiles] = useState(generateInitialTiles);
 
   useEffect(() => {
@@ -18,7 +18,6 @@ const Loading = () => {
         return newTiles;
       });
     }, 300);
-
   }, []);
 
   return (
@@ -39,7 +38,9 @@ const Loading = () => {
           ))}
         </div>
       </div>
-      <p className="font-major text-white mt-2 text-[10px]">Loading...</p>
+      <p className="font-major text-white mt-2 text-[10px]">
+        {text ? text : "Loading..."}
+      </p>
     </div>
   );
 };

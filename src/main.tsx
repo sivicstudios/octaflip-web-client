@@ -33,6 +33,7 @@ import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
 
 import { registerSW } from "virtual:pwa-register";
 import OngoingGames from "./pages/OngoingGames.tsx";
+import BackgroundProvider from "./components/BackgroundProvider.tsx";
 
 registerSW(); // registers and auto-updates service worker
 
@@ -63,43 +64,42 @@ async function main() {
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <ApolloProvider client={apollo_client}>
-        <DojoSdkProvider
-          sdk={sdk}
-          dojoConfig={dojoConfig}
-          clientFn={setupWorld}
-        >
-          <StarknetProvider>
-            <SoundProvider>
-              <BrowserRouter>
-                <Routes>
-                  <Route path="" element={<IntroAnimation />} />
-                  <Route path="home" element={<App />} />
-                  <Route path="new" element={<NewGame />} />
-                  <Route path="join" element={<JoinGame />} />
-                  <Route path="join/:gameId" element={<JoinWithCode />} />
-                  <Route path="play/:gameId" element={<Board />} />
-                  <Route path="game/:gameId" element={<Game />} />
-                  <Route path="claim" element={<Claim />} />
-                  <Route path="account" element={<Account />} />
-                  <Route path="leaderboard" element={<Leaderboard />} />
-                  <Route path="settings" element={<GameSettings />} />
-                  <Route path="help" element={<Help />} />
-                  <Route path="games/ongoing" element={<OngoingGames />} />
-                </Routes>
-                <Toaster
-                  toastOptions={{
-                    style: {
-                      fontFamily: "Galindo, monospace"
-                    },
-                     
-                  }}
-                />
-              </BrowserRouter>
-            </SoundProvider>
-          </StarknetProvider>
-        </DojoSdkProvider>
-      </ApolloProvider>
+        <ApolloProvider client={apollo_client}>
+          <DojoSdkProvider
+            sdk={sdk}
+            dojoConfig={dojoConfig}
+            clientFn={setupWorld}
+          >
+            <StarknetProvider>
+              <SoundProvider>
+                <BrowserRouter>
+                  <Routes>
+                    <Route path="" element={<IntroAnimation />} />
+                    <Route path="home" element={<App />} />
+                    <Route path="new" element={<NewGame />} />
+                    <Route path="join" element={<JoinGame />} />
+                    <Route path="join/:gameId" element={<JoinWithCode />} />
+                    <Route path="play/:gameId" element={<Board />} />
+                    <Route path="game/:gameId" element={<Game />} />
+                    <Route path="claim" element={<Claim />} />
+                    <Route path="account" element={<Account />} />
+                    <Route path="leaderboard" element={<Leaderboard />} />
+                    <Route path="settings" element={<GameSettings />} />
+                    <Route path="help" element={<Help />} />
+                    <Route path="games/ongoing" element={<OngoingGames />} />
+                  </Routes>
+                  <Toaster
+                    toastOptions={{
+                      style: {
+                        fontFamily: "Galindo, monospace",
+                      },
+                    }}
+                  />
+                </BrowserRouter>
+              </SoundProvider>
+            </StarknetProvider>
+          </DojoSdkProvider>
+        </ApolloProvider>
     </StrictMode>
   );
 }

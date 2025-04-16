@@ -136,7 +136,7 @@ const NewGame = () => {
   return (
     <>
       {creatingNewGame ? (
-        <Loading />
+        <Loading text="Creating new game..." />
       ) : (
         <AnimatingBackgroundLayout>
           <div className="font-major w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">

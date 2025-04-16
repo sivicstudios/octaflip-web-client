@@ -240,3 +240,20 @@ export const QUERY_ALL_PLAYERS = gql`
     }
   }
 `;
+
+export const QUERY_SINGLE_PLAYER = gql`
+  query octaFlipPlayerModels($player_address: felt252) {
+    octaFlipPlayerModels(where: { owner: $player_address }) {
+      edges {
+        node {
+          owner
+          username
+          birthed_at
+          number_of_games_won
+          number_of_tiles_claimed
+          number_of_games_played
+        }
+      }
+    }
+  }
+`;

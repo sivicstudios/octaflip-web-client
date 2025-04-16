@@ -14,7 +14,7 @@ import "react-modern-drawer/dist/index.css";
 import { useEffect, useState } from "react";
 import { useSoundCustom } from "../context/sound-context";
 import { useDisconnect } from "@starknet-react/core";
-import MainButton from "./MainButton";
+import DrawerButton from "./DrawerButton";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -92,33 +92,33 @@ const Header = () => {
             </div>
             <div className="h-5"></div>
             <div className="flex flex-col w-full justify-start items-center">
-              <MainButton
+              <DrawerButton
                 text="Account"
                 onClick={() => navigate("/account")}
                 noArrow={true}
               />
-              <MainButton
+              <DrawerButton
                 text="Settings"
                 onClick={() => navigate("/settings")}
                 noArrow={true}
               />
-              <MainButton
+              <DrawerButton
                 text="Help"
                 onClick={() => navigate("/help")}
                 noArrow={true}
               />
               <div className="h-10"></div>
-              <MainButton
+              <DrawerButton
                 text="Main menu"
                 onClick={() => navigate("/home")}
                 noArrow={true}
               />
-              <MainButton
+              <DrawerButton
                 text="Ongoing games"
                 onClick={() => navigate("/games/ongoing")}
                 noArrow={true}
               />
-              <MainButton
+              <DrawerButton
                 text="Logout"
                 onClick={() => disconnect()}
                 noArrow={true}

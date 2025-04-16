@@ -1,23 +1,29 @@
 import { useEffect, useState } from "react";
-import { useAccount } from "@starknet-react/core";
+import { useAccount, useDisconnect } from "@starknet-react/core";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { shortString } from "starknet";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import {
+  QUERY_ALL_PLAYERS,
   QUERY_GAMES_PLAYED_BY_PLAYER,
   QUERY_MANY_GAMES,
+  QUERY_SINGLE_PLAYER,
   QUERY_TOTAL_GAMES_PLAYED_BY_PLAYER,
   QUERY_TOTAL_TILES_CLAIMED_BY_PLAYER,
 } from "../../utils/queries";
 import { Game, PlayerInGame } from "../../dojo/typescript/models.gen";
 import { copyToClipboard, truncateAddress } from "../../utils/helpers";
 import GameListCard from "../../components/Account/GameListCard";
+import { hexToAscii } from "@dojoengine/utils";
 
 const Profile = () => {
   const [username, setUsername] = useState(null);
+  const [player, setPlayer] = useState<any>();
 
   const { address } = useAccount();
   const { client } = useDojoSDK();
+  const { disconnect } = useDisconnect();
+  const { account } = useAccount();
 
   const getUsername = async () => {
     try {
@@ -74,6 +80,34 @@ const Profile = () => {
       totalGamesLost += 1;
   });
 
+  const [querySinglePlayerData, {}] = useLazyQuery(QUERY_SINGLE_PLAYER);
+
+  useEffect(() => {
+    const loadPageData = async () => {
+      const singlePlayerData = await querySinglePlayerData({
+        variables: { player_address: address },
+      });
+      const singlePlayerNode =
+        singlePlayerData?.data?.octaFlipPlayerModels?.edges[0]?.node;
+
+      let player = {
+        username: hexToAscii(singlePlayerNode?.username),
+        number_of_games_won: parseInt(singlePlayerNode?.number_of_games_won),
+        number_of_tiles_claimed: parseInt(
+          singlePlayerNode?.number_of_tiles_claimed
+        ),
+        birthed_at: parseInt(singlePlayerNode?.birthed_at),
+        number_of_games_played: parseInt(
+          singlePlayerNode?.number_of_games_played
+        ),
+      };
+
+      setPlayer(player);
+    };
+
+    loadPageData();
+  }, [address]);
+
   useEffect(() => {
     if (address) {
       getUsername();
@@ -86,14 +120,20 @@ const Profile = () => {
     if (gamesPlayedByPlayerData)
       querySingleGame({ variables: { gameIds: gamesPlayedIds } });
   }, [gamesPlayedByPlayerData]);
-  
+
   return (
-    <div
-      className="font-major flex mb-12 justify-center items-center p-2 min-h-screen"
-    >
+    <div className="font-major flex mb-12 justify-center items-center p-2 min-h-screen">
       <div className="w-full max-w-3xl shadow-xl flex flex-col min-h-[80vh] animate-fade-in">
         <div className="mb-5 w-full text-center text-wrap">
           <p className="text-amber-300 text-3xl drop-shadow">{username}</p>
+          {account && (
+            <button
+              className="underline text-[10px] text-white cursor-pointer"
+              onClick={() => disconnect()}
+            >
+              Logout
+            </button>
+          )}
         </div>
 
         <div className="text-sm text-gray-400 mb-5 text-center p-2  border border-gray-600">
@@ -109,21 +149,25 @@ const Profile = () => {
         <div className="flex justify-around flex-wrap gap-3 text-center mb-5">
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Games Played</div>
-            <div className="text-xl font-semibold">{totalGamesPlayed}</div>
+            <div className="text-xl font-semibold">
+              {player?.number_of_games_played}
+            </div>
           </div>
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Games Won</div>
-            <div className="text-xl font-semibold">{totalGamesWon}</div>
-          </div>
-          <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
-            <div className="text-lg">Games Lost</div>
             <div className="text-xl font-semibold">
-              {totalGamesLost}
+              {player?.number_of_games_won}
             </div>
           </div>
           <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
+            <div className="text-lg">Leaderboard position</div>
+            <div className="text-xl font-semibold">{"_"}</div>
+          </div>
+          <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Tiles Claimed</div>
-            <div className="text-xl font-semibold">{totalTilesClaimed}</div>
+            <div className="text-xl font-semibold">
+              {player?.number_of_tiles_claimed}
+            </div>
           </div>
         </div>
 
