@@ -37,7 +37,7 @@ export const QUERY_LIMIT = 1000000;
 export const ONE_HOUR_IN_SECONDS = 3600;
 export const FIVE_MINUTES_IN_SECONDS = 300;
 
-export const GAME_PLAY_DURATION_IN_SECONDS = 240; // 5 minutes
+export const GAME_PLAY_DURATION_IN_SECONDS = 3600; // 5 minutes
 
 export const GRID_SIZE = 8;
 
@@ -82,7 +82,7 @@ export const TRANSACTION_EXECUTION_ERROR = {
   // Game errors
   "Invalid game session": "Invalid game session",
   "Game does not exist": "Game does not exist",
-  "Game not in session": "Game has ended or does not exist",
+  "Game not in session": "Time has passed or game not in session",
   "Already joined": "Already joined",
   "Atleast two players": "Need one more player to start the game",
   "Invalid caller": "Invalid or unauthorised caller",

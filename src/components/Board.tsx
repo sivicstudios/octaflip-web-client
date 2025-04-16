@@ -274,6 +274,8 @@ const Board = () => {
                   key={x + y}
                   x={x - 1}
                   y={y - 1}
+                  joined={playerInGame?.joined?? false}
+                  playerColor={playerInGame?.color}
                   claimTile={claimTile}
                   tilesOfGame={tilesOfGame}
                 />

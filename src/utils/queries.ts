@@ -206,9 +206,7 @@ export const QUERY_TILE_CLAIMER = gql`
 
 export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME = gql`
   query octaFlipInGameModels($gameId: u64, $color: felt252) {
-    octaFlipPlayerInGameModels(
-      where: { game_id: $gameId, color: $color }
-    ) {
+    octaFlipPlayerInGameModels(where: { game_id: $gameId, color: $color }) {
       edges {
         node {
           player_address
@@ -221,11 +219,24 @@ export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME = gql`
 
 export const QUERY_TOTAL_TILES_CLAIMED_IN_GAME = gql`
   query octaFlipTileClaimModels($gameId: u64) {
-    octaFlipTileClaimModels(
-      limit: 1000000
-      where: { game_id: $gameId }
-    ) {
+    octaFlipTileClaimModels(limit: 1000000, where: { game_id: $gameId }) {
       totalCount
+    }
+  }
+`;
+
+export const QUERY_ALL_PLAYERS = gql`
+  query octaFlipPlayerModels {
+    octaFlipPlayerModels(limit: 100000) {
+      edges {
+        node {
+          owner
+          username
+          birthed_at
+          number_of_games_won
+          number_of_tiles_claimed
+        }
+      }
     }
   }
 `;

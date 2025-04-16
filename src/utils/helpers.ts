@@ -85,3 +85,18 @@ export function parseError(error: any) {
 
   return error?.message;
 }
+
+export function rankPlayersByScore(players) {
+  return players
+    .map((player) => ({
+      ...player,
+      score: player.number_of_games_won * 3 + Math.floor(player.number_of_tiles_claimed / 10),
+    }))
+    .sort((a, b) => {
+      if (b.score !== a.score) {
+        return b.score - a.score; // Primary: score (desc)
+      } else {
+        return a.birthed_at - b.birthed_at; // Secondary: earlier birthed_at wins (asc)
+      }
+    });
+}

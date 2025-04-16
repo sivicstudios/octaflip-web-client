@@ -8,21 +8,26 @@ const Tile = ({
   key,
   x,
   y,
+  joined,
+  playerColor,
   tilesOfGame,
   claimTile,
 }: {
   key: number;
   x: number;
   y: number;
+  joined: boolean;
+  playerColor: string;
   tilesOfGame: Array<any>;
   claimTile: (x: string, y: string) => Promise<void>;
 }) => {
   const [rotate, setRotate] = useState(false);
 
-  const [play] = useSound(clickWAV, {volume: 0.3})
+  const [play] = useSound(clickWAV, { volume: 0.3 });
 
-  const getTileColor = (): string => {
+  const getTileColor = (): { color: string; hex: string } => {
     let tileColor: TILE_COLOR = TILE_COLOR.NONE;
+    let hexTileColor;
 
     tilesOfGame.map((tile) => {
       const xTile = tile?.node?.x;
@@ -32,15 +37,17 @@ const Tile = ({
       if (xTile == x && yTile == y) {
         if (color == HEX_GAME_HOUSE.GREEN) {
           tileColor = TILE_COLOR.GREEN;
+          hexTileColor = HEX_GAME_HOUSE.GREEN;
         } else if (color == HEX_GAME_HOUSE.YELLOW) {
           tileColor = TILE_COLOR.YELLOW;
+          hexTileColor = HEX_GAME_HOUSE.YELLOW;
         } else {
           tileColor = TILE_COLOR.NONE;
         }
       }
     });
 
-    return tileColor;
+    return { color: tileColor, hex: hexTileColor };
   };
 
   return (
@@ -52,10 +59,16 @@ const Tile = ({
         }}
         animate={{ rotateX: rotate ? 0 : 180 }}
         transition={{ duration: 0.6 }}
-        className={`w-full py-6 sm:py-8 h-10 rounded shadow-lg transform perspective-1000 ${
-          getTileColor() == TILE_COLOR.GREEN
+        className={`w-full py-6 sm:py-8 h-10 ${
+          joined
+            ? playerColor == getTileColor().hex
+              ? "cursor-not-allowed"
+              : "cursor-grab"
+            : "cursor-default"
+        } rounded shadow-lg transform perspective-1000 ${
+          getTileColor().color == TILE_COLOR.GREEN
             ? "bg-gradient-to-br from-green-400 to-green-600"
-            : getTileColor() == TILE_COLOR.YELLOW
+            : getTileColor().color == TILE_COLOR.YELLOW
             ? "bg-gradient-to-br from-yellow-500 to-orange-500"
             : "bg-stone-600"
         }`}
