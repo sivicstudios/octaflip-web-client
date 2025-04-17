@@ -33,7 +33,6 @@ import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
 
 import { registerSW } from "virtual:pwa-register";
 import OngoingGames from "./pages/OngoingGames.tsx";
-import BackgroundProvider from "./components/BackgroundProvider.tsx";
 
 registerSW(); // registers and auto-updates service worker
 
@@ -43,6 +42,7 @@ registerSW(); // registers and auto-updates service worker
  *
  * @throws {Error} If initialization fails
  */
+
 async function main() {
   const sdk = await init<SchemaType>(
     {
@@ -59,6 +59,7 @@ async function main() {
         revision: "1",
       },
     },
+    // @ts-ignore
     schema
   );
 

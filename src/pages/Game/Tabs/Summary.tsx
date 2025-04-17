@@ -298,11 +298,11 @@ const GameSummary = () => {
               </div>
               <div className="mb-3 text-center">
                 <p>Average tiles claimed per second: </p>
-                <p className="text-2xl text-amber-400">42 tiles</p>
+                <p className="text-2xl text-amber-400">_ tiles</p>
               </div>
               <div className="mb-3 text-center">
                 <p>Game events: </p>
-                <p className="text-2xl text-amber-400">1399 events</p>
+                <p className="text-2xl text-amber-400">_ events</p>
               </div>
             </div>
           </>

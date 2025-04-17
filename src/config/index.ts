@@ -1,4 +1,5 @@
 import { LOCAL_KATANA, LOCAL_TORII } from "@dojoengine/core";
+// @ts-ignore
 import { SessionPolicies } from "@cartridge/controller";
 import { ENV_OPTIONS, OCTAFLIP_GAMEACTIONS_TAG } from "../utils/constants";
 import manifestSepolia from "../../manifests/manifest_sepolia.json";
