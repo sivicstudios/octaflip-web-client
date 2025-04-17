@@ -8,6 +8,7 @@ export interface Game {
 	board_width: BigNumberish;
 	board_height: BigNumberish;
 	number_of_players: BigNumberish;
+	number_of_tiles_claimed: BigNumberish;
 	status: BigNumberish;
 	is_live: boolean;
 	starts_at: BigNumberish;
@@ -28,11 +29,26 @@ export interface GameCounterValue {
 	current_val: BigNumberish;
 }
 
+// Type definition for `octa_flip::models::game::GameTag` struct
+export interface GameTag {
+	game_id: BigNumberish;
+	player_id: BigNumberish;
+	color: BigNumberish;
+	player_address: string;
+}
+
+// Type definition for `octa_flip::models::game::GameTagValue` struct
+export interface GameTagValue {
+	color: BigNumberish;
+	player_address: string;
+}
+
 // Type definition for `octa_flip::models::game::GameValue` struct
 export interface GameValue {
 	board_width: BigNumberish;
 	board_height: BigNumberish;
 	number_of_players: BigNumberish;
+	number_of_tiles_claimed: BigNumberish;
 	status: BigNumberish;
 	is_live: boolean;
 	starts_at: BigNumberish;
@@ -213,6 +229,8 @@ export interface SchemaType extends ISchemaType {
 		Game: Game,
 		GameCounter: GameCounter,
 		GameCounterValue: GameCounterValue,
+		GameTag: GameTag,
+		GameTagValue: GameTagValue,
 		GameValue: GameValue,
 		PlayerAtPosition: PlayerAtPosition,
 		PlayerAtPositionValue: PlayerAtPositionValue,
@@ -247,6 +265,7 @@ export const schema: SchemaType = {
 			board_width: 0,
 			board_height: 0,
 			number_of_players: 0,
+			number_of_tiles_claimed: 0,
 			status: 0,
 			is_live: false,
 			starts_at: 0,
@@ -262,10 +281,21 @@ export const schema: SchemaType = {
 		GameCounterValue: {
 			current_val: 0,
 		},
+		GameTag: {
+			game_id: 0,
+			player_id: 0,
+			color: 0,
+			player_address: "",
+		},
+		GameTagValue: {
+			color: 0,
+			player_address: "",
+		},
 		GameValue: {
 			board_width: 0,
 			board_height: 0,
 			number_of_players: 0,
+			number_of_tiles_claimed: 0,
 			status: 0,
 			is_live: false,
 			starts_at: 0,
@@ -398,6 +428,8 @@ export enum ModelsMapping {
 	Game = 'octa_flip-Game',
 	GameCounter = 'octa_flip-GameCounter',
 	GameCounterValue = 'octa_flip-GameCounterValue',
+	GameTag = 'octa_flip-GameTag',
+	GameTagValue = 'octa_flip-GameTagValue',
 	GameValue = 'octa_flip-GameValue',
 	PlayerAtPosition = 'octa_flip-PlayerAtPosition',
 	PlayerAtPositionValue = 'octa_flip-PlayerAtPositionValue',

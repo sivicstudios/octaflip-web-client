@@ -1312,8 +1312,8 @@
   },
   "contracts": [
     {
-      "address": "0x187b4016dbcd7547702d0f92d68529dffcb190a1c65d4d2db75226c8fc5a9aa",
-      "class_hash": "0x8897d3bea39593bbf28cb627d21cdc688685d45a5702b939c35fd3ba5d6f1e",
+      "address": "0xd830e1113f2650b0af34f6632814e5860a84bbd38eab61ae22affd1a1c1550",
+      "class_hash": "0x314a76660433b0d2c3b91d372aa3b6615f12f8935fdd78a0b3ab427874f686a",
       "abi": [
         {
           "type": "impl",
@@ -1402,6 +1402,10 @@
             },
             {
               "name": "number_of_players",
+              "type": "core::integer::u64"
+            },
+            {
+              "name": "number_of_tiles_claimed",
               "type": "core::integer::u64"
             },
             {
@@ -1718,7 +1722,7 @@
     },
     {
       "members": [],
-      "class_hash": "0x164f1b2fb6806a00e36747d682e876c45a421add09dd29166dedf9f991c0235",
+      "class_hash": "0x4654ce42cd982e285ccb3ef6260e3dfbf3347da7a1e48b37cd99190883e449a",
       "tag": "octa_flip-Game",
       "selector": "0x23892fb4f5e5c817c4b7eee1a1e631cfb70d60266e4446e982afa2c78ca91ad"
     },
