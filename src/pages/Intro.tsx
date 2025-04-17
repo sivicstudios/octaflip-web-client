@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router";
 import { useSoundCustom } from "../context/sound-context";
 import MainButton from "../components/MainButton";
+import { delay } from "../utils/helpers";
 
 const generateInitialTiles = () =>
   Array.from({ length: 64 }).map(() => Math.random() < 0.5);
@@ -42,6 +43,25 @@ const IntroAnimation = () => {
       clearInterval(interval);
       clearInterval(bgInterval);
     };
+  }, []);
+
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  useEffect(() => {
+    setTiles(generateInitialTiles());
+  }, []);
+
+  useEffect(() => {
+    const run = async () => {
+      await delay(2000);
+      navigate(0);
+    };
+
+    run();
   }, []);
 
   return (
@@ -220,20 +240,23 @@ const IntroAnimation = () => {
       {/* Background Animation Elements - End */}
 
       <div className="flex flex-col items-center justify-center z-50">
-        <div className="grid grid-cols-8 gap-1">
-          {tiles.map((tile, i) => (
-            <motion.div
-              key={i}
-              animate={{ rotateX: tile ? 0 : 180 }}
-              transition={{ duration: 0.6 }}
-              className={`w-10 h-10 rounded shadow-lg transform perspective-1000 ${
-                tile
-                  ? "bg-gradient-to-br from-yellow-500 to-orange-500"
-                  : "bg-gradient-to-br from-green-400 to-green-600"
-              }`}
-            />
-          ))}
-        </div>
+        {hasMounted && (
+          <div className="grid grid-cols-8 gap-1">
+            {tiles.map((tile, i) => (
+              <motion.div
+                key={i}
+                animate={{ rotateX: tile ? 0 : 180 }}
+                transition={{ duration: 0.6 }}
+                className={`w-10 h-10 rounded shadow-lg transform perspective-1000 ${
+                  tile
+                    ? "bg-gradient-to-br from-yellow-500 to-orange-500"
+                    : "bg-gradient-to-br from-green-400 to-green-600"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+
         {showButton && (
           <>
             <motion.h1
