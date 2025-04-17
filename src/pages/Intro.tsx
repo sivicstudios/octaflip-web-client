@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { useNavigate } from "react-router";
 import { useSoundCustom } from "../context/sound-context";
 import MainButton from "../components/MainButton";
-import { delay } from "../utils/helpers";
 
 const generateInitialTiles = () =>
   Array.from({ length: 64 }).map(() => Math.random() < 0.5);
@@ -53,15 +52,6 @@ const IntroAnimation = () => {
 
   useEffect(() => {
     setTiles(generateInitialTiles());
-  }, []);
-
-  useEffect(() => {
-    const run = async () => {
-      await delay(2000);
-      navigate(0);
-    };
-
-    run();
   }, []);
 
   return (
@@ -257,7 +247,7 @@ const IntroAnimation = () => {
           </div>
         )}
 
-        {showButton && (
+        {showButton && hasMounted && (
           <>
             <motion.h1
               initial={{ opacity: 0, y: 50 }}
