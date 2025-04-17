@@ -1312,8 +1312,8 @@
   },
   "contracts": [
     {
-      "address": "0x3355ac955a8b8a0bba15f54a3891cd6505e37c9d93b9da3e1dc85c278212533",
-      "class_hash": "0x6ee7cf5a233db46bad22959e71104ca06589851adee58d58b4bcf0123ed87b8",
+      "address": "0x187b4016dbcd7547702d0f92d68529dffcb190a1c65d4d2db75226c8fc5a9aa",
+      "class_hash": "0x8897d3bea39593bbf28cb627d21cdc688685d45a5702b939c35fd3ba5d6f1e",
       "abi": [
         {
           "type": "impl",
@@ -1727,6 +1727,12 @@
       "class_hash": "0x32a34df8607d4fd0af000e7f1ccce9edfeda3e567e0aba707e3535d6d3cfbff",
       "tag": "octa_flip-GameCounter",
       "selector": "0x203023acb77511e176c2e522c721e56c36ba4930f55dc4af0852a2014693324"
+    },
+    {
+      "members": [],
+      "class_hash": "0x76af671a712eb3c4650a3f3b5b35d85ed02be3176ed193ef9dafdd488621bc4",
+      "tag": "octa_flip-GameTag",
+      "selector": "0x3ab5b88cdebe01c94b7c8365eef6031eed9c84dab053bf65c989957c560bca0"
     },
     {
       "members": [],

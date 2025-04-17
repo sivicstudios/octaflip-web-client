@@ -45,17 +45,15 @@ export function ConnectLocalWallet() {
 
         const tx: any = await account.getTransactionReceipt(transaction_hash);
 
-        if (!tx.isSuccess()) {
-          toast.error("Failed to create username");
-        } else {
-          toast.success("Created username successfully");
-        }
+        if (!tx.isSuccess()) throw tx;
+
+        toast.success("Created username successfully");
       } catch (error) {
-        toast.error(parseError(error))
+        if (parseError(error)) toast.error(parseError(error));
       }
     };
 
-    createUsername()
+    createUsername();
   }, [address]);
 
   const connect = useCallback(

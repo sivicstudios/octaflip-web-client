@@ -1,7 +1,7 @@
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { getEvents, hexToAscii, shortenHex } from "@dojoengine/utils";
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { useAccount, useExplorer } from "@starknet-react/core";
+import { getAddress, useAccount, useExplorer } from "@starknet-react/core";
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { toast } from "sonner";
@@ -29,6 +29,8 @@ import {
 import AnimatingBackgroundLayout from "../../../components/AnimatingBackground";
 import { CountdownTimer } from "../../../components/Countdown";
 import { ConnectWalletToast } from "../../../components/ConnectWalletToast";
+import UsernameOrAddress from "../../../components/UsernameOrAddress";
+import MainButton from "../../../components/MainButton";
 
 const GameSummary = () => {
   const { gameId } = useParams();
@@ -100,9 +102,9 @@ const GameSummary = () => {
   const greenTilesCount = greenTilesCountData?.octaFlipTileModels?.totalCount;
   const yellowTilesCount = yellowTilesCountData?.octaFlipTileModels?.totalCount;
 
-  const playersInGreenHouse =
+  const playersInGreenHouse: Array<any> =
     playersInGreenHouseData?.octaFlipPlayerInGameModels?.edges ?? [];
-  const playersInYellowHouse =
+  const playersInYellowHouse: Array<any> =
     playersInYellowHouseData?.octaFlipPlayerInGameModels?.edges ?? [];
 
   const tilesClaimed =
@@ -126,7 +128,7 @@ const GameSummary = () => {
 
     try {
       setStarting(true);
-      const { transaction_hash } = await client.actions.startGame(
+      const { transaction_hash } = await client.GameActions.startGame(
         account,
         gameId
       );
@@ -253,8 +255,52 @@ const GameSummary = () => {
               />
             </div>
           )}
-          {/* {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>} */}
+          {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>}
         </div>
+
+        {gameStatus == GAME_STATUS.ONGOING && (
+          <>
+          <div className="text-white w-full text-center text-xl underline mt-5">Current Scores</div>
+            <div className="text-white text-9xl flex w-full justify-around mt-5 lg:mt-10">
+              <div className="text-green-500">{greenTilesCount ?? 0}</div>
+              <div className="text-amber-300">{yellowTilesCount ?? 0}</div>
+            </div>
+          </>
+        )}
+
+        {gameStatus == GAME_STATUS.WAITING && (
+          <div className="w-full flex justify-center items-center">
+            <div className="text-white flex w-full max-w-[1200px] justify-around items-center gap-5 mt-5">
+              <div className="border border-green-500 w-full p-2 text-green-500 justify-center md:justify-end gap-3 text-xl lg:text-4xl flex flex-wrap">
+                {playersInGreenHouse.map((playerNode) => (
+                  <UsernameOrAddress
+                    address={playerNode?.node?.player_address ?? null}
+                  />
+                ))}
+              </div>
+              <div>VS</div>
+              <div className="border border-amber-300 w-full p-2 text-amber-300 justify-center md:justify-start gap-3 text-xl lg:text-4xl flex flex-wrap">
+                {playersInYellowHouse.map((playerNode) => (
+                  <UsernameOrAddress
+                    address={playerNode?.node?.player_address ?? null}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {game?.pilot &&
+          game?.pilot == account?.address &&
+          gameStatus == GAME_STATUS.WAITING && (
+            <div className="flex w-full items-center justify-center mt-15">
+              <MainButton
+                disabled={starting}
+                text={starting ? "STARTING..." : "START"}
+                onClick={async () => await startGame()}
+              />
+            </div>
+          )}
 
         {/* Game Stats */}
         {gameStatus == GAME_STATUS.ENDED && (

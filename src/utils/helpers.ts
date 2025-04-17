@@ -90,11 +90,15 @@ export function rankPlayersByScore(players) {
   return players
     .map((player) => ({
       ...player,
-      score: player.number_of_games_won * 3 + Math.floor(player.number_of_tiles_claimed / 10),
+      score:
+        player.number_of_games_won * 3 +
+        Math.floor(player.number_of_tiles_claimed / 10),
     }))
     .sort((a, b) => {
       if (b.score !== a.score) {
         return b.score - a.score; // Primary: score (desc)
+      } else if (b.number_of_tiles_claimed !== a.number_of_tiles_claimed) {
+        return b.number_of_tiles_claimed - a.number_of_tiles_claimed;
       } else {
         return a.birthed_at - b.birthed_at; // Secondary: earlier birthed_at wins (asc)
       }

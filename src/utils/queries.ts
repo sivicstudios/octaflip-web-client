@@ -257,3 +257,15 @@ export const QUERY_SINGLE_PLAYER = gql`
     }
   }
 `;
+
+export const QUERY_PLAYERS_IN_GAME_WITH_COLOR = gql`
+  query octaFlipPlayerInGameModels($gameId: u64, $color: felt252) {
+    octaFlipPlayerInGameModels(where: { game_id: $gameId, color: $color }) {
+      edges {
+        node {
+          player_address
+        }
+      }
+    }
+  }
+`;

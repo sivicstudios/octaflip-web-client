@@ -21,7 +21,7 @@ const Tile = ({
   tilesOfGame: Array<any>;
   claimTile: (x: string, y: string) => Promise<void>;
 }) => {
-  const [rotate, setRotate] = useState(false);
+  const [rotate, setRotate] = useState(true);
 
   const [play] = useSound(clickWAV, { volume: 0.3 });
 
@@ -72,7 +72,12 @@ const Tile = ({
             ? "bg-gradient-to-br from-yellow-500 to-orange-500"
             : "bg-stone-600"
         }`}
-      ></motion.button>
+      >
+        <div className="w-full h-full flex justify-center items-center flex-col">
+          <p className="animate-pulse text-[10px] md:text-sm text-white">{joined && playerColor != getTileColor().hex ? "Claim": ""}</p>
+          <p className="animate-pulse transform rotate-180 text-[10px] md:text-sm text-white">{joined && playerColor != getTileColor().hex ? "Claim": ""}</p>
+        </div>
+      </motion.button>
     </div>
   );
 };

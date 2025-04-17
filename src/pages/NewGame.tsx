@@ -56,7 +56,7 @@ const NewGame = () => {
       const tx: any = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        throw tx
+        throw tx;
       }
 
       const gameId = tx.events[0].data[3];
@@ -113,9 +113,8 @@ const NewGame = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        throw tx
+        throw tx;
       }
-
     } catch (e: any) {
       if (parseError(e)) toast.error(parseError(e));
     } finally {
@@ -125,7 +124,9 @@ const NewGame = () => {
 
   useEffect(() => {
     const createAndJoinGame = async () => {
-      await createNewGame().then(async (gameId) => await joinGame(gameId));
+      await createNewGame().then(async (gameId) => {
+        if (gameId) await joinGame(gameId);
+      });
     };
 
     if (account) {
