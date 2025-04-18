@@ -12,9 +12,15 @@ import {
   QUERY_TOTAL_TILES_CLAIMED_BY_PLAYER,
 } from "../../utils/queries";
 import { Game, PlayerInGame } from "../../dojo/typescript/models.gen";
-import { copyToClipboard, truncateAddress } from "../../utils/helpers";
+import {
+  copyToClipboard,
+  rankPlayersByScore,
+  truncateAddress,
+} from "../../utils/helpers";
 import GameListCard from "../../components/Account/GameListCard";
 import { hexToAscii } from "@dojoengine/utils";
+import HoverText from "../../components/HoverText";
+import { ConnectWallet } from "../../components/ConnectWallet";
 
 const Profile = () => {
   const [username, setUsername] = useState(null);
@@ -121,8 +127,53 @@ const Profile = () => {
       querySingleGame({ variables: { gameIds: gamesPlayedIds } });
   }, [gamesPlayedByPlayerData]);
 
+  const [playerOnLeaderboard, setPlayerOnLeaderboard] = useState<any>();
+  const [isLoading, setIsLoading] = useState(true);
+
+  const [queryAllPlayersData, {}] = useLazyQuery(QUERY_ALL_PLAYERS);
+
+  useEffect(() => {
+    if (!username) return;
+
+    const loadPageData = async () => {
+      setIsLoading(true);
+      const allPlayersData = await queryAllPlayersData();
+      const allPlayersEdges: Array<any> =
+        allPlayersData?.data?.octaFlipPlayerModels?.edges;
+
+      let players = [];
+
+      allPlayersEdges.map((playerEdge) => {
+        players.push({
+          username: hexToAscii(playerEdge?.node?.username),
+          number_of_games_won: parseInt(playerEdge?.node?.number_of_games_won),
+          number_of_tiles_claimed: parseInt(
+            playerEdge?.node?.number_of_tiles_claimed
+          ),
+          birthed_at: parseInt(playerEdge?.node?.birthed_at),
+        });
+      });
+
+      const playerPositon = rankPlayersByScore(players).findIndex(
+        (p) => p.username === username
+      );
+      setPlayerOnLeaderboard(playerPositon + 1);
+      setIsLoading(false);
+    };
+
+    loadPageData();
+  }, [username]);
+
   return (
     <div className="font-major flex mb-12 justify-center items-center p-2 min-h-screen">
+      {!account && (
+        <HoverText text={"You are not logged in"}>
+          <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
+            <ConnectWallet />
+          </div>
+        </HoverText>
+      )}
+
       <div className="w-full max-w-3xl shadow-xl flex flex-col min-h-[80vh] animate-fade-in">
         <div className="mb-5 w-full text-center text-wrap">
           <p className="text-amber-300 text-3xl drop-shadow">{username}</p>
@@ -148,10 +199,8 @@ const Profile = () => {
 
         <div className="flex justify-around flex-wrap gap-3 text-center mb-5">
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
-            <div className="text-lg">Games Played</div>
-            <div className="text-xl font-semibold">
-              {player?.number_of_games_played}
-            </div>
+            <div className="text-lg">Balances</div>
+            <div className="flex"></div>
           </div>
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Games Won</div>
@@ -161,7 +210,7 @@ const Profile = () => {
           </div>
           <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Leaderboard position</div>
-            <div className="text-xl font-semibold">{"_"}</div>
+            <div className="text-xl font-semibold">{playerOnLeaderboard}</div>
           </div>
           <div className="bg-gray-800 p-4 shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Tiles Claimed</div>

@@ -240,6 +240,11 @@ const GameSummary = () => {
     };
   }, []);
 
+  const tilesPerSeconds = Math.floor(
+    parseInt(game?.number_of_tiles_claimed.toString()) /
+      parseInt(game?.duration.toString())
+  );
+
   return (
     <AnimatingBackgroundLayout>
       <div className="font-major w-full px-2 mb-5">
@@ -255,12 +260,16 @@ const GameSummary = () => {
               />
             </div>
           )}
-          {gameStatus == GAME_STATUS.ENDED && <div>Game has ended!</div>}
+          {gameStatus == GAME_STATUS.ENDED && (
+            <div>Game {gameId} has ended!</div>
+          )}
         </div>
 
         {gameStatus == GAME_STATUS.ONGOING && (
           <>
-          <div className="text-white w-full text-center text-xl underline mt-5">Current Scores</div>
+            <div className="text-white w-full text-center text-xl underline mt-5">
+              Current Scores
+            </div>
             <div className="text-white text-9xl flex w-full justify-around mt-5 lg:mt-10">
               <div className="text-green-500">{greenTilesCount ?? 0}</div>
               <div className="text-amber-300">{yellowTilesCount ?? 0}</div>
@@ -340,11 +349,13 @@ const GameSummary = () => {
               </div>
               <div className="mb-3 text-center">
                 <p>Total tiles claimed: </p>
-                <p className="text-2xl text-amber-400">{tilesClaimed}</p>
+                <p className="text-2xl text-amber-400">
+                  {parseInt(game.number_of_tiles_claimed.toString())} tiles
+                </p>
               </div>
               <div className="mb-3 text-center">
                 <p>Average tiles claimed per second: </p>
-                <p className="text-2xl text-amber-400">{game.number_of_tiles_claimed ?? 0} tiles</p>
+                <p className="text-2xl text-amber-400">{tilesPerSeconds < 1 ? "< 1" : tilesPerSeconds} tiles</p>
               </div>
               <div className="mb-3 text-center">
                 <p>Game events: </p>
@@ -359,7 +370,7 @@ const GameSummary = () => {
             <p className="text-5xl underline mb-5">WINNER</p>
             {yellowWon && (
               <div className="text-amber-500 text-4xl animate-bounce">
-                YELLOW EMPIRE
+                AMBER EMPIRE
               </div>
             )}
             {greenWon && (

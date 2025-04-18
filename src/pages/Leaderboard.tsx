@@ -5,7 +5,7 @@ import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import { useLazyQuery, useQuery } from "@apollo/client";
 import { QUERY_ALL_PLAYERS } from "../utils/queries";
 import { hexToAscii } from "@dojoengine/utils";
-import { rankPlayersByScore } from "../utils/helpers";
+import { postRequest, rankPlayersByScore } from "../utils/helpers";
 
 const Leaderboard = () => {
   const [leaderboardData, setLeaderboardData] = useState<any>([]);

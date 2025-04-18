@@ -118,6 +118,7 @@ export const QUERY_SINGLE_GAME = gql`
           board_width
           board_height
           number_of_players
+          number_of_tiles_claimed
           status
           is_live
           starts_at

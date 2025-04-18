@@ -19,6 +19,8 @@ const TORII_MAINNET_URL = import.meta.env.VITE_TORII_MAINNET_URL;
 const RPC_SEPOLIA_URL = import.meta.env.VITE_RPC_SEPOLIA_URL;
 const RPC_MAINNET_URL = import.meta.env.VITE_RPC_MAINNET_URL;
 
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
+
 const OCTAFLIP_SEPOLIA_POLICIES_ADDRESS = manifestSepolia.contracts.find(
   (contract) => contract.tag === OCTAFLIP_GAMEACTIONS_TAG
 )?.address;
@@ -100,4 +102,5 @@ export const CONFIG = {
   RPC_MAINNET_URL,
   RPC_SEPOLIA_URL,
   POLICIES,
+  BACKEND_URL
 };

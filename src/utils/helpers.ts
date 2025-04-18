@@ -4,6 +4,8 @@ import {
   RAMDOM_USERNAMES,
   TRANSACTION_EXECUTION_ERROR,
 } from "./constants";
+import axios from "axios";
+import { CONFIG } from "../config";
 
 export function truncateAddress(address: string, length: number = 4): string {
   if (!address || address.length < 10) return address;
@@ -103,4 +105,36 @@ export function rankPlayersByScore(players) {
         return a.birthed_at - b.birthed_at; // Secondary: earlier birthed_at wins (asc)
       }
     });
+}
+
+export async function postRequest<T = any>(url: any, data: any): Promise<T> {
+  try {
+    const host = `${CONFIG.BACKEND_URL}/${url}`;
+    const response = await axios.post<T>(host, data, {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*", // <- this is ignored by browser but may help with dev proxies
+      },
+    });
+    return response.data;
+  } catch (error: any) {
+    console.error("POST request error:", error);
+    throw error.response?.data || error.message || error;
+  }
+}
+
+export async function getRequest<T = any>(url: any): Promise<T> {
+  try {
+    const host = `${CONFIG.BACKEND_URL}/${url}`;
+    const response = await axios.get<T>(host, {
+      headers: {
+        "Content-Type": "application/json",
+        "Access-Control-Allow-Origin": "*", // <- this is ignored by browser but may help with dev proxies
+      },
+    });
+    return response.data;
+  } catch (error: any) {
+    console.error("GET request error:", error);
+    throw error.response?.data || error.message || error;
+  }
 }
