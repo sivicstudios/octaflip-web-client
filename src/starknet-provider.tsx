@@ -37,7 +37,7 @@ const connector = new ControllerConnector({
   //     process.env.NEXT_PUBLIC_PROFILE_DEPLOYMENT_URL ??
   //     process.env.NEXT_PUBLIC_PROFILE_FRAME_URL,
   // slot: "profile-example",
-  slot: "octaflipsepolia4",
+  slot: "octaflipv2",
   preset: "octaflip",
   propagateSessionErrors: true,
   // namespace: "dopewars",
@@ -53,8 +53,6 @@ const connector = new ControllerConnector({
   //   ],
   // },
 });
-
-console.log("iiiiwwwwwwww");
 
 // Configure RPC provider
 const provider = jsonRpcProvider({

@@ -24,19 +24,27 @@
     "@starknet-react/core": "^3.7.2",
     "@tailwindcss/postcss": "^4.0.7",
     "@types/uuid": "^10.0.0",
+    "axios": "^1.8.4",
     "bignumber.js": "^9.1.2",
+    "framer-motion": "^12.7.4",
     "graphql-ws": "^6.0.4",
     "immer": "^10.1.1",
+    "lucide-react": "^0.485.0",
+    "motion": "^12.7.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-jazzicon": "^1.0.4",
+    "react-modern-drawer": "^1.4.0",
     "react-qr-code": "^2.0.15",
     "react-router": "^7.2.0",
     "react-toastify": "^11.0.3",
+    "sonner": "^2.0.2",
     "starknet": "^6.23.1",
+    "use-sound": "^5.0.0",
     "uuid": "^10.0.0",
     "vite-plugin-top-level-await": "^1.4.4",
     "vite-plugin-wasm": "^3.3.0",
+    "workbox-window": "^7.3.0",
     "zustand": "^4.5.5"
   },
   "devDependencies": {
@@ -54,6 +62,8 @@
     "typescript": "~5.7.2",
     "typescript-eslint": "^8.22.0",
     "vite": "^6.1.0",
-    "vite-plugin-mkcert": "^1.17.6"
-  }
+    "vite-plugin-mkcert": "^1.17.6",
+    "vite-plugin-pwa": "^1.0.0"
+  },
+  "packageManager": "pnpm@10.7.0+sha512.6b865ad4b62a1d9842b61d674a393903b871d9244954f652b8842c2b553c72176b278f64c463e52d40fff8aba385c235c8c9ecf5cc7de4fd78b8bb6d49633ab6"
 }

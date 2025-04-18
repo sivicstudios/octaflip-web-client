@@ -1,4 +1,21 @@
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Galindo&family=Iceland&family=Press+Start+2P&family=Stalinist+One&display=swap');
 @tailwind base;
-@tailwind components;
 @tailwind utilities;
+
+@theme {
+    /* --font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; */
+    --font-major: Galindo, Iceland, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-minor: 'Press Start 2P', cursive, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --font-misc: 'Stalinist One', sans-serif;
+}
+
+body {
+    background-color: black;
+    /* min-height: 100vh; */
+    background-image: url('/octaflip.png');
+    background-position: center;
+    background-repeat: no-repeat;
+}

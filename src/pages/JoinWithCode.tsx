@@ -4,13 +4,13 @@ import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import { toast } from "react-toastify";
-import Button from "../components/Button";
-import Footer from "../components/Footer";
-import Header from "../components/Header";
+import { toast } from "sonner";
 import { DELAY_MILLISECONDS } from "../utils/constants";
-import { delay, extractErrorMessageFromJSONRPCError } from "../utils/helpers";
+import { delay, parseError } from "../utils/helpers";
 import { QUERY_PLAYER_HAS_JOINED } from "../utils/queries";
+import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import MainButton from "../components/MainButton";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const JoinWithCode = () => {
   const { gameId } = useParams();
@@ -37,9 +37,7 @@ const JoinWithCode = () => {
     }
 
     if (!account) {
-      toast.error("Account not connected");
-      // delay(DELAY_MILLISECONDS);
-      // navigate("/");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
@@ -49,8 +47,8 @@ const JoinWithCode = () => {
       // First check if player has already joined game
       const playerHasJoinedQuery = await queryPlayerHasJoined();
       const joined =
-        playerHasJoinedQuery?.data?.octaFlipPlayerInCompetitiveGameModels
-          ?.edges[0]?.node?.joined;
+        playerHasJoinedQuery?.data?.octaFlipPlayerInGameModels?.edges[0]?.node
+          ?.joined;
 
       // Redirect player to game page if they have already joined
       if (joined) {
@@ -58,7 +56,7 @@ const JoinWithCode = () => {
         navigate(`/play/${gameId}`, { replace: false });
         return;
       }
-      const join = await client.actions.joinCompetitiveGame(account, gameId);
+      const join = await client.GameActions.joinGame(account, gameId);
 
       const transaction_hash = join.transaction_hash;
       getEvents(
@@ -69,41 +67,33 @@ const JoinWithCode = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
-        throw new Error("Failed to join game");
+        throw tx;
       }
 
       navigate(`/play/${gameId}`, { replace: false });
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }
   };
 
-  // useEffect(() => {
-  //   return () => {};
-  // }, []);
-
   return (
-    <>
-      <Header />
-      <div className="bg-stone-900 w-full min-h-screen h-full">
-        <div
-          className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
-        >
+    <AnimatingBackgroundLayout>
+      <div className="w-full font-major px-4">
+        <div className="text-amber-400 w-full text-center mb-35">
+          "Invite your squad. Crush the board together."
+        </div>
+        <div className="w-full h-full justify-center items-start mx-auto flex flex-col space-y-6 relative">
           <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
             <input
               type="text"
-              className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
+              className="outline-none cursor-not-allowed w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-4xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
               placeholder="Enter Game Code"
               disabled
               value={gameId}
             />
-            <Button
+            <MainButton
               text={joiningGame ? "JOINING..." : "JOIN"}
               disabled={joiningGame}
               onClick={async () => await joinGame()}
@@ -111,8 +101,7 @@ const JoinWithCode = () => {
           </div>
         </div>
       </div>
-      <Footer />
-    </>
+    </AnimatingBackgroundLayout>
   );
 };
 

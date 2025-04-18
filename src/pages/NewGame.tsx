@@ -1,85 +1,52 @@
 import { useDojoSDK } from "@dojoengine/sdk/react";
-import { getEvents, hexToAscii } from "@dojoengine/utils";
+import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useState } from "react";
-import { useLazyQuery, useQuery, useSubscription } from "@apollo/client";
-import { toast } from "react-toastify";
-import {
-  copyToClipboard,
-  delay,
-  extractErrorMessageFromJSONRPCError,
-  getEmittedEventKeys,
-  getEmittedEventModel,
-  getModelFromModelMapping,
-} from "../utils/helpers";
+import { toast } from "sonner";
+import { copyToClipboard, delay, parseError } from "../utils/helpers";
 import { useNavigate } from "react-router";
 import {
   DELAY_MILLISECONDS,
-  FIVE_MINUTES_IN_SECONDS,
   GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
 } from "../utils/constants";
-import Header from "../components/Header";
-import {
-  QUERY_PLAYERS_IN_GAME,
-  QUERY_SINGLE_COMPETITIVE_GAME,
-} from "../utils/queries";
-import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
-import { ModelsMapping } from "../dojo/typescript/models.gen";
-import Button from "../components/Button";
+import { Game } from "../dojo/typescript/models.gen";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
-import Footer from "../components/Footer";
+import AnimatingBackgroundLayout from "../components/AnimatingBackground";
+import Loading from "../components/Loading";
+import MainButton from "../components/MainButton";
+import { ConnectWallet } from "../components/ConnectWallet";
+import { ConnectWalletToast } from "../components/ConnectWalletToast";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
-  const [creatingNewGame, setCreatingNewGame] = useState(false);
+  const [creatingNewGame, setCreatingNewGame] = useState<boolean>(false);
   const [joiningGame, setJoiningGame] = useState(false);
   const { client } = useDojoSDK();
   const { account } = useAccount();
 
   const navigate = useNavigate();
 
-  const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
-
-  // Get game state
-  const [queryGameData, { data: gameData }] = useLazyQuery(
-    QUERY_SINGLE_COMPETITIVE_GAME,
-    {
-      variables: { gameId },
-    }
-  );
-
-  if (
-    getEmittedEventModel(data) ==
-    getModelFromModelMapping(ModelsMapping.PlayerJoined)
-  ) {
-    const joinedAddress = getEmittedEventKeys(data)[2];
-    if (joinedAddress != account?.address) {
-      navigate(`/play/${gameId}`);
-    }
-  }
-
   // Create and join game
   const createNewGame = async () => {
     if (!account) {
       toast.error(
-        "Account not connected. Please connect your account before creating game"
+        "You are not logged in. Please login to your account before creating game"
       );
-      delay(DELAY_MILLISECONDS);
-      navigate("/");
       return;
     }
 
     try {
       setCreatingNewGame(true);
 
-      const { transaction_hash } = await client.actions.createCompetitiveGame(
+      const { transaction_hash } = await client.GameActions.createGame(
         account,
         GRID_SIZE,
         GAME_PLAY_DURATION_IN_SECONDS
       );
+
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -89,8 +56,7 @@ const NewGame = () => {
       const tx: any = await account.getTransactionReceipt(transaction_hash);
 
       if (!tx.isSuccess()) {
-        toast.error("Failed to create new game");
-        throw new Error("Failed to create new game");
+        throw tx;
       }
 
       const gameId = tx.events[0].data[3];
@@ -103,10 +69,10 @@ const NewGame = () => {
       }
 
       setGameId(gameId);
+
       return gameId;
     } catch (e: any) {
-      toast.error(e);
-      console.error(e);
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setCreatingNewGame(false);
     }
@@ -114,35 +80,31 @@ const NewGame = () => {
 
   const joinGame = async (gameId: string) => {
     if (!account) {
-      toast.error("Account not connected");
+      toast.custom((id) => <ConnectWalletToast id={id} />);
       return;
     }
 
     if (!gameId) {
       toast.error("Invalid game Id");
-      delay(DELAY_MILLISECONDS);
-      navigate("/");
       return;
     }
 
     try {
       setJoiningGame(true);
-      const game = await queryGameData({ variables: { gameId } });
-      const gameCount =
-        game.data?.octaFlipCompetitiveGameModels?.edges?.length ?? 0;
 
-      if (gameCount < 1) {
+      const gameData: Game = await client.GameActions.getGameData(gameId);
+
+      // `gamePilot` will be 0 if game has not been created
+      const gamePilot = parseInt(gameData.pilot.toString());
+
+      if (gamePilot === 0) {
         navigate("/");
       }
 
-      const join = await client.actions.joinCompetitiveGame(account, gameId);
+      const join = await client.GameActions.joinGame(account, gameId);
 
-      const transaction_hash = join.transaction_hash;
+      const transaction_hash = join?.transaction_hash;
 
-      if (!transaction_hash) {
-        toast.error("Failed to join");
-        navigate("/join");
-      }
       getEvents(
         await account.waitForTransaction(transaction_hash, {
           retryInterval: 100,
@@ -151,15 +113,10 @@ const NewGame = () => {
 
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        toast.error("Failed to join");
-        throw new Error("Failed to join game");
+        throw tx;
       }
     } catch (e: any) {
-      const errorMessage = extractErrorMessageFromJSONRPCError(
-        JSON.stringify(e)
-      );
-      toast.error(errorMessage);
-      console.error(e);
+      if (parseError(e)) toast.error(parseError(e));
     } finally {
       setJoiningGame(false);
     }
@@ -167,37 +124,48 @@ const NewGame = () => {
 
   useEffect(() => {
     const createAndJoinGame = async () => {
-      await createNewGame().then(async (gameId) => await joinGame(gameId));
+      await createNewGame().then(async (gameId) => {
+        if (gameId) await joinGame(gameId);
+      });
     };
 
     if (account) {
       createAndJoinGame();
     }
-
-    return () => {};
   }, [account]);
 
   return (
     <>
-      <Header />
-      <div className="bg-stone-900 w-full min-h-screen h-full font-black">
-        {creatingNewGame ? (
-          <div className="text-white text-2xl w-full h-screen flex justify-center items-center">
-            Creating new game...
-          </div>
-        ) : (
-          <div
-            className={`w-full h-full min-h-[80vh] justify-center items-center mx-auto flex flex-col space-y-6 relative`}
-          >
+      {creatingNewGame ? (
+        <Loading text="Creating new game..." />
+      ) : (
+        <AnimatingBackgroundLayout>
+          <div className="font-major w-full justify-center items-center mx-auto mb-10 flex flex-col space-y-6 relative">
             {!account && (
-              <HoverText text={"Accout not connected"}>
-                <div className="absolute text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[9999]"></div>
+              <HoverText text={"You are not logged in"}>
+                <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
+                  <ConnectWallet />
+                </div>
               </HoverText>
             )}
+
+            {!gameId && account && (
+              <HoverText text={"Game has not been created!"}>
+                <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
+                  <MainButton
+                    text="Create game now"
+                    onClick={() => navigate(0)}
+                    className="text-white"
+                  />
+                </div>
+              </HoverText>
+            )}
+
+            <div className="text-amber-400 w-full text-center">
+              "Invite your squad. Crush the board together."
+            </div>
             <div className="w-full mx-auto flex flex-col items-center justify-center space-y-8">
-              <span
-                className={`text-md py-2 px-4 text-center font-black text-stone-600 `}
-              >
+              <span className="text-md px-4 animate-bounce text-center font-black text-white">
                 Share...
               </span>
               <QRCode
@@ -212,27 +180,26 @@ const NewGame = () => {
               <input
                 type="text"
                 readOnly
-                className="outline-none cursor-pointer w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-6xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
+                className="outline-none cursor-pointer w-full max-w-[400px] bg-transparent border-b-2 p-4 uppercase border-stone-600 text-center text-4xl text-stone-300 font-bold tracking-wide hover:bg-stone-800 hover:rounded-t-sm"
                 placeholder="1234"
                 value={gameId}
                 onClick={async () => await copyToClipboard(gameId)}
               />
               <span
-                className={`text-md py-2 px-4 text-center font-black text-stone-100 `}
+                className={`text-md py-2 px-4 text-center animate-pulse font-black text-amber-400 `}
               >
                 Waiting for opponent...
               </span>
             </div>
 
-            <Button
+            <MainButton
               text="Play"
               disabled={gameId.length == 0}
               onClick={async () => navigate(`/play/${gameId}`)}
             />
           </div>
-        )}
-      </div>
-      <Footer />
+        </AnimatingBackgroundLayout>
+      )}
     </>
   );
 };

@@ -1,13 +1,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { ToastContainer } from "react-toastify";
+import { Toaster } from "sonner";
+import "./index.css";
 
 import App from "./App.tsx";
 
 // Dojo related imports
 import { init, SchemaType } from "@dojoengine/sdk";
 import { DojoSdkProvider } from "@dojoengine/sdk/react";
-// import { SchemaType, schema } from "./typescript/models.gen.ts";
 import { ApolloProvider } from "@apollo/client";
 
 import "./index.css";
@@ -23,6 +23,18 @@ import apollo_client from "./apollo-client";
 import Game from "./pages/Game";
 import JoinWithCode from "./pages/JoinWithCode";
 import Claim from "./pages/Claim";
+import IntroAnimation from "./pages/Intro.tsx";
+import { SoundProvider } from "./context/sound-context.tsx";
+import Account from "./pages/Account.tsx";
+import Leaderboard from "./pages/Leaderboard.tsx";
+import Help from "./pages/Help.tsx";
+import GameSettings from "./pages/GameSettings.tsx";
+import AnimatingBackgroundLayout from "./components/AnimatingBackground.tsx";
+
+import { registerSW } from "virtual:pwa-register";
+import OngoingGames from "./pages/OngoingGames.tsx";
+
+registerSW(); // registers and auto-updates service worker
 
 /**
  * Initializes and bootstraps the Dojo application.
@@ -30,6 +42,7 @@ import Claim from "./pages/Claim";
  *
  * @throws {Error} If initialization fails
  */
+
 async function main() {
   const sdk = await init<SchemaType>(
     {
@@ -46,37 +59,71 @@ async function main() {
         revision: "1",
       },
     },
+    // @ts-ignore
     schema
   );
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <ApolloProvider client={apollo_client}>
-        <DojoSdkProvider
-          sdk={sdk}
-          dojoConfig={dojoConfig}
-          clientFn={setupWorld}
-        >
-          <StarknetProvider>
-            <BrowserRouter>
-              <Routes>
-                <Route path="/" element={<App />} />
-                <Route path="new" element={<NewGame />} />
-                <Route path="join" element={<JoinGame />} />
-                <Route path="join/:gameId" element={<JoinWithCode />} />
-                <Route path="play/:gameId" element={<Board />} />
-                <Route path="game/:gameId" element={<Game />} />
-                <Route path="claim" element={<Claim />} />
-              </Routes>
-              <ToastContainer className="font-black" />
-            </BrowserRouter>
-          </StarknetProvider>
-        </DojoSdkProvider>
-      </ApolloProvider>
+        <ApolloProvider client={apollo_client}>
+          <DojoSdkProvider
+            sdk={sdk}
+            dojoConfig={dojoConfig}
+            clientFn={setupWorld}
+          >
+            <StarknetProvider>
+              <SoundProvider>
+                <BrowserRouter>
+                  <Routes>
+                    <Route path="" element={<IntroAnimation />} />
+                    <Route path="home" element={<App />} />
+                    <Route path="new" element={<NewGame />} />
+                    <Route path="join" element={<JoinGame />} />
+                    <Route path="join/:gameId" element={<JoinWithCode />} />
+                    <Route path="play/:gameId" element={<Board />} />
+                    <Route path="game/:gameId" element={<Game />} />
+                    <Route path="claim" element={<Claim />} />
+                    <Route path="account" element={<Account />} />
+                    <Route path="leaderboard" element={<Leaderboard />} />
+                    <Route path="settings" element={<GameSettings />} />
+                    <Route path="help" element={<Help />} />
+                    <Route path="games/ongoing" element={<OngoingGames />} />
+                  </Routes>
+                  <Toaster
+                    toastOptions={{
+                      style: {
+                        fontFamily: "Galindo, monospace",
+                      },
+                    }}
+                  />
+                </BrowserRouter>
+              </SoundProvider>
+            </StarknetProvider>
+          </DojoSdkProvider>
+        </ApolloProvider>
     </StrictMode>
   );
 }
 
-main().catch((error) => {
+async function sub() {
+  createRoot(document.getElementById("root")!).render(
+    <StrictMode>
+      <AnimatingBackgroundLayout showHeader={false}>
+        <div className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8">
+          <p className="text-4xl lg:text-4xl">Oops 🙁 </p>
+          <p>
+            An error has occured. Try refreshing the page or check back later.
+          </p>
+          <p className="mt-5 text-xs text-amber-300 text-center">
+            If this issue persists for a long time, contact us on X or Telegram
+          </p>
+        </div>
+      </AnimatingBackgroundLayout>
+    </StrictMode>
+  );
+}
+
+main().catch(async (error) => {
+  await sub();
   console.error("Failed to initialize the application:", error);
 });
