@@ -7,7 +7,7 @@ import { getEvents } from "@dojoengine/utils";
 import { toast } from "sonner";
 import { parseError } from "../utils/helpers";
 
-export function ConnectWallet() {
+export function ConnectWallet({loginText}: {loginText?: string}) {
   const { connectAsync, connectors } = useConnect();
   const { address, account } = useAccount();
   const [pendingConnectorId, setPendingConnectorId] = useState<
@@ -92,7 +92,7 @@ export function ConnectWallet() {
             className="flex flex-col justify-center items-center px-[10px] border-white rounded cursor-pointer hover:border-amber-400"
           >
             {!isWalletConnecting(connector.id) && (
-              <div className="animate-bounce">Login</div>
+              <div className="animate-bounce">{loginText ? loginText: "Login"}</div>
             )}
 
             {isWalletConnecting(connector.id) && (

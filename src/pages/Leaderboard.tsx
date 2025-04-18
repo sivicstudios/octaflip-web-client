@@ -6,11 +6,15 @@ import { useLazyQuery, useQuery } from "@apollo/client";
 import { QUERY_ALL_PLAYERS } from "../utils/queries";
 import { hexToAscii } from "@dojoengine/utils";
 import { postRequest, rankPlayersByScore } from "../utils/helpers";
+import { useAccount } from "@starknet-react/core";
+import { ConnectWallet } from "../components/ConnectWallet";
 
 const Leaderboard = () => {
   const [leaderboardData, setLeaderboardData] = useState<any>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  const { address } = useAccount();
 
   const [queryAllPlayersData, {}] = useLazyQuery(QUERY_ALL_PLAYERS);
 
@@ -30,16 +34,19 @@ const Leaderboard = () => {
           number_of_tiles_claimed: parseInt(
             playerEdge?.node?.number_of_tiles_claimed
           ),
-          birthed_at: parseInt(playerEdge?.node?.birthed_at)
+          birthed_at: parseInt(playerEdge?.node?.birthed_at),
         });
       });
 
-      setLeaderboardData(rankPlayersByScore(players));
+      const rankedPlayers = rankPlayersByScore(players);
+      const top10Players = rankedPlayers.slice(0, 10);
+
+      setLeaderboardData(address ? rankedPlayers : top10Players);
       setIsLoading(false);
     };
 
     loadPageData();
-  }, []);
+  }, [address]);
 
   // Animation variants
   const containerVariants = {
@@ -160,6 +167,11 @@ const Leaderboard = () => {
                   ))}
                 </tbody>
               </table>
+            </div>
+          )}
+          {!address && (
+            <div className="text-amber-500 mt-5 mb-5 underline w-full flex justify-center items-center animate-bounce">
+              <ConnectWallet loginText="Login to view more" />
             </div>
           )}
         </AnimatePresence>
