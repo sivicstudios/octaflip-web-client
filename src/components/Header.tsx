@@ -124,6 +124,12 @@ const Header = () => {
                 noArrow={true}
               />
             </div>
+
+            <div className="text-white mt-10 px-2 flex flex-col gap-3">
+              <p className="text-sm">Follow us on X: <a href="https://x.com/octaflip" className="underline text-amber-300"> <br/>@octaflip</a></p>
+              <p className="text-sm">Join our Telegram: <a href="https://t.me/+22AAJe0f6B9hN2E0" className="underline text-amber-300">@octaflip_game</a></p>
+              <p className="text-sm">Having issues with the game? <a href="https://docs.google.com/forms/d/e/1FAIpQLSfwWE3Go925wiOowRlRLkZ-9s7BZ1b2Ia1IXa6-eAPU-Dj95Q/viewform?usp=header" className="underline text-amber-300">Fill feedback form</a></p>
+            </div>
           </div>
         </Drawer>
       </header>
