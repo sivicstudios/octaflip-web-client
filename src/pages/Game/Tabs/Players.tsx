@@ -5,15 +5,16 @@ import { useLazyQuery } from "@apollo/client";
 import { QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME } from "../../../utils/queries";
 import { HEX_GAME_HOUSE } from "../../../utils/constants";
 import { useParams } from "react-router";
-import { shortString } from "starknet";
+import { addAddressPadding, shortString } from "starknet";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import Loading from "../../../components/Loading";
-import { useExplorer } from "@starknet-react/core";
+import { useAccount, useExplorer } from "@starknet-react/core";
 
 const GamePlayers = () => {
   const { gameId } = useParams();
 
   const { client } = useDojoSDK();
+  const { address } = useAccount();
   const explorer = useExplorer();
 
   const [loadingPageData, setLoadingPageData] = useState(false);
@@ -99,8 +100,21 @@ const GamePlayers = () => {
               </div>
               <div className="flex gap-2 flex-col items-start lg:items-end text-green-500 px-2">
                 {playersInGreenHouse?.map((player) => (
-                  <a className="w-fit" href={explorer.contract(player.address)}>
+                  <a
+                    className={`w-fit ${
+                      addAddressPadding(player?.address ?? "0x0") == address
+                        ? "text-white bg-green-500 px-1"
+                        : ""
+                    } `}
+                    href={explorer.contract(player.address)}
+                  >
                     {player.username}
+                    <span className="text-xs">
+                      {" "}
+                      {addAddressPadding(player?.address ?? "0x0") == address
+                        ? "(you)"
+                        : ""}
+                    </span>
                   </a>
                 ))}
               </div>
@@ -112,8 +126,21 @@ const GamePlayers = () => {
               </div>
               <div className="flex gap-2 flex-col text-amber-300 px-2">
                 {playersInYellowHouse?.map((player) => (
-                  <a className="w-fit" href={explorer.contract(player.address)}>
+                  <a
+                    className={`w-fit ${
+                      addAddressPadding(player?.address ?? "0x0") == address
+                        ? "text-white bg-amber-300 px-1"
+                        : ""
+                    } `}
+                    href={explorer.contract(player.address)}
+                  >
                     {player.username}
+                    <span className="text-xs">
+                      {" "}
+                      {addAddressPadding(player?.address ?? "0x0") == address
+                        ? "(you)"
+                        : ""}
+                    </span>
                   </a>
                 ))}
               </div>

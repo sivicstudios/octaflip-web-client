@@ -343,7 +343,7 @@ const GameSummary = () => {
               <p className="text-3xl underline mb-5">GAME STATS</p>
               <div className="mb-3 text-center">
                 <p>Game duration: </p>
-                <p className="text-2xl text-amber-500">
+                <p className="text-2xl text-amber-400">
                   {formatTime(parseInt(game.duration.toString()))} minutes
                 </p>
               </div>

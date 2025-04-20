@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useAccount, useDisconnect } from "@starknet-react/core";
+import { useAccount, useConnect, useDisconnect } from "@starknet-react/core";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { shortString } from "starknet";
 import { useLazyQuery, useQuery } from "@apollo/client";
@@ -21,6 +21,7 @@ import GameListCard from "../../components/Account/GameListCard";
 import { hexToAscii } from "@dojoengine/utils";
 import HoverText from "../../components/HoverText";
 import { ConnectWallet } from "../../components/ConnectWallet";
+import ControllerConnector from "@cartridge/connector/controller";
 
 const Profile = () => {
   const [username, setUsername] = useState(null);
@@ -30,6 +31,9 @@ const Profile = () => {
   const { client } = useDojoSDK();
   const { disconnect } = useDisconnect();
   const { account } = useAccount();
+
+  const { connectAsync, connectors } = useConnect();
+  const controller = connectors[0] as ControllerConnector;
 
   const getUsername = async () => {
     try {
@@ -200,7 +204,12 @@ const Profile = () => {
         <div className="flex justify-around flex-wrap gap-3 text-center mb-5">
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Balances</div>
-            <div className="flex"></div>
+            <button
+              onClick={() => controller.controller.openProfile("inventory")}
+              className="text-sm cursor-pointer text-amber-300 underline"
+            >
+              View balances
+            </button>
           </div>
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
             <div className="text-lg">Games Won</div>
