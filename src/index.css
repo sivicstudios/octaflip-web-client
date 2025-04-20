@@ -15,7 +15,7 @@
 body {
     background-color: black;
     /* min-height: 100vh; */
-    background-image: url('/octaflip.png');
+    background-image: url('/octaflip-txt.png');
     background-position: center;
     background-repeat: no-repeat;
 }
