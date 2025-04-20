@@ -203,12 +203,12 @@ const Profile = () => {
 
         <div className="flex justify-around flex-wrap gap-3 text-center mb-5">
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
-            <div className="text-lg">Balances</div>
+            <div className="text-lg">Token Balances</div>
             <button
               onClick={() => controller.controller.openProfile("inventory")}
               className="text-sm cursor-pointer text-amber-300 underline"
             >
-              View balances
+              View your token balances
             </button>
           </div>
           <div className="bg-gray-800 p-4  shadow text-white flex-1 min-w-[140px] border border-gray-600 hover:-translate-y-1 hover:shadow-md transition">
