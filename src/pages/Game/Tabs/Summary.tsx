@@ -337,7 +337,20 @@ const GameSummary = () => {
               </div>
             </div>
 
-            <div className="mb-10"></div>
+            <div className="w-full text-center text-white pt-[70px] mb-10">
+              <p className="text-5xl underline mb-5">WINNER</p>
+              {yellowWon && (
+                <div className="text-amber-500 text-4xl animate-bounce">
+                  AMBER EMPIRE
+                </div>
+              )}
+              {greenWon && (
+                <div className="text-lime-500 text-5xl animate-bounce">
+                  GREEN EMPIRE
+                </div>
+              )}
+              {isTie && <div className="text-5xl">TIE</div>}
+            </div>
 
             <div className="text-white w-full flex flex-col gap-2 justify-center items-center">
               <p className="text-3xl underline mb-5">GAME STATS</p>
@@ -355,31 +368,18 @@ const GameSummary = () => {
               </div>
               <div className="mb-3 text-center">
                 <p>Average tiles claimed per second: </p>
-                <p className="text-2xl text-amber-400">{tilesPerSeconds < 1 ? "< 1" : tilesPerSeconds} tiles</p>
+                <p className="text-2xl text-amber-400">
+                  {tilesPerSeconds < 1 ? "< 1" : tilesPerSeconds} tiles
+                </p>
               </div>
               <div className="mb-3 text-center">
                 <p>Game events: </p>
                 <p className="text-2xl text-amber-400">_ events</p>
               </div>
             </div>
-          </>
-        )}
 
-        {gameStatus == GAME_STATUS.ENDED && (
-          <div className="w-full text-center text-white pt-[100px] mb-20">
-            <p className="text-5xl underline mb-5">WINNER</p>
-            {yellowWon && (
-              <div className="text-amber-500 text-4xl animate-bounce">
-                AMBER EMPIRE
-              </div>
-            )}
-            {greenWon && (
-              <div className="text-lime-500 text-5xl animate-bounce">
-                GREEN EMPIRE
-              </div>
-            )}
-            {isTie && <div className="text-5xl">TIE</div>}
-          </div>
+            <div className="mb-10"></div>
+          </>
         )}
       </div>
     </AnimatingBackgroundLayout>
