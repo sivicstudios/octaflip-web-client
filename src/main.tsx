@@ -65,42 +65,42 @@ async function main() {
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        <ApolloProvider client={apollo_client}>
-          <DojoSdkProvider
-            sdk={sdk}
-            dojoConfig={dojoConfig}
-            clientFn={setupWorld}
-          >
-            <StarknetProvider>
-              <SoundProvider>
-                <BrowserRouter>
-                  <Routes>
-                    <Route path="" element={<IntroAnimation />} />
-                    <Route path="home" element={<App />} />
-                    <Route path="new" element={<NewGame />} />
-                    <Route path="join" element={<JoinGame />} />
-                    <Route path="join/:gameId" element={<JoinWithCode />} />
-                    <Route path="play/:gameId" element={<Board />} />
-                    <Route path="game/:gameId" element={<Game />} />
-                    <Route path="claim" element={<Claim />} />
-                    <Route path="account" element={<Account />} />
-                    <Route path="leaderboard" element={<Leaderboard />} />
-                    <Route path="settings" element={<GameSettings />} />
-                    <Route path="help" element={<Help />} />
-                    <Route path="games/ongoing" element={<OngoingGames />} />
-                  </Routes>
-                  <Toaster
-                    toastOptions={{
-                      style: {
-                        fontFamily: "Galindo, monospace",
-                      },
-                    }}
-                  />
-                </BrowserRouter>
-              </SoundProvider>
-            </StarknetProvider>
-          </DojoSdkProvider>
-        </ApolloProvider>
+      <ApolloProvider client={apollo_client}>
+        <DojoSdkProvider
+          sdk={sdk}
+          dojoConfig={dojoConfig}
+          clientFn={setupWorld}
+        >
+          <StarknetProvider>
+            <SoundProvider>
+              <BrowserRouter>
+                <Routes>
+                  <Route path="" element={<IntroAnimation />} />
+                  <Route path="home" element={<App />} />
+                  <Route path="new" element={<NewGame />} />
+                  <Route path="join" element={<JoinGame />} />
+                  <Route path="join/:gameId" element={<JoinWithCode />} />
+                  <Route path="play/:gameId" element={<Board />} />
+                  <Route path="game/:gameId" element={<Game />} />
+                  <Route path="claim" element={<Claim />} />
+                  <Route path="account" element={<Account />} />
+                  <Route path="leaderboard" element={<Leaderboard />} />
+                  <Route path="settings" element={<GameSettings />} />
+                  <Route path="help" element={<Help />} />
+                  <Route path="games/ongoing" element={<OngoingGames />} />
+                </Routes>
+                <Toaster
+                  toastOptions={{
+                    style: {
+                      fontFamily: "Galindo, monospace",
+                    },
+                  }}
+                />
+              </BrowserRouter>
+            </SoundProvider>
+          </StarknetProvider>
+        </DojoSdkProvider>
+      </ApolloProvider>
     </StrictMode>
   );
 }
@@ -115,7 +115,14 @@ async function sub() {
             An error has occured. Try refreshing the page or check back later.
           </p>
           <p className="mt-5 text-xs text-amber-300 text-center">
-            If this issue persists for a long time, contact us on X or Telegram
+            If this issue persists for a long time, contact us on{" "}
+            <a className="underline" href="https://x.com/octaflip">
+              X
+            </a>{" "}
+            or{" "}
+            <a className="underline" href="https://t.me/+22AAJe0f6B9hN2E0">
+              Telegram
+            </a>
           </p>
         </div>
       </AnimatingBackgroundLayout>
