@@ -9,6 +9,7 @@ import { addAddressPadding, shortString } from "starknet";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import Loading from "../../../components/Loading";
 import { useAccount, useExplorer } from "@starknet-react/core";
+import { copyToClipboard } from "../../../utils/helpers";
 
 const GamePlayers = () => {
   const { gameId } = useParams();
@@ -60,6 +61,7 @@ const GamePlayers = () => {
           };
         })
       );
+
 
       const yellowPlayers = await Promise.all(
         playersInYellowHouseEdges.map(async (playerEdge) => {
