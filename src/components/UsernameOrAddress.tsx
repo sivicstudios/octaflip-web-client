@@ -4,16 +4,16 @@ import { hexToAscii, shortenHex } from "@dojoengine/utils";
 import React, { useEffect, useState } from "react";
 import { shortString } from "starknet";
 
-const UsernameOrAddress = ({ address }) => {
+const UsernameOrAddress = ({
+  address,
+  color,
+}: {
+  address: string;
+  color?: string;
+}) => {
   const [usernameOrAddress, setUsernameOrAddress] = useState(null);
 
   const { client } = useDojoSDK();
-
-  async function getUsernameFromAddress(address: string) {
-    const addressMap = await lookupAddresses([address]);
-    const usernameOrAddress = addressMap.get(address) ?? shortenHex(address, 4);
-    setUsernameOrAddress(usernameOrAddress);
-  }
 
   async function getUsernameFromAddressGame(address: string) {
     try {
@@ -32,7 +32,9 @@ const UsernameOrAddress = ({ address }) => {
     }
   }, []);
 
-  return <div>{usernameOrAddress}</div>;
+  return (
+    <div className={`border border-${color} px-2`}>{usernameOrAddress}</div>
+  );
 };
 
 export default UsernameOrAddress;
