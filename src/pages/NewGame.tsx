@@ -1,7 +1,7 @@
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { copyToClipboard, delay, parseError } from "../utils/helpers";
 import { useNavigate } from "react-router";
@@ -24,10 +24,13 @@ const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
   const [creatingNewGame, setCreatingNewGame] = useState<boolean>(false);
   const [joiningGame, setJoiningGame] = useState(false);
+
   const { client } = useDojoSDK();
   const { account } = useAccount();
 
   const navigate = useNavigate();
+  const playButtonRef = useRef<HTMLButtonElement>(null);
+
 
   // Create and join game
   const createNewGame = async () => {
@@ -134,6 +137,10 @@ const NewGame = () => {
     }
   }, [account]);
 
+  useEffect(() => {
+    playButtonRef.current?.focus();
+  }, []);
+
   return (
     <>
       {creatingNewGame ? (
@@ -196,6 +203,7 @@ const NewGame = () => {
               text="Play"
               disabled={gameId.length == 0}
               onClick={async () => navigate(`/play/${gameId}`)}
+              ref={playButtonRef}
             />
           </div>
         </AnimatingBackgroundLayout>

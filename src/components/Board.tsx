@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { useNavigate, useParams } from "react-router";
 import {
@@ -35,6 +35,7 @@ const Board = () => {
   const [starting, setStarting] = useState(false);
 
   const navigate = useNavigate();
+  const startButtonRef = useRef<HTMLButtonElement>(null);
 
   const { account } = useAccount();
   const { client } = useDojoSDK();
@@ -211,6 +212,10 @@ const Board = () => {
     }
   }, [eventEmitted, emittedEventKeys]);
 
+  useEffect(() => {
+    startButtonRef.current?.focus();
+  }, []);
+
   return (
     <AnimatingBackgroundLayout>
       <div className="font-major min-w-[300px] min-h-[300px] mb-10 h-full w-full  max-w-[640px] flex flex-col space-y-6 relative">
@@ -344,6 +349,7 @@ const Board = () => {
               disabled={starting}
               text={starting ? "STARTING..." : "START"}
               onClick={async () => await startGame()}
+              ref={startButtonRef}
             />
           )}
         {gameStatus != GAME_STATUS.ENDED && (

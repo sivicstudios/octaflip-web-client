@@ -63,10 +63,9 @@ const JoinGame = () => {
         })
       );
 
-      
       const tx = await account.getTransactionReceipt(transaction_hash);
       if (!tx.isSuccess()) {
-        throw tx
+        throw tx;
       }
 
       setHasJoined(true);
@@ -95,6 +94,11 @@ const JoinGame = () => {
             placeholder="Game ID"
             onChange={(e) => setGameId(e.target.value)}
             value={gameId}
+            onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => {
+              if (e.key === "Enter") {
+                joinGame();
+              }
+            }}
           />
           {hasJoined ? (
             <MainButton
