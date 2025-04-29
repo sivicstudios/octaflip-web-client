@@ -10,16 +10,37 @@ const App = () => {
       <SlidingTextBanner />
 
       <div className="flex flex-col w-full justify-start items-center pb-10 px-4">
-        <MainButton text="New game" onClick={() => navigate("/new")} />
-        <MainButton text="Join game" onClick={() => navigate("/join")} />
+        <MainButton
+          text="New game"
+          onClick={() => navigate("/new")}
+          noFull={true}
+        />
+        <MainButton
+          text="Join game"
+          onClick={() => navigate("/join")}
+          noFull={true}
+        />
         <MainButton
           text="Leaderboard"
           onClick={() => navigate("/leaderboard")}
+          noFull={true}
         />
         <div className="h-10"></div>
-        <MainButton text="Account" onClick={() => navigate("/account")} />
-        <MainButton text="Settings" onClick={() => navigate("/settings")} />
-        <MainButton text="Get Help" onClick={() => navigate("/help")} />
+        <MainButton
+          text="Account"
+          onClick={() => navigate("/account")}
+          noFull={true}
+        />
+        <MainButton
+          text="Settings"
+          onClick={() => navigate("/settings")}
+          noFull={true}
+        />
+        <MainButton
+          text="Get Help"
+          onClick={() => navigate("/help")}
+          noFull={true}
+        />
       </div>
     </AnimatingBackgroundLayout>
   );

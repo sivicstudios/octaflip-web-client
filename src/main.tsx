@@ -112,7 +112,7 @@ async function sub() {
         <div className="text-white text-center w-full h-screen px-5 flex justify-center items-center flex-col gap-8">
           <p className="text-4xl lg:text-4xl">Oops 🙁 </p>
           <p>
-            An error has occured. Try refreshing the page or check back later.
+            Seems like there is some connectivity issues. Try refreshing this page or check back later.
           </p>
           <p className="mt-5 text-xs text-amber-300 text-center">
             If this issue persists for a long time, contact us on{" "}

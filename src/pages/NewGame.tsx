@@ -3,14 +3,22 @@ import { getEvents } from "@dojoengine/utils";
 import { useAccount } from "@starknet-react/core";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import { copyToClipboard, delay, parseError } from "../utils/helpers";
+import {
+  copyToClipboard,
+  delay,
+  getEmittedEventKeys,
+  getEmittedEventModel,
+  getModelFromModelMapping,
+  parseError,
+} from "../utils/helpers";
 import { useNavigate } from "react-router";
 import {
   DELAY_MILLISECONDS,
   GAME_PLAY_DURATION_IN_SECONDS,
   GRID_SIZE,
+  HEX_GAME_HOUSE,
 } from "../utils/constants";
-import { Game } from "../dojo/typescript/models.gen";
+import { Game, ModelsMapping } from "../dojo/typescript/models.gen";
 import QRCode from "react-qr-code";
 import { CONFIG } from "../config";
 import HoverText from "../components/HoverText";
@@ -19,6 +27,9 @@ import Loading from "../components/Loading";
 import MainButton from "../components/MainButton";
 import { ConnectWallet } from "../components/ConnectWallet";
 import { ConnectWalletToast } from "../components/ConnectWalletToast";
+import { QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME } from "../utils/queries";
+import { useLazyQuery, useSubscription } from "@apollo/client";
+import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -31,6 +42,27 @@ const NewGame = () => {
   const navigate = useNavigate();
   const playButtonRef = useRef<HTMLButtonElement>(null);
 
+  const [queryPlayersInGreenHouse, playersInGreenHouse] = useLazyQuery(
+    QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.GREEN },
+    }
+  );
+
+  const [queryPlayersInYellowHouse, playersInYellowHouse] = useLazyQuery(
+    QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME,
+    {
+      variables: { gameId, color: HEX_GAME_HOUSE.YELLOW },
+    }
+  );
+
+  const totalPlayersCount =
+    playersInGreenHouse?.data?.octaFlipPlayerInGameModels?.edges?.length +
+    playersInYellowHouse?.data?.octaFlipPlayerInGameModels?.edges?.length;
+
+  const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
+  const eventEmitted = getEmittedEventModel(data);
+  const emittedEventKeys = getEmittedEventKeys(data);
 
   // Create and join game
   const createNewGame = async () => {
@@ -126,6 +158,16 @@ const NewGame = () => {
   };
 
   useEffect(() => {
+    if (
+      eventEmitted == getModelFromModelMapping(ModelsMapping.PlayerJoined) &&
+      emittedEventKeys[0] == gameId
+    ) {
+      queryPlayersInGreenHouse();
+      queryPlayersInYellowHouse();
+    }
+  }, [eventEmitted, emittedEventKeys]);
+
+  useEffect(() => {
     const createAndJoinGame = async () => {
       await createNewGame().then(async (gameId) => {
         if (gameId) await joinGame(gameId);
@@ -192,11 +234,19 @@ const NewGame = () => {
                 value={gameId}
                 onClick={async () => await copyToClipboard(gameId)}
               />
-              <span
-                className={`text-md py-2 px-4 text-center animate-pulse font-black text-amber-400 `}
-              >
-                Waiting for opponent...
-              </span>
+              {totalPlayersCount > 1 ? (
+                <span
+                  className={`text-md py-2 px-4 text-center animate-pulse font-black text-amber-400 `}
+                >
+                  {totalPlayersCount - 1} player just joined the game...
+                </span>
+              ) : (
+                <span
+                  className={`text-md py-2 px-4 text-center animate-pulse font-black text-amber-400 `}
+                >
+                  Share game code and ask opponent to join...
+                </span>
+              )}
             </div>
 
             <MainButton
