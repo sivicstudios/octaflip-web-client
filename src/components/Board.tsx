@@ -18,16 +18,17 @@ import {
   parseError,
 } from "../utils/helpers";
 import { CountdownTimer } from "./Countdown";
-import Tile from "./Tile";
 import { GAME_STATUS, GRID_SIZE, HEX_GAME_HOUSE } from "../utils/constants";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
-import { Game, ModelsMapping } from "../dojo/typescript/models.gen";
+import { Game, ModelsMapping, Tile } from "../dojo/typescript/models.gen";
 import { toast } from "sonner";
 import AnimatingBackgroundLayout from "./AnimatingBackground";
 import MainButton from "./MainButton";
 import crownPNG from "../assets/images/crown.png";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { ConnectWalletToast } from "./ConnectWalletToast";
+import { useGlobalStore } from "../store/globalStore";
+import GameTile from "./Tile";
 
 const Board = () => {
   const { gameId } = useParams();
@@ -39,6 +40,11 @@ const Board = () => {
 
   const { account } = useAccount();
   const { client } = useDojoSDK();
+
+  const setTiles = useGlobalStore((state) => state.setValue);
+  const setBulkTiles = useGlobalStore((state) => state.setBulkValues);
+  const getTiles = useGlobalStore((state) => state.getValue);
+  const clearPreviousTilesFromStore = useGlobalStore((state) => state.clearStore);
 
   const [queryGameData, { data: gameData }] = useLazyQuery(QUERY_SINGLE_GAME, {
     variables: { gameId },
@@ -74,8 +80,8 @@ const Board = () => {
 
   const [queryTileClaimer, { data: _ }] = useLazyQuery(QUERY_TILE_CLAIMER);
 
-  const xCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
-  const yCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i + 1));
+  const xCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i));
+  const yCoord = Array.from({ length: GRID_SIZE }, (_, i) => Number(i));
 
   const game = gameData?.octaFlipGameModels?.edges[0]?.node;
   const gameStatus = hexToAscii(game?.status ?? "0x");
@@ -89,7 +95,7 @@ const Board = () => {
   const yellowTilesCount = yellowTilesCountData?.octaFlipTileModels?.totalCount;
 
   const tilesOfGame = tilesOfGameData?.octaFlipTileModels?.edges;
-
+  
   async function startGame() {
     if (!account) {
       toast.custom((id) => <ConnectWalletToast id={id} />);
@@ -104,7 +110,9 @@ const Board = () => {
     const game: Game = await client.GameActions.getGameData(gameId);
 
     if (parseInt(game.number_of_players.toString()) < 2) {
-      toast.error("You're the only one here. Invite another player to be able start game");
+      toast.error(
+        "You're the only one here. Invite another player to be able start game"
+      );
       return;
     }
 
@@ -134,7 +142,7 @@ const Board = () => {
   }
 
   const claimTile = useCallback(
-    async (x: string, y: string) => {
+    async (x: string, y: string, playerColor: string) => {
       if (!account) {
         toast.custom((id) => <ConnectWalletToast id={id} />);
         return;
@@ -146,6 +154,8 @@ const Board = () => {
       }
 
       try {
+        setTiles(`${x}${y}`, playerColor);
+
         const tileClaimerData = await queryTileClaimer({
           variables: { gameId, x: Number(x), y: Number(y) },
         });
@@ -176,6 +186,16 @@ const Board = () => {
   const { data } = useSubscription(EVENT_MESSAGE_UPDATED_SUBSCRIPTION);
   const eventEmitted = getEmittedEventModel(data);
   const emittedEventKeys = getEmittedEventKeys(data);
+
+  useEffect(() => {
+    if (tilesOfGame) {
+      const entries = tilesOfGame.map((tile: { node: Tile }) => [
+        `${tile.node.x}${tile.node.y}`,
+        tile.node.color.toString(),
+      ]);
+      setBulkTiles(entries);
+    }
+  }, [tilesOfGame]);
 
   useEffect(() => {
     if (gameId) {
@@ -214,6 +234,7 @@ const Board = () => {
 
   useEffect(() => {
     startButtonRef.current?.focus();
+    clearPreviousTilesFromStore()
   }, []);
 
   return (
@@ -273,16 +294,15 @@ const Board = () => {
           )}
 
           {tilesOfGame &&
-            xCoord.map((x) =>
-              yCoord.map((y) => (
-                <Tile
+            yCoord.map((y) =>
+              xCoord.map((x) => (
+                <GameTile
                   key={x + y}
-                  x={x - 1}
-                  y={y - 1}
-                  joined={playerInGame?.joined?? false}
+                  x={x}
+                  y={y}
+                  joined={playerInGame?.joined ?? false}
                   playerColor={playerInGame?.color}
                   claimTile={claimTile}
-                  tilesOfGame={tilesOfGame}
                 />
               ))
             )}

@@ -30,6 +30,7 @@ import { ConnectWalletToast } from "../components/ConnectWalletToast";
 import { QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME } from "../utils/queries";
 import { useLazyQuery, useSubscription } from "@apollo/client";
 import { EVENT_MESSAGE_UPDATED_SUBSCRIPTION } from "../utils/subscriptions";
+import { useGlobalStore } from "../store/globalStore";
 
 const NewGame = () => {
   const [gameId, setGameId] = useState<string>("");
@@ -38,7 +39,7 @@ const NewGame = () => {
 
   const { client } = useDojoSDK();
   const { account } = useAccount();
-
+  
   const navigate = useNavigate();
   const playButtonRef = useRef<HTMLButtonElement>(null);
 
