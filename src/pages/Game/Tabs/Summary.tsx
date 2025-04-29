@@ -284,6 +284,7 @@ const GameSummary = () => {
                 {playersInGreenHouse.map((playerNode) => (
                   <UsernameOrAddress
                     address={playerNode?.node?.player_address ?? null}
+                    color="green-500"
                   />
                 ))}
               </div>
@@ -292,6 +293,7 @@ const GameSummary = () => {
                 {playersInYellowHouse.map((playerNode) => (
                   <UsernameOrAddress
                     address={playerNode?.node?.player_address ?? null}
+                    color="amber-300"
                   />
                 ))}
               </div>

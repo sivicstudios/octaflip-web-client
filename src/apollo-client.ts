@@ -3,7 +3,10 @@ import { GraphQLWsLink } from "@apollo/client/link/subscriptions";
 import { createClient } from "graphql-ws";
 import { split, HttpLink } from "@apollo/client";
 import { getMainDefinition } from "@apollo/client/utilities";
+import { onError } from "@apollo/client/link/error";
+import { ApolloLink } from "@apollo/client";
 import { CONFIG } from "./config";
+import { toast } from "sonner";
 
 const wsLink = new GraphQLWsLink(
   createClient({
@@ -32,8 +35,23 @@ const splitLink = split(
   httpLink
 );
 
+const errorLink = onError(({ networkError, graphQLErrors }) => {
+  if (networkError) {
+    console.error("Apollo Network Error:", networkError);
+    toast.error("Network error. Please check your internet connection.")
+  }
+
+  if (graphQLErrors) {
+    for (let err of graphQLErrors) {
+      console.warn("GraphQL Error:", err);
+    }
+  }
+});
+
+const link = ApolloLink.from([errorLink, splitLink]);
+
 const apollo_client = new ApolloClient({
-  link: splitLink,
+  link: link,
   // uri: CONFIG.GRAPHQL_ENDPOINT,
   cache: new InMemoryCache(),
   defaultOptions: {

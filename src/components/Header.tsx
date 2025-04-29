@@ -114,11 +114,6 @@ const Header = () => {
                 noArrow={true}
               />
               <DrawerButton
-                text="Ongoing games"
-                onClick={() => navigate("/games/ongoing")}
-                noArrow={true}
-              />
-              <DrawerButton
                 text="Logout"
                 onClick={() => disconnect()}
                 noArrow={true}

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import AnimatingBackgroundLayout from "../../../components/AnimatingBackground";
-import UnderConstruction from "../../../components/UnderConstruction";
 import { useLazyQuery } from "@apollo/client";
 import { QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME } from "../../../utils/queries";
 import { HEX_GAME_HOUSE } from "../../../utils/constants";
@@ -9,7 +8,6 @@ import { addAddressPadding, shortString } from "starknet";
 import { useDojoSDK } from "@dojoengine/sdk/react";
 import Loading from "../../../components/Loading";
 import { useAccount, useExplorer } from "@starknet-react/core";
-import { copyToClipboard } from "../../../utils/helpers";
 
 const GamePlayers = () => {
   const { gameId } = useParams();

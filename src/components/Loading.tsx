@@ -21,7 +21,7 @@ const Loading = ({ text }: { text?: string }) => {
   }, []);
 
   return (
-    <div className="flex flex-col font-black items-center justify-center h-screen">
+    <div className="flex flex-col font-black items-center justify-center h-screen bg-black">
       <div className="flex flex-col items-center justify-center">
         <div className="grid grid-cols-2 gap-1">
           {tiles.map((tile, i) => (
