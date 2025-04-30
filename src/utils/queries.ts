@@ -207,7 +207,10 @@ export const QUERY_TILE_CLAIMER = gql`
 
 export const QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME = gql`
   query octaFlipInGameModels($gameId: u64, $color: felt252) {
-    octaFlipPlayerInGameModels(where: { game_id: $gameId, color: $color }, limit: 1000) {
+    octaFlipPlayerInGameModels(
+      where: { game_id: $gameId, color: $color }
+      limit: 1000
+    ) {
       edges {
         node {
           player_address
@@ -268,6 +271,19 @@ export const QUERY_PLAYERS_IN_GAME_WITH_COLOR = gql`
       edges {
         node {
           player_address
+        }
+      }
+    }
+  }
+`;
+
+export const QUERY_SINGLE_TILE = gql`
+  query octaFlipTileModels($gameId: u64, $x: u8, $y: u8) {
+    octaFlipTileModels(where: { game_id: $gameId, x: $x, y: $y }, limit: 64) {
+      edges {
+        node {
+          claimed
+          color
         }
       }
     }
