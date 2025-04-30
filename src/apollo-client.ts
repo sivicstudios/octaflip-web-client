@@ -38,7 +38,7 @@ const splitLink = split(
 const errorLink = onError(({ networkError, graphQLErrors }) => {
   if (networkError) {
     console.error("Apollo Network Error:", networkError);
-    toast.error("Network error. Please check your internet connection.")
+    toast.error("Network error. Please check your internet connection and reload this page.")
   }
 
   if (graphQLErrors) {
