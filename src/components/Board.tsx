@@ -4,6 +4,7 @@ import { useNavigate, useParams } from "react-router";
 import {
   QUERY_PLAYER_IN_GAME,
   QUERY_SINGLE_GAME,
+  QUERY_SINGLE_TILE,
   QUERY_TILES_BY_COLOR,
   QUERY_TILES_OF_GAME,
   QUERY_TILE_CLAIMER,
@@ -43,8 +44,9 @@ const Board = () => {
 
   const setTiles = useGlobalStore((state) => state.setValue);
   const setBulkTiles = useGlobalStore((state) => state.setBulkValues);
-  const getTiles = useGlobalStore((state) => state.getValue);
-  const clearPreviousTilesFromStore = useGlobalStore((state) => state.clearStore);
+  const clearPreviousTilesFromStore = useGlobalStore(
+    (state) => state.clearStore
+  );
 
   const [queryGameData, { data: gameData }] = useLazyQuery(QUERY_SINGLE_GAME, {
     variables: { gameId },
@@ -95,7 +97,7 @@ const Board = () => {
   const yellowTilesCount = yellowTilesCountData?.octaFlipTileModels?.totalCount;
 
   const tilesOfGame = tilesOfGameData?.octaFlipTileModels?.edges;
-  
+
   async function startGame() {
     if (!account) {
       toast.custom((id) => <ConnectWalletToast id={id} />);
@@ -175,7 +177,17 @@ const Board = () => {
           })
         );
 
-        // const tx = await account.getTransactionReceipt(transaction_hash);
+        const tx = await account.getTransactionReceipt(transaction_hash);
+
+        // Revert tile if tx failed
+        // TODO: Get prev tile color from Tile
+        if (!tx.isSuccess()) {
+          if (playerColor == HEX_GAME_HOUSE.GREEN) {
+            setTiles(`${x}${y}`, HEX_GAME_HOUSE.YELLOW);
+          } else {
+            setTiles(`${x}${y}`, HEX_GAME_HOUSE.GREEN);
+          }
+        }
       } catch (e: any) {
         if (parseError(e)) toast.error(parseError(e));
       }
@@ -219,9 +231,14 @@ const Board = () => {
       eventEmitted == getModelFromModelMapping(ModelsMapping.TileClaim) &&
       emittedEventKeys[0] == gameId
     ) {
-      queryTilesOfGame();
       queryYellowTilesCount();
       queryGreenTilesCount();
+
+      const x = emittedEventKeys[2];
+      const y = emittedEventKeys[3];
+      const color = emittedEventKeys[4];
+
+      setTiles(`${parseInt(x)}${parseInt(y)}`, color);
     }
 
     if (
@@ -234,7 +251,7 @@ const Board = () => {
 
   useEffect(() => {
     startButtonRef.current?.focus();
-    clearPreviousTilesFromStore()
+    clearPreviousTilesFromStore();
   }, []);
 
   return (
