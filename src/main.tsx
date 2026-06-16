@@ -44,34 +44,34 @@ registerSW(); // registers and auto-updates service worker
  */
 
 async function main() {
-  const sdk = await init<SchemaType>(
-    {
-      client: {
-        rpcUrl: dojoConfig.rpcUrl,
-        toriiUrl: dojoConfig.toriiUrl,
-        relayUrl: dojoConfig.relayUrl,
-        worldAddress: dojoConfig.manifest.world.address,
-      },
-      domain: {
-        name: "Octaflip",
-        version: "1",
-        chainId: "KATANA",
-        revision: "1",
-      },
-    },
-    // @ts-ignore
-    schema
-  );
+  // const sdk = await init<SchemaType>(
+  //   {
+  //     client: {
+  //       rpcUrl: dojoConfig.rpcUrl,
+  //       toriiUrl: dojoConfig.toriiUrl,
+  //       relayUrl: dojoConfig.relayUrl,
+  //       worldAddress: dojoConfig.manifest.world.address,
+  //     },
+  //     domain: {
+  //       name: "Octaflip",
+  //       version: "1",
+  //       chainId: "KATANA",
+  //       revision: "1",
+  //     },
+  //   },
+  //   // @ts-ignore
+  //   schema
+  // );
 
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
-      <ApolloProvider client={apollo_client}>
-        <DojoSdkProvider
+      {/* <ApolloProvider client={apollo_client}> */}
+        {/* <DojoSdkProvider
           sdk={sdk}
           dojoConfig={dojoConfig}
           clientFn={setupWorld}
-        >
-          <StarknetProvider>
+        > */}
+          {/* <StarknetProvider> */}
             <SoundProvider>
               <BrowserRouter>
                 <Routes>
@@ -98,9 +98,9 @@ async function main() {
                 />
               </BrowserRouter>
             </SoundProvider>
-          </StarknetProvider>
-        </DojoSdkProvider>
-      </ApolloProvider>
+          {/* </StarknetProvider> */}
+        {/* </DojoSdkProvider> */}
+      {/* </ApolloProvider> */}
     </StrictMode>
   );
 }

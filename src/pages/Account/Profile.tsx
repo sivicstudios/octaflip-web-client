@@ -20,7 +20,7 @@ import {
 import GameListCard from "../../components/Account/GameListCard";
 import { hexToAscii } from "@dojoengine/utils";
 import HoverText from "../../components/HoverText";
-import { ConnectWallet } from "../../components/ConnectWallet";
+// import { ConnectWallet } from "../../components/ConnectWallet";
 import ControllerConnector from "@cartridge/connector/controller";
 
 const Profile = () => {
@@ -173,7 +173,7 @@ const Profile = () => {
       {!account && (
         <HoverText text={"You are not logged in"}>
           <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
-            <ConnectWallet />
+            {/* <ConnectWallet /> */}
           </div>
         </HoverText>
       )}

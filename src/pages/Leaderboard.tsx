@@ -7,7 +7,7 @@ import { QUERY_ALL_PLAYERS } from "../utils/queries";
 import { hexToAscii } from "@dojoengine/utils";
 import { postRequest, rankPlayersByScore } from "../utils/helpers";
 import { useAccount } from "@starknet-react/core";
-import { ConnectWallet } from "../components/ConnectWallet";
+// import { ConnectWallet } from "../components/ConnectWallet";
 
 const Leaderboard = () => {
   const [leaderboardData, setLeaderboardData] = useState<any>([]);
@@ -171,7 +171,7 @@ const Leaderboard = () => {
           )}
           {!address && (
             <div className="text-amber-500 mt-5 mb-5 underline w-full flex justify-center items-center animate-bounce">
-              <ConnectWallet loginText="Login to view more" />
+              {/* <ConnectWallet loginText="Login to view more" /> */}
             </div>
           )}
         </AnimatePresence>

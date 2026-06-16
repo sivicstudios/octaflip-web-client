@@ -18,42 +18,42 @@ export function ConnectLocalWallet() {
     string | undefined
   >(undefined);
 
-  const { client } = useDojoSDK();
+  // const { client } = useDojoSDK();
 
   let username = getRandomUsername();
 
   useEffect(() => {
     if (!address || !account) return;
 
-    const createUsername = async () => {
-      try {
-        const usernameOfAddress =
-          await client.GameActions.getUsernameFromAddress(address);
+    // const createUsername = async () => {
+    //   try {
+    //     const usernameOfAddress =
+    //       await client.GameActions.getUsernameFromAddress(address);
 
-        if (parseInt(usernameOfAddress) !== 0) return;
+    //     if (parseInt(usernameOfAddress) !== 0) return;
 
-        const { transaction_hash } = await client.GameActions.createNewPlayer(
-          account,
-          username
-        );
+    //     const { transaction_hash } = await client.GameActions.createNewPlayer(
+    //       account,
+    //       username
+    //     );
 
-        getEvents(
-          await account.waitForTransaction(transaction_hash, {
-            retryInterval: 100,
-          })
-        );
+    //     getEvents(
+    //       await account.waitForTransaction(transaction_hash, {
+    //         retryInterval: 100,
+    //       })
+    //     );
 
-        const tx: any = await account.getTransactionReceipt(transaction_hash);
+    //     const tx: any = await account.getTransactionReceipt(transaction_hash);
 
-        if (!tx.isSuccess()) throw tx;
+    //     if (!tx.isSuccess()) throw tx;
 
-        toast.success("Created username successfully");
-      } catch (error) {
-        if (parseError(error)) toast.error(parseError(error));
-      }
-    };
+    //     toast.success("Created username successfully");
+    //   } catch (error) {
+    //     if (parseError(error)) toast.error(parseError(error));
+    //   }
+    // };
 
-    createUsername();
+    // createUsername();
   }, [address]);
 
   const connect = useCallback(

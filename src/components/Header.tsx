@@ -1,4 +1,4 @@
-import { ConnectWallet } from "./ConnectWallet";
+// import { ConnectWallet } from "./ConnectWallet";
 import { useNavigate } from "react-router";
 import { CONFIG } from "../config";
 import { ENV_OPTIONS } from "../utils/constants";
@@ -23,7 +23,7 @@ const Header = () => {
   };
 
   const navigate = useNavigate();
-  const { disconnect } = useDisconnect();
+  // const { disconnect } = useDisconnect();
   const { playBackgroundMusic, pauseBackgroundMusic, playingBackgroundMusic } = useSoundCustom();
 
   return (
@@ -57,12 +57,6 @@ const Header = () => {
                 <img width={30} height={30} src={soundPNG} />
               </button>
             )}
-
-            {CONFIG.ENV === ENV_OPTIONS.LOCAL ? (
-              <ConnectLocalWallet />
-            ) : (
-              <ConnectWallet />
-            )}
             <button className="cursor-pointer" onClick={toggleDrawer}>
               <img src={hamburgerSvg} />
             </button>
@@ -77,12 +71,7 @@ const Header = () => {
         >
           <div className="flex flex-col bg-black h-full shadow-lg shadow-slate-900">
             <div className="flex justify-center gap-5 items-center p-x py-4 w-full">
-              {CONFIG.ENV === ENV_OPTIONS.LOCAL ? (
-                <ConnectLocalWallet />
-              ) : (
-                <ConnectWallet />
-              )}
-              <button className="cursor-pointer" onClick={() => disconnect()}>
+              <button className="cursor-pointer" /* onClick={() => disconnect()} */>
                 <img src={logoutPNG} width={25} height={25} />
               </button>
             </div>
@@ -115,7 +104,7 @@ const Header = () => {
               />
               <DrawerButton
                 text="Logout"
-                onClick={() => disconnect()}
+                // onClick={() => disconnect()}
                 noArrow={true}
               />
             </div>

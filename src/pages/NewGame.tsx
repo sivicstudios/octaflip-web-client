@@ -25,7 +25,7 @@ import HoverText from "../components/HoverText";
 import AnimatingBackgroundLayout from "../components/AnimatingBackground";
 import Loading from "../components/Loading";
 import MainButton from "../components/MainButton";
-import { ConnectWallet } from "../components/ConnectWallet";
+// import { ConnectWallet } from "../components/ConnectWallet";
 import { ConnectWalletToast } from "../components/ConnectWalletToast";
 import { QUERY_PLAYERS_IN_SPECIFIC_HOUSE_IN_GAME } from "../utils/queries";
 import { useLazyQuery, useSubscription } from "@apollo/client";
@@ -194,7 +194,7 @@ const NewGame = () => {
             {!account && (
               <HoverText text={"You are not logged in"}>
                 <div className="absolute flex justify-center items-center text-white text-2xl cursor-not-allowed inset-0 bg-stone-900/80 z-[100]">
-                  <ConnectWallet />
+                  {/* <ConnectWallet /> */}
                 </div>
               </HoverText>
             )}
